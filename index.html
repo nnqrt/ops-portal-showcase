@@ -1,100 +1,74 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko" data-theme="dark" data-view="hr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ops-Portal &amp; VDI SRM — 폐쇄망 엔터프라이즈 IT 운영 &amp; VDI 통합 신청 플랫폼</title>
-  <meta name="description" content="인터넷이 단절된 폐쇄망에서도 외부 패키지 없이 Python 표준 라이브러리와 SQLite WAL만으로 즉시 기동되는 엔터프라이즈 IT 운영 포털 및 4대 망분리 VDI 통합 신청(SRM) 플랫폼. 브라우저에서 신청·결재·CMDB 연동·SVG 리포트를 직접 체험하세요." />
-  <meta name="keywords" content="폐쇄망 IT 운영포털, VDI 신청포탈, SRM, 망분리, Zero Dependency, Python 표준 라이브러리, SQLite WAL, CMDB, 관제 모니터, 전자결재" />
+  <title>그림자 시선 — 사내 IT 운영 통합 플랫폼 포트폴리오</title>
+  <meta name="description" content="복잡한 사내 IT 운영 업무 16종을 누구나 쉽게 쓰는 하나의 웹 플랫폼으로 통합 설계·구축한 IT 운영/인프라 엔지니어(AI 개발자) 그림자 시선의 인터랙티브 포트폴리오." />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0b63ce" />
+  <meta name="theme-color" content="#08070a" />
 
-  <!-- Open Graph / Social Meta -->
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="ko_KR" />
-  <meta property="og:title" content="Ops-Portal &amp; VDI SRM — 폐쇄망 엔터프라이즈 IT 운영 · VDI 통합 신청 플랫폼" />
-  <meta property="og:description" content="백엔드 없이 브라우저에서 직접 역할 전환(일반 직원·부서 승인자·IT 운영자·관리자)하며 VDI 신청, 5단계 전자결재, CMDB 현행화, SVG 리포트를 체험할 수 있는 정적 쇼케이스." />
-  <meta property="og:site_name" content="Ops-Portal &amp; VDI SRM" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Ops-Portal &amp; VDI SRM — 폐쇄망 IT 운영 &amp; VDI 통합 신청 쇼케이스" />
-  <meta name="twitter:description" content="Zero External Dependency · 4대 망분리 · 5단계 전자결재 · Strict CSP · 불변 감사로그를 갖춘 실전 폐쇄망 운영 스위트." />
-
-  <!-- JSON-LD Structured Data (Zero External Request) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Ops-Portal & VDI SRM",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Linux, Windows",
-    "inLanguage": "ko-KR",
-    "description": "외부 패키지 의존성 없이 폐쇄망 환경에서 즉시 기동되는 엔터프라이즈 IT 운영 통합 포털 및 4대 망분리 VDI 전자결재 신청 시스템.",
-    "softwareVersion": "2.8",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "KRW",
-      "description": "온프레미스 맞춤 구축 및 파일럿 기술 문의"
-    },
-    "featureList": [
-      "Zero External Dependency (Python 3 Standard Library)",
-      "4대 망분리 교차 신청 검증 및 멀티테넌트 격리",
-      "6종 통합 신청 및 5단계 전자결재 워크플로",
-      "PC 레지스트리 챌린지-응답 HMAC SSO 연동",
-      "SQLite WAL 고동시성 및 불변 감사 원장",
-      "CMDB 형상 · 관제 · 장애 지식고 · 칸반 · 주간보고 통합"
-    ]
-  }
-  </script>
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b63ce'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h6' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='21' r='3' fill='%232dd4bf'/%3E%3C/svg%3E" />
+  <!-- Minimalist Shadow Silhouette Favicon (No Eyeball) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308070a'/%3E%3Ccircle cx='19' cy='18' r='8.5' fill='%236b1d2b' opacity='0.85'/%3E%3Ccircle cx='13.5' cy='14' r='8.5' fill='none' stroke='%23d4af37' stroke-width='2'/%3E%3Cpath d='M13.5 5.5a8.5 8.5 0 0 0 0 17 6.8 6.8 0 0 1 0-17Z' fill='%23d4af37'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/css/showcase.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
   <!-- =====================================================================
-       1. Sticky Glass Header
+       1. Full-Width Sticky Header (Shadow Mark + Easy/Dev Toggle)
        ===================================================================== -->
   <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a class="brand-link" href="#top" aria-label="Ops-Portal &amp; VDI SRM 홈">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="#top" aria-label="그림자 시선 홈">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
-            <rect x="1" y="1" width="30" height="30" rx="8" class="logo-bg" />
-            <path d="M8.5 11h15M8.5 16h10.5M8.5 21h6" class="logo-lines" stroke-width="2.4" stroke-linecap="round" />
-            <circle cx="22.5" cy="20.5" r="3.2" class="logo-dot" />
+          <!-- Layered Shadow Silhouette Mark -->
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect x="1" y="1" width="34" height="34" rx="9" class="logo-frame" />
+            <circle cx="21.5" cy="20.5" r="8.5" class="logo-shadow" />
+            <circle cx="15" cy="15.5" r="8.5" class="logo-ring" stroke-width="1.8" />
+            <path d="M15 7a8.5 8.5 0 0 0 0 17 6.8 6.8 0 0 1 0-17Z" class="logo-light" />
           </svg>
         </span>
         <span class="brand-text">
-          <strong class="brand-name">Ops-Portal &amp; VDI SRM</strong>
-          <span class="brand-sub">Air-Gapped Enterprise Suite</span>
+          <strong class="brand-name">그림자 시선</strong>
+          <span class="brand-sub">IT 운영·인프라 · AI 개발</span>
         </span>
       </a>
 
-      <nav class="site-nav" id="site-nav" aria-label="주요 섹션 이동">
-        <a href="#value">핵심 가치</a>
-        <a href="#sandbox">라이브 체험</a>
-        <a href="#modules">모듈 생태계</a>
-        <a href="#architecture">보안 · 아키텍처</a>
-        <a href="#impact">도입 효과</a>
-        <a href="#contact">도입 문의</a>
+      <!-- Dual-Mode View Switcher -->
+      <div class="mode-switch" role="group" aria-label="설명 수준 전환">
+        <button type="button" class="mode-btn is-active" data-view-target="hr" id="btn-view-hr" aria-pressed="true">
+          <span>쉽게 보기</span>
+          <small>인사담당자 · 일반</small>
+        </button>
+        <button type="button" class="mode-btn" data-view-target="tech" id="btn-view-tech" aria-pressed="false">
+          <span>개발자 상세</span>
+          <small>설계 · 보안</small>
+        </button>
+      </div>
+
+      <nav class="site-nav" id="site-nav" aria-label="섹션 바로가기">
+        <a href="#sandbox">직접 체험</a>
+        <a href="#showcase">핵심 화면</a>
+        <a href="#compare">전·후 비교</a>
+        <a href="#faq">질문 · 답변</a>
+        <a href="#contact">연락하기</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn-icon theme-toggle" id="theme-toggle" aria-label="라이트/다크 테마 전환" aria-pressed="false" title="테마 전환">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="btn-icon" id="theme-toggle" aria-label="다크/라이트 모드 전환" aria-pressed="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <span class="theme-label">다크</span>
+          <span class="theme-label" id="theme-label">밝게</span>
         </button>
-        <a href="#sandbox" class="btn btn-primary btn-sm">라이브 데모 바로가기</a>
         <button type="button" class="btn-icon mobile-menu-btn" id="mobile-menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16"></path>
           </svg>
         </button>
@@ -104,830 +78,247 @@
 
   <main id="main-content">
     <!-- =====================================================================
-         2. Hero Section
+         2. Concise Luxury Hero (Minimal Words, High Impact)
          ===================================================================== -->
     <section class="hero" id="top">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="container hero-layout">
-        <div class="hero-copy">
-          <div class="eyebrow-row">
-            <span class="pill-badge pill-primary">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              AIR-GAPPED ENTERPRISE SUITE · v2.8
-            </span>
-            <span class="pill-badge pill-neutral">Zero External CDN · Offline Ready</span>
-          </div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <span class="hero-eyebrow" id="hero-eyebrow">IT 운영/인프라 엔지니어 · AI 개발자 포트폴리오</span>
+        <h1 class="hero-title" id="hero-title">
+          엑셀과 메일로 흩어진 사내 IT 업무를,<br />
+          <span class="gold-text">누구나 1분 만에 쓰는 하나의 웹 플랫폼</span>으로 만들었습니다.
+        </h1>
+        <p class="hero-sub" id="hero-sub">
+          서버 상태 확인부터 장비 위치 지도, 주간보고, 업무 PC 신청·결재, 장애 대응, 사내 맛집 소통까지 —
+          직접 기획하고 끝까지 완성한 <strong>16개 사내 운영 도구</strong>를 아래에서 바로 눌러보실 수 있습니다.
+        </p>
 
-          <h1 class="hero-title">
-            인터넷이 단절된 폐쇄망에서도,<br />
-            외부 패키지 없이 즉시 기동되는<br />
-            <span class="title-accent">엔터프라이즈 IT 운영 &amp; VDI 통합 신청 플랫폼</span>
-          </h1>
-
-          <p class="hero-lead">
-            공문·메일·수기 엑셀로 흩어진 관계사 VDI·자원·폴더 신청부터
-            <strong>5단계 전자결재</strong>, <strong>CMDB 형상 자동 현행화</strong>,
-            <strong>실시간 인프라 관제</strong>까지 단일 경량 포털로 통합한 실전 아키텍처입니다.
-          </p>
-
-          <ul class="spec-badges" aria-label="핵심 기술 스펙">
-            <li class="spec-badge">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              Zero External Dependency (Python 3 Stdlib)
-            </li>
-            <li class="spec-badge">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-              4대 망분리 &amp; 멀티테넌트 격리
-            </li>
-            <li class="spec-badge">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18"></path></svg>
-              공공기관 표준(KRDS) 친화 UI
-            </li>
-            <li class="spec-badge">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path></svg>
-              SQLite WAL 고동시성 &amp; 불변 감사로그
-            </li>
-          </ul>
-
-          <div class="hero-cta-row">
-            <a href="#sandbox" class="btn btn-primary btn-lg">
-              <span aria-hidden="true">▼</span>
-              아래에서 직접 클릭해 체험하기
-            </a>
-            <a href="#architecture" class="btn btn-outline btn-lg">보안 · 아키텍처 도식 보기</a>
-          </div>
-          <p class="hero-footnote">
-            ※ 모든 체험 데이터는 브라우저 메모리 내에서만 동작하는 가상 데이터(RFC 5737 문서 표준 IP)이며, 서버 전송이나 외부 요청이 전혀 발생하지 않습니다.
-          </p>
+        <div class="hero-actions">
+          <a href="#sandbox" class="btn btn-gold btn-lg">아래에서 직접 체험하기 ↓</a>
+          <a href="#showcase" class="btn btn-wine btn-lg">실제 화면 둘러보기</a>
+          <button type="button" class="btn btn-outline btn-lg" data-copy-email="info@bubutech2.com">info@bubutech2.com 복사</button>
+          <button type="button" class="btn btn-outline btn-lg" id="btn-print-hero">A4 PDF 저장</button>
         </div>
 
-        <!-- Interactive Live Preview Window -->
-        <div class="hero-preview" aria-label="포털 실시간 상태 미리보기">
-          <div class="preview-window">
-            <div class="preview-chrome">
-              <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="chrome-url">ops.demo.invalid/requests · 가상금융지주 통합 포털</span>
-              <span class="chrome-badge">Strict CSP</span>
-            </div>
-            <div class="preview-body">
-              <div class="preview-header-row">
-                <div>
-                  <div class="preview-kicker">실시간 샌드박스 연동 현황</div>
-                  <strong class="preview-title">VDI 통합 신청포탈 · Ops-Portal</strong>
-                </div>
-                <span class="status-pill status-live">라이브 체험 가능</span>
-              </div>
-
-              <div class="preview-kpi-grid">
-                <div class="mini-kpi">
-                  <span class="mini-kpi-label">결재 대기 건수</span>
-                  <strong class="mini-kpi-val tabular-nums" id="hero-kpi-pending">3</strong>
-                  <span class="mini-kpi-sub">실시간 연동</span>
-                </div>
-                <div class="mini-kpi">
-                  <span class="mini-kpi-label">관리 Cloud PC</span>
-                  <strong class="mini-kpi-val tabular-nums" id="hero-kpi-vms">6</strong>
-                  <span class="mini-kpi-sub">4대 망 격리</span>
-                </div>
-                <div class="mini-kpi">
-                  <span class="mini-kpi-label">통합 모듈 수</span>
-                  <strong class="mini-kpi-val tabular-nums">13</strong>
-                  <span class="mini-kpi-sub">외부 패키지 0</span>
-                </div>
-                <div class="mini-kpi">
-                  <span class="mini-kpi-label">감사 원장 건수</span>
-                  <strong class="mini-kpi-val tabular-nums" id="hero-kpi-audits">5</strong>
-                  <span class="mini-kpi-sub">WORM 보호</span>
-                </div>
-              </div>
-
-              <div class="preview-pipeline" aria-label="5단계 전자결재 흐름">
-                <div class="preview-pipeline-label">표준 5단계 전자결재 파이프라인</div>
-                <div class="pipeline-steps">
-                  <span class="p-step is-done">부서 승인</span>
-                  <span class="p-arrow" aria-hidden="true">→</span>
-                  <span class="p-step is-active">실무자 확인</span>
-                  <span class="p-arrow" aria-hidden="true">→</span>
-                  <span class="p-step">팀장 검토</span>
-                  <span class="p-arrow" aria-hidden="true">→</span>
-                  <span class="p-step">실무자 반영</span>
-                  <span class="p-arrow" aria-hidden="true">→</span>
-                  <span class="p-step">최종 확인</span>
-                </div>
-              </div>
-
-              <div class="preview-zone-row">
-                <span class="zone-badge zone-smart">스마트워크 · SMART</span>
-                <span class="zone-badge zone-inet">인터넷 · INET</span>
-                <span class="zone-badge zone-sbc">SBC 전용망</span>
-                <span class="zone-badge zone-ops">운영/개발 · OPS_DEV</span>
-              </div>
-
-              <div class="preview-quick-jumps">
-                <span class="pq-label">원클릭 역할 체험:</span>
-                <button type="button" class="pq-btn" data-jump-role="USER">일반 직원</button>
-                <button type="button" class="pq-btn" data-jump-role="APPROVER">부서 승인자</button>
-                <button type="button" class="pq-btn" data-jump-role="OPERATOR">IT 운영자</button>
-                <button type="button" class="pq-btn" data-jump-role="ADMIN">관리자 리포트</button>
-              </div>
-            </div>
+        <dl class="hero-metrics">
+          <div class="hm-item">
+            <dt>통합 구축 도구</dt>
+            <dd class="tabular-nums">16<span>종</span></dd>
           </div>
-        </div>
-      </div>
-
-      <!-- Trust Metrics Ribbon -->
-      <div class="container">
-        <dl class="metrics-ribbon">
-          <div class="metric-item">
-            <dt>외부 패키지 의존성</dt>
-            <dd class="tabular-nums">0<span>개 (100% Stdlib)</span></dd>
+          <div class="hm-item">
+            <dt>누적 실전 코드</dt>
+            <dd class="tabular-nums">22만+<span>줄</span></dd>
           </div>
-          <div class="metric-item">
-            <dt>운영 안정성 과제 해소</dt>
-            <dd class="tabular-nums">20 / 20<span>건 (100%)</span></dd>
+          <div class="hm-item">
+            <dt>외부 유료 프로그램</dt>
+            <dd class="tabular-nums">0<span>원</span></dd>
           </div>
-          <div class="metric-item">
-            <dt>보안 하드닝 코드 패치</dt>
-            <dd class="tabular-nums">100<span>% (Strict CSP · HKDF)</span></dd>
-          </div>
-          <div class="metric-item">
-            <dt>폐쇄망 단일 배포 시간</dt>
-            <dd class="tabular-nums">≤ 5<span>분 (무손실 패치)</span></dd>
+          <div class="hm-item">
+            <dt>보안망 설치 시간</dt>
+            <dd class="tabular-nums">5<span>분 이내</span></dd>
           </div>
         </dl>
       </div>
     </section>
 
     <!-- =====================================================================
-         3. Interactive Live Sandbox Section (Killer Content)
+         3. FULL-WIDTH LIVE INTERACTIVE SANDBOX (Right Up Top! 5 Deep Apps)
          ===================================================================== -->
-    <section class="section sandbox-section" id="sandbox">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">INTERACTIVE LIVE SANDBOX</span>
-          <h2 class="section-title">설치 없이 브라우저에서 직접 눌러보는 VDI 통합 신청포탈</h2>
-          <p class="section-desc">
-            역할 스위처로 페르소나를 전환해 <strong>신청서 상신 → 5단계 결재 승인/반려 → CMDB 자산 자동 반영 · 알림 재발송 → SVG 리포트 · 불변 감사로그</strong>까지 전 과정을 직접 체험해 보세요.
+    <section class="section section-sandbox" id="sandbox">
+      <div class="wrap">
+        <div class="section-head-center">
+          <span class="eyebrow-gold">LIVE INTERACTIVE SANDBOX</span>
+          <h2 class="section-title">설명보다 먼저, 직접 클릭해 작동하는 5가지 핵심 체험관</h2>
+          <p class="section-lead" id="sandbox-lead">
+            모든 체험은 내 브라우저 안에서만 안전하게 동작합니다. 탭을 바꿔가며 신청·결재, 서버 장애 테스트, 장비 배치, 초성 검색, 계절 테마까지 직접 눌러보세요.
           </p>
         </div>
 
-        <div class="sandbox-frame" role="region" aria-label="VDI 통합 신청포탈 인터랙티브 라이브 시뮬레이터">
-          <!-- Simulated Ops-Portal Global Bar -->
-          <div class="ops-sim-bar">
-            <div class="ops-sim-brand">
-              <span class="ops-sim-chip">DEMO</span>
-              <strong>Ops-Portal</strong>
-              <span class="ops-sim-sep" aria-hidden="true">|</span>
-              <span class="ops-sim-tenant">가상금융지주 · 알파정보시스템</span>
+        <div class="sandbox-frame" role="region" aria-label="사내 통합 운영 플랫폼 라이브 체험관">
+          <div class="sb-topbar">
+            <div class="sb-brand">
+              <span class="sb-dot" aria-hidden="true"></span>
+              <strong>통합 운영 포털 라이브 체험</strong>
+              <span class="sb-meta">100% 가상 테스트 데이터 · 서버 전송 없음</span>
             </div>
-            <div class="ops-sim-meta">
-              <span class="ops-sim-user" id="sb-active-user-pill">홍길동 대리 · 디지털기획팀</span>
-              <span class="ops-sim-tag">RFC 5737 가상 데이터 · 브라우저 메모리 동작</span>
-              <button type="button" class="btn btn-reset btn-xs" id="sb-reset-btn">
-                <span aria-hidden="true">↺</span> 데모 데이터 초기화
-              </button>
-            </div>
+            <button type="button" class="btn btn-outline btn-xs" id="sb-reset-all">↺ 체험 데이터 초기화</button>
           </div>
 
-          <!-- Role Switcher Tabs -->
-          <div class="role-switcher" role="tablist" aria-label="체험 역할 전환">
-            <button type="button" class="role-tab is-active" role="tab" aria-selected="true" data-role="USER" id="role-tab-USER">
-              <span class="role-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path></svg>
-              </span>
-              <span class="role-text">
-                <strong>일반 직원</strong>
-                <small>Home · 신청</small>
-              </span>
-              <span class="role-badge tabular-nums" id="badge-role-USER">2</span>
+          <!-- 5 Full Interactive App Tabs -->
+          <div class="sb-app-tabs" role="tablist" aria-label="체험할 서비스 선택" id="sb-app-tabs">
+            <button type="button" class="sb-app-tab is-active" data-app="request" role="tab" aria-selected="true">
+              <strong>01. 업무 PC 신청 · 5단계 결재</strong>
+              <small>직원 · 승인자 · 운영자 · 관리자 전환</small>
             </button>
-
-            <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="APPROVER" id="role-tab-APPROVER">
-              <span class="role-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path></svg>
-              </span>
-              <span class="role-text">
-                <strong>부서 승인자</strong>
-                <small>결재함</small>
-              </span>
-              <span class="role-badge role-badge-alert tabular-nums" id="badge-role-APPROVER">1</span>
+            <button type="button" class="sb-app-tab" data-app="monitor" role="tab" aria-selected="false">
+              <strong>02. 서버 신호등 &amp; 장애 테스트</strong>
+              <small>기준값 조절 · 가상 장애 · 자동 보고</small>
             </button>
-
-            <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="OPERATOR" id="role-tab-OPERATOR">
-              <span class="role-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
-              </span>
-              <span class="role-text">
-                <strong>IT 운영자</strong>
-                <small>실무 반영 · 포털 연동</small>
-              </span>
-              <span class="role-badge role-badge-teal tabular-nums" id="badge-role-OPERATOR">2</span>
+            <button type="button" class="sb-app-tab" data-app="rack" role="tab" aria-selected="false">
+              <strong>03. 전산실 랙 &amp; 주소(IP) 지도</strong>
+              <small>빈 칸 자동 찾기 · IP 할당/해제</small>
             </button>
-
-            <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="ADMIN" id="role-tab-ADMIN">
-              <span class="role-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"></path><path d="M7 16l4-5 4 3 5-7"></path></svg>
-              </span>
-              <span class="role-text">
-                <strong>관리자</strong>
-                <small>리포트 · 감사 · 설정</small>
-              </span>
-              <span class="role-badge tabular-nums" id="badge-role-ADMIN">SVG</span>
+            <button type="button" class="sb-app-tab" data-app="security" role="tab" aria-selected="false">
+              <strong>04. 비상연락망 &amp; 비밀 자동 가림</strong>
+              <small>초성 검색 · 엿보기 방지 · 키 가림</small>
+            </button>
+            <button type="button" class="sb-app-tab" data-app="culture" role="tab" aria-selected="false">
+              <strong>05. 사내 맛집 모임 &amp; 6계절 테마</strong>
+              <small>테마 전환 · 랜덤 추첨 · 모임 참여</small>
             </button>
           </div>
 
-          <!-- Toast area inside sandbox -->
-          <div id="sb-toast-host" class="sb-toast-host" aria-live="polite" aria-atomic="true"></div>
+          <div class="sb-workspace" id="sb-workspace"></div>
+        </div>
+      </div>
+    </section>
 
-          <!-- Sandbox Main Workspace -->
-          <div class="sandbox-body" id="sb-workspace">
-            <!-- Rendered cleanly by showcase.js using strict DOM APIs & CSS classes (zero inline style/onclick) -->
-          </div>
+    <!-- =====================================================================
+         4. FLAGSHIP EDITORIAL SHOWCASE (Alternating Image-Text / Text-Image)
+         ===================================================================== -->
+    <section class="section" id="showcase">
+      <div class="wrap">
+        <div class="section-head-center">
+          <span class="eyebrow-gold">ACTUAL RUNNING SCREENS · CORE 7</span>
+          <h2 class="section-title">실제로 구동되는 핵심 7대 화면</h2>
+          <p class="section-lead" id="showcase-lead">
+            디자인 시안이 아닌 실제 프로그램 구동 화면입니다. 이미지를 클릭하면 전체 화면으로 크게 볼 수 있습니다.
+          </p>
         </div>
 
-        <div class="sandbox-tips" aria-label="체험 가이드 팁">
-          <div class="tip-card">
-            <span class="tip-step">01</span>
-            <p><strong>일반 직원</strong>에서 <code>자원변경</code> 또는 <code>VDI 신청</code>을 작성하고 상신해 보세요. 다른 망 VM 선택 시 교차 차단 정책도 바로 확인할 수 있습니다.</p>
+        <!-- Rendered cleanly as alternating Image-Text / Text-Image luxury rows -->
+        <div class="editorial-list" id="editorial-list"></div>
+
+        <!-- Compact Strip for Remaining 4 Companion Tools (Total 16 Pure Ops Tools) -->
+        <div class="companion-block">
+          <div class="companion-head">
+            <span class="eyebrow-gold">MORE INCLUDED TOOLS</span>
+            <h3>함께 구축해 연동한 추가 운영 도구 4종</h3>
           </div>
-          <div class="tip-card">
-            <span class="tip-step">02</span>
-            <p><strong>부서 승인자</strong> 결재함에서 방금 상신한 건의 5단계 결재선을 확인하고 <code>승인</code> 또는 <code>반려</code>를 클릭하세요.</p>
+          <div class="companion-grid" id="companion-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. FULL-WIDTH BEFORE & AFTER DRAG SLIDER (sam5goldce-style)
+         ===================================================================== -->
+    <section class="section section-alt" id="compare">
+      <div class="wrap">
+        <div class="section-head-center">
+          <span class="eyebrow-gold">BEFORE &amp; AFTER</span>
+          <h2 class="section-title">가운데 손잡이를 끌어 도입 전·후를 바로 비교해 보세요</h2>
+          <p class="section-lead">복잡한 엑셀·메신저 수작업이 어떻게 직관적인 화면으로 바뀌었는지 한눈에 보입니다.</p>
+        </div>
+
+        <div class="ba-shell">
+          <div class="ba-slider" id="ba-slider" data-split="46">
+            <div class="ba-layer ba-after">
+              <img src="assets/img/monitor-honeycomb.webp" alt="구축 후 화면" id="ba-after-img" />
+              <span class="ba-pill ba-pill-after" id="ba-after-label">구축 후 · 서버 신호등 지도</span>
+            </div>
+            <div class="ba-layer ba-before">
+              <div class="ba-before-scene" id="ba-before-scene"></div>
+              <span class="ba-pill ba-pill-before" id="ba-before-label">기존 · 수동 점검 엑셀</span>
+            </div>
+            <div class="ba-divider" aria-hidden="true">
+              <span class="ba-handle">⇄</span>
+            </div>
+            <input type="range" class="ba-range" id="ba-range" min="0" max="100" step="2" value="46" aria-label="도입 전과 도입 후 화면 비교" />
           </div>
-          <div class="tip-card">
-            <span class="tip-step">03</span>
-            <p><strong>IT 운영자</strong>에서 원클릭 반영 완료 처리하면 CMDB 자산 대장·알림 발송이력·변경 감사원장이 동시에 갱신됩니다.</p>
-          </div>
-          <div class="tip-card">
-            <span class="tip-step">04</span>
-            <p><strong>관리자</strong>에서 <code>일별/월별/기간</code> SVG 차트 전환과 불변 감사로그 위변조 차단 시연을 체험하세요.</p>
+
+          <div class="ba-controls">
+            <div class="ba-tabs" role="tablist" aria-label="비교 화면 선택">
+              <button type="button" class="ba-tab is-active" data-ba-idx="0" role="tab" aria-selected="true">서버 신호등</button>
+              <button type="button" class="ba-tab" data-ba-idx="1" role="tab" aria-selected="false">전산실 랙 지도</button>
+              <button type="button" class="ba-tab" data-ba-idx="2" role="tab" aria-selected="false">대규모 장애 상황실</button>
+              <button type="button" class="ba-tab" data-ba-idx="3" role="tab" aria-selected="false">주간보고 자동화</button>
+            </div>
+            <p class="ba-note" id="ba-note"></p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         4. Before & After Problem-Solving Comparison (+ Impact)
+         6. Compact FAQ (4 Concise Questions)
          ===================================================================== -->
-    <section class="section" id="value">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">BEFORE &amp; AFTER</span>
-          <h2 class="section-title">수기 운영의 병목을 구조적으로 제거합니다</h2>
-          <p class="section-desc">
-            단순 화면 전산화가 아닌, 실제 금융·엔터프라이즈 VDI 운영 현장에서 반복되던 4대 리스크를 코드 레벨 정책으로 해소했습니다.
-          </p>
+    <section class="section" id="faq">
+      <div class="wrap wrap-narrow">
+        <div class="section-head-center">
+          <span class="eyebrow-gold">FAQ</span>
+          <h2 class="section-title">궁금해하실 만한 4가지 질문</h2>
         </div>
-
-        <div class="compare-grid">
-          <!-- Axis 1 -->
-          <article class="compare-card">
-            <div class="compare-axis">
-              <span class="axis-num tabular-nums">01</span>
-              <h3>신청 편의성</h3>
-            </div>
-            <div class="compare-side is-before">
-              <span class="side-label">기존 · 공문 / 메일 / 엑셀</span>
-              <p>양식 버전 혼선, IP·스펙 오타, 대리 신청 사번 누락으로 평균 2~3회 보완 메일이 왕복합니다.</p>
-            </div>
-            <div class="compare-side is-after">
-              <span class="side-label">도입 후 · 통합 신청포탈</span>
-              <p>보유 Cloud PC 정보 자동 조회 + <code>[자원변경]</code> 퀵연동 + 6종 표준 입력 폼으로 첫 상신 정확도를 극대화합니다.</p>
-            </div>
-          </article>
-
-          <!-- Axis 2 -->
-          <article class="compare-card">
-            <div class="compare-axis">
-              <span class="axis-num tabular-nums">02</span>
-              <h3>망분리 · 권한 오배정 방지</h3>
-            </div>
-            <div class="compare-side is-before">
-              <span class="side-label">기존 · 담당자 육안 확인</span>
-              <p>스마트워크·인터넷·SBC·운영/개발 망이 뒤섞여 잘못된 망에 VM을 증설하거나 권한을 회수 누락합니다.</p>
-            </div>
-            <div class="compare-side is-after">
-              <span class="side-label">도입 후 · 코드 레벨 교차 검증</span>
-              <p>4대 표준 망 코드가 신청·인수인계·삭제 전 단계에 고정되며 타 망 교차 요청 시 <code>400</code> 오류로 즉시 차단합니다.</p>
-            </div>
-          </article>
-
-          <!-- Axis 3 -->
-          <article class="compare-card">
-            <div class="compare-axis">
-              <span class="axis-num tabular-nums">03</span>
-              <h3>운영자 이중 입력 해소</h3>
-            </div>
-            <div class="compare-side is-before">
-              <span class="side-label">기존 · 사후 수작업 전파</span>
-              <p>작업 완료 후 엑셀 자산 대장 수정, 메일 발송, 주간보고 집계, VoC 이력 정리를 각각 수작업으로 재입력합니다.</p>
-            </div>
-            <div class="compare-side is-after">
-              <span class="side-label">도입 후 · 단일 원클릭 자동 연동</span>
-              <p><code>실무자 반영</code> 1회 클릭으로 Cloud PC 스펙·소유자 갱신, CMDB·알림 로그·감사원장이 원자적으로 기록됩니다.</p>
-            </div>
-          </article>
-
-          <!-- Axis 4 -->
-          <article class="compare-card">
-            <div class="compare-axis">
-              <span class="axis-num tabular-nums">04</span>
-              <h3>보안 감사 증적 대응</h3>
-            </div>
-            <div class="compare-side is-before">
-              <span class="side-label">기존 · 메일함 사후 추적</span>
-              <p>정기 감사 때마다 승인 메일, 공문 스캔본, 작업 변경 내역을 수일간 취합하며 위변조 통제가 어렵습니다.</p>
-            </div>
-            <div class="compare-side is-after">
-              <span class="side-label">도입 후 · 불변 WORM 감사원장</span>
-              <p>로그인·Before/After JSON 변경이력이 DB 트리거로 보호되며 RFC 5424 Syslog 및 수식 방어 XLSX로 즉시 추출됩니다.</p>
-            </div>
-          </article>
-        </div>
+        <div class="faq-list" id="faq-list"></div>
       </div>
     </section>
 
     <!-- =====================================================================
-         5. All-in-One Module Ecosystem (Bento Grid)
+         7. Luxury Contact Banner (No Private GitHub Link)
          ===================================================================== -->
-    <section class="section section-alt" id="modules">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">MODULAR ECOSYSTEM</span>
-          <h2 class="section-title">단일 신청포탈에서 확장되는 올인원 운영 생태계</h2>
-          <p class="section-desc">
-            필요한 모듈만 선택 도입하거나 전체 스위트로 연결할 수 있습니다. 각 카드를 클릭하면 <strong>화면 구성 · 해결 과제 · 핵심 보안 설계</strong>를 상세히 확인할 수 있습니다.
-          </p>
-        </div>
-
-        <div class="bento-grid" id="bento-grid">
-          <button type="button" class="bento-card bento-wide bento-featured" data-module-id="srm">
-            <div class="bento-top">
-              <span class="bento-tag tag-blue">CORE · :8092</span>
-              <span class="bento-action">상세 보기 →</span>
-            </div>
-            <h3>VDI 통합 신청포탈 (SRM)</h3>
-            <p>4대 망분리 교차 차단, 6종 통합 신청 폼, 5단계 전자결재, PC 레지스트리 사번 HMAC SSO, 홈 대시보드·리포트·불변 감사원장을 단일 모듈로 제공합니다.</p>
-            <div class="bento-meta">
-              <span>6종 분류 × 4대 망</span>
-              <span>5단계 전자결재</span>
-              <span>XLSX 수식 방어</span>
-            </div>
-          </button>
-
-          <button type="button" class="bento-card bento-wide" data-module-id="cmdb">
-            <div class="bento-top">
-              <span class="bento-tag tag-indigo">ASSET &amp; IPAM</span>
-              <span class="bento-action">상세 보기 →</span>
-            </div>
-            <h3>인프라 형상 &amp; 만료 트래커 (CMDB)</h3>
-            <p>서브넷 IPAM 히트맵, 42U 랙 실장도, SSL·라이선스 만료 자동 스캐너(LIMIT 200 안전 상한), 지연 파싱 OpenXML 엑셀 임포터를 통합했습니다.</p>
-            <div class="bento-meta">
-              <span>IPAM 히트맵</span>
-              <span>42U 랙 뷰</span>
-              <span>SSL 만료 트래커</span>
-            </div>
-          </button>
-
-          <button type="button" class="bento-card" data-module-id="monitor">
-            <div class="bento-top">
-              <span class="bento-tag tag-teal">OBSERVABILITY</span>
-              <span class="bento-action">상세 보기 →</span>
-            </div>
-            <h3>실시간 인프라 관제 모니터</h3>
-            <p>허니콤·풀 타일 시각화, Zabbix API 연동, 중지/미수집 상태 회색 분리, 지수 백오프 폴링 및 SSRF 차단 CIDR 화이트리스트를 지원합니다.</p>
-            <div class="bento-meta">
-              <span>허니콤 히트맵</span>
-              <span>SSRF 차단</span>
-            </div>
-          </button>
-
-          <button type="button" class="bento-card" data-module-id="incidents">
-            <div class="bento-top">
-              <span class="bento-tag tag-amber">KNOWLEDGE BASE</span>
-              <span class="bento-action">상세 보기 →</span>
-            </div>
-            <h3>장애 지식고 &amp; 표준 플레이북</h3>
-            <p>FTS5 전문 검색(구형 SQLite LIKE 폴백), 선형 PEM/시크릿 자동 마스킹(ReDoS 차단), CMDB·칸반 연계 장애 대응 이력 관리.</p>
-            <div class="bento-meta">
-              <span>시크릿 자동 마스킹</span>
-              <span>FTS5 검색</span>
-            </div>
-          </button>
-
-          <button type="button" class="bento-card" data-module-id="kanban">
-            <div class="bento-top">
-              <span class="bento-tag tag-blue">COLLABORATION</span>
-              <span class="bento-action">상세 보기 →</span>
-            </div>
-            <h3>업무 칸반 &amp; 일정 달력</h3>
-            <p>개인/공용 이중 워크스페이스(비공개 메모 키 제거 격리), 검토/승인 잠금, 무의존성 A4/A3 WBS 간트 PDF 및 통합 일정 허브.</p>
-            <div class="bento-meta">
-              <span>WBS 1페이지 PDF</span>
-              <span>낙관적 락 409</span>
-            </div>
-          </button>
-
-          <button type="button" class="bento-card" data-module-id="weekly">
-            <div class="bento-top">
-              <span class="bento-tag tag-teal">REPORTING</span>
-              <span class="bento-action">상세 보기 →</span>
-            </div>
-            <h3>주간보고 자동 취합</h3>
-            <p>주간 회차 자동 생성, 전주 미완료 Action Item 승계, 칸반·CMDB 연동, A4 가로 인쇄 조판 및 공식 서식 OpenXML(<code>.xlsx</code>) 발행.</p>
-            <div class="bento-meta">
-              <span>자동 승계</span>
-              <span>A4 조판 발행</span>
-            </div>
-          </button>
-
-          <button type="button" class="bento-card bento-wide" data-module-id="voc">
-            <div class="bento-top">
-              <span class="bento-tag tag-indigo">SUPPORT &amp; CONTACT</span>
-              <span class="bento-action">상세 보기 →</span>
-            </div>
-            <h3>관계사 VoC &amp; 비상연락망</h3>
-            <p>사번 기반 스마트 KB 자동 추천, 일일 SVG 통계, 청크 스트리밍 CSV, 초성·다중 AND 검색 및 서버사이드 개인정보 마스킹·블러를 통합합니다.</p>
-            <div class="bento-meta">
-              <span>스마트 KB</span>
-              <span>서버사이드 마스킹</span>
-              <span>초성 · AND 검색</span>
-            </div>
-          </button>
-
-          <button type="button" class="bento-card bento-wide" data-module-id="community">
-            <div class="bento-top">
-              <span class="bento-tag tag-slate">FEEDBACK &amp; CULTURE</span>
-              <span class="bento-action">상세 보기 →</span>
-            </div>
-            <h3>현장 개선 보드 &amp; 사내 소통 모듈</h3>
-            <p>공개 로드맵형 개선요청·패치노트 보드와 칸반 2단계 선점 연동, 구내식단·소통 모듈을 단일 SSO 세션과 공통 상단 바로 자연스럽게 통합합니다.</p>
-            <div class="bento-meta">
-              <span>로드맵형 피드백</span>
-              <span>칸반 2단계 선점</span>
-              <span>단일 SSO 통합</span>
-            </div>
-          </button>
-        </div>
-
-        <div class="companion-strip" aria-label="확장 보안 및 검증 컴패니언 모듈">
-          <span class="companion-label">추가 연동 컴패니언:</span>
-          <button type="button" class="companion-chip" data-module-id="vault">엔터프라이즈 자격증명 볼트 (WebCrypto AES-256-GCM · TTL 열람 승인)</button>
-          <button type="button" class="companion-chip" data-module-id="compat">가상화 호환성 검증 도구 (OS/하이퍼바이저 격리 점검)</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         6. Air-Gapped Architecture & Financial-Grade Security Section
-         ===================================================================== -->
-    <section class="section" id="architecture">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">SECURITY &amp; ARCHITECTURE</span>
-          <h2 class="section-title">폐쇄망 특화 아키텍처 &amp; 금융권 수준 보안 설계</h2>
-          <p class="section-desc">
-            단일 장애점과 측면 이동(Lateral Movement) 위험을 줄이기 위해 2단계 HKDF 파생키, OS 계정 커널 격리, Read/Write 분리 SQLite WAL로 구성했습니다.
-          </p>
-        </div>
-
-        <!-- Pure Inline SVG Architecture Diagram -->
-        <div class="arch-diagram-card">
-          <div class="arch-diagram-head">
-            <h3>엔터프라이즈 폐쇄망 배포 아키텍처 (Zero External Network)</h3>
-            <span class="arch-tag">Air-Gapped · RFC 5869 HKDF · RFC 5424 Syslog</span>
-          </div>
-          <div class="arch-svg-wrap">
-            <svg class="arch-svg" viewBox="0 0 1120 350" role="img" aria-labelledby="arch-svg-title arch-svg-desc">
-              <title id="arch-svg-title">Ops-Portal 및 VDI SRM 폐쇄망 시스템 아키텍처 다이어그램</title>
-              <desc id="arch-svg-desc">사용자 브라우저와 PC 사번 HMAC SSO 에이전트에서 Nginx 리버스 프록시를 거쳐 Python 멀티 서비스 데몬 및 Read/Write 분리 SQLite WAL 불변 감사 트리거로 이어지는 구조와 RFC 5424 Syslog 단방향 전송 경로</desc>
-              <defs>
-                <marker id="arrow-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-fill" />
-                </marker>
-                <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-teal-fill" />
-                </marker>
-              </defs>
-
-              <!-- Outer Air-Gapped Boundary -->
-              <rect x="14" y="14" width="1092" height="322" rx="18" class="svg-boundary" stroke-dasharray="7 5" />
-              <text x="34" y="40" class="svg-boundary-label">AIR-GAPPED INTERNAL NETWORK (외부 인터넷 · CDN · 패키지 서버 0% 연결)</text>
-
-              <!-- Column 1: Client & PC Agent -->
-              <g transform="translate(34, 68)">
-                <rect width="210" height="196" rx="14" class="svg-node svg-node-client" />
-                <rect x="14" y="14" width="84" height="22" rx="11" class="svg-chip-blue" />
-                <text x="56" y="29" text-anchor="middle" class="svg-chip-text">CLIENT LAYER</text>
-                <text x="14" y="60" class="svg-node-title">사용자 브라우저</text>
-                <text x="14" y="79" class="svg-node-sub">Strict CSP · Vanilla JS</text>
-                <line x1="14" y1="96" x2="196" y2="96" class="svg-divider" />
-                <rect x="14" y="110" width="182" height="72" rx="10" class="svg-subbox" />
-                <text x="26" y="132" class="svg-sub-title">PC 사번 SSO 에이전트</text>
-                <text x="26" y="150" class="svg-sub-mono">127.0.0.1:18081 (Loopback)</text>
-                <text x="26" y="168" class="svg-sub-text">15s Nonce · HMAC-SHA256 v2</text>
-              </g>
-
-              <!-- Arrow 1 -> 2 -->
-              <path d="M 244 166 L 292 166" class="svg-conn-main" marker-end="url(#arrow-main)" />
-              <text x="268" y="154" text-anchor="middle" class="svg-conn-label">HTTPS</text>
-              <text x="268" y="182" text-anchor="middle" class="svg-conn-label">POST SSO</text>
-
-              <!-- Column 2: Nginx Reverse Proxy -->
-              <g transform="translate(298, 68)">
-                <rect width="196" height="196" rx="14" class="svg-node svg-node-proxy" />
-                <rect x="14" y="14" width="90" height="22" rx="11" class="svg-chip-indigo" />
-                <text x="59" y="29" text-anchor="middle" class="svg-chip-text">EDGE PROXY</text>
-                <text x="14" y="60" class="svg-node-title">Nginx Reverse Proxy</text>
-                <text x="14" y="79" class="svg-node-sub">TLS 종단 · 단일 게이트웨이</text>
-                <line x1="14" y1="96" x2="182" y2="96" class="svg-divider" />
-                <text x="14" y="118" class="svg-bullet">• Strict CSP / HSTS / XFO</text>
-                <text x="14" y="139" class="svg-bullet">• 경로별 Rate Limit 보호</text>
-                <text x="14" y="160" class="svg-bullet">• X-Real-IP 신뢰 프록시 검증</text>
-                <text x="14" y="181" class="svg-bullet">• 본문 상한 · 타임아웃 정합</text>
-              </g>
-
-              <!-- Arrow 2 -> 3 -->
-              <path d="M 494 166 L 542 166" class="svg-conn-main" marker-end="url(#arrow-main)" />
-              <text x="518" y="154" text-anchor="middle" class="svg-conn-label">HKDF</text>
-              <text x="518" y="182" text-anchor="middle" class="svg-conn-label">HMAC</text>
-
-              <!-- Column 3: Python Multi-Service Daemons -->
-              <g transform="translate(548, 56)">
-                <rect width="276" height="220" rx="14" class="svg-node svg-node-app" />
-                <rect x="14" y="14" width="128" height="22" rx="11" class="svg-chip-teal" />
-                <text x="78" y="29" text-anchor="middle" class="svg-chip-text">STDLIB DAEMONS (×13)</text>
-                <text x="14" y="59" class="svg-node-title">Zero-Dependency Python 3</text>
-                <text x="14" y="77" class="svg-node-sub">BoundedSemaphore(64) · Queue 128</text>
-
-                <!-- Service boxes -->
-                <rect x="14" y="90" width="118" height="50" rx="8" class="svg-svc-box" />
-                <text x="73" y="111" text-anchor="middle" class="svg-svc-title">Ops-Portal IdP</text>
-                <text x="73" y="128" text-anchor="middle" class="svg-svc-sub">SSO · 세션 회수 전파</text>
-
-                <rect x="144" y="90" width="118" height="50" rx="8" class="svg-svc-box svg-svc-accent" />
-                <text x="203" y="111" text-anchor="middle" class="svg-svc-title">VDI SRM 포탈</text>
-                <text x="203" y="128" text-anchor="middle" class="svg-svc-sub">4대 망 · 5단계 결재</text>
-
-                <rect x="14" y="148" width="118" height="56" rx="8" class="svg-svc-box svg-svc-tier1" />
-                <text x="73" y="169" text-anchor="middle" class="svg-svc-title">Tier-1 커널 격리</text>
-                <text x="73" y="185" text-anchor="middle" class="svg-svc-sub">Vault · Monitor 전용 계정</text>
-                <text x="73" y="198" text-anchor="middle" class="svg-svc-mini">개별 파생키 env 분리</text>
-
-                <rect x="144" y="148" width="118" height="56" rx="8" class="svg-svc-box" />
-                <text x="203" y="169" text-anchor="middle" class="svg-svc-title">운영 확장 스위트</text>
-                <text x="203" y="185" text-anchor="middle" class="svg-svc-sub">CMDB · 장애 · 칸반</text>
-                <text x="203" y="198" text-anchor="middle" class="svg-svc-mini">주간보고 · VoC · 일정</text>
-              </g>
-
-              <!-- Arrow 3 -> 4 -->
-              <path d="M 824 166 L 872 166" class="svg-conn-main" marker-end="url(#arrow-main)" />
-              <text x="848" y="154" text-anchor="middle" class="svg-conn-label">WAL</text>
-              <text x="848" y="182" text-anchor="middle" class="svg-conn-label">R/W 분리</text>
-
-              <!-- Column 4: SQLite WAL & Immutable Audit -->
-              <g transform="translate(878, 68)">
-                <rect width="208" height="196" rx="14" class="svg-node svg-node-db" />
-                <rect x="14" y="14" width="96" height="22" rx="11" class="svg-chip-amber" />
-                <text x="62" y="29" text-anchor="middle" class="svg-chip-text">DATA &amp; AUDIT</text>
-                <text x="14" y="60" class="svg-node-title">SQLite WAL 엔진</text>
-                <text x="14" y="79" class="svg-node-sub">busy_timeout = 15,000ms</text>
-                <line x1="14" y1="96" x2="194" y2="96" class="svg-divider" />
-                <rect x="14" y="109" width="180" height="32" rx="7" class="svg-subbox" />
-                <text x="104" y="129" text-anchor="middle" class="svg-sub-text">교차 조회 query_only=ON</text>
-                <rect x="14" y="149" width="180" height="34" rx="7" class="svg-subbox svg-subbox-warn" />
-                <text x="104" y="170" text-anchor="middle" class="svg-sub-title">BEFORE UPDATE/DELETE 차단</text>
-              </g>
-
-              <!-- Bottom: SIEM / Unidirectional Syslog + Backup -->
-              <path d="M 686 276 L 686 296 L 860 296" class="svg-conn-teal" marker-end="url(#arrow-teal)" />
-              <rect x="866" y="280" width="220" height="34" rx="10" class="svg-siem-bar" />
-              <text x="976" y="301" text-anchor="middle" class="svg-siem-text">RFC 5424 Syslog/SIEM 단방향 연동</text>
-
-              <rect x="34" y="280" width="590" height="34" rx="10" class="svg-bottom-note" />
-              <text x="329" y="301" text-anchor="middle" class="svg-bottom-text">실시간 allowed_ips 동기화 · 백채널 전역 세션 회수 · 온라인 backup() + 30회 로테이션</text>
-            </svg>
-          </div>
-        </div>
-
-        <!-- 6 Security Checklist Cards -->
-        <div class="security-grid">
-          <article class="sec-card">
-            <div class="sec-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
-            </div>
-            <h3>Strict CSP (인라인 스크립트 원천 차단)</h3>
-            <p><code>default-src 'self'</code> 정책 하에 인라인 이벤트·스타일 속성을 0건으로 통제하고 XSS 공격 표면을 최소화했습니다.</p>
-          </article>
-
-          <article class="sec-card">
-            <div class="sec-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-            </div>
-            <h3>Challenge-Response 단말 사번 인증</h3>
-            <p>15초 일회성 Nonce와 로컬 루프백 에이전트의 HMAC-SHA256 v2 서명 어설션, 허용 Origin 화이트리스트로 단말 위변조를 방어합니다.</p>
-          </article>
-
-          <article class="sec-card">
-            <div class="sec-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" r="2"></circle><circle cx="15" cy="12" r="2"></circle><circle cx="10" cy="18" r="2"></circle></svg>
-            </div>
-            <h3>Cross-Tenant &amp; 망분리 교차 검증</h3>
-            <p>4대 망 코드 레벨 교차 차단, 실시간 <code>allowed_ips</code> 정책 동기화, 비활성·강등 계정 전역 백채널 세션 회수를 기본 내장했습니다.</p>
-          </article>
-
-          <article class="sec-card">
-            <div class="sec-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="9" y1="15" x2="15" y2="15"></line></svg>
-            </div>
-            <h3>BEFORE UPDATE/DELETE 감사 불변성</h3>
-            <p>SQLite 트리거가 감사 원장의 수정·삭제를 DB 레벨에서 원천 차단하며, Before/After JSON 및 RFC 5424 Syslog로 실시간 연계됩니다.</p>
-          </article>
-
-          <article class="sec-card">
-            <div class="sec-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path></svg>
-            </div>
-            <h3>수식 인젝션 방어 OpenXML 엑셀 엔진</h3>
-            <p>외부 라이브러리 없이 순수 표준 라이브러리로 <code>.xlsx</code>를 생성하며 <code>=</code>·<code>+</code>·<code>-</code>·<code>@</code> 수식 주입 문자를 자동 무력화합니다.</p>
-          </article>
-
-          <article class="sec-card">
-            <div class="sec-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-            </div>
-            <h3>외부 망 연결 없이 5분 내 단일 압축파일 배포</h3>
-            <p><code>pip</code>/<code>npm</code> 없이 단일 <code>tar.gz</code>와 SHA-256 검증, 기존 DB·설정을 보존하는 무손실 패치 스크립트로 신속히 반영됩니다.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         7. Impact Summary + Smart Inquiry Builder CTA
-         ===================================================================== -->
-    <section class="section section-alt" id="impact">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">EXPECTED IMPACT</span>
-          <h2 class="section-title">도입 즉시 체감하는 운영 지표 변화</h2>
-          <p class="section-desc">
-            내부 운영 환경 기준 워크플로 설계 목표치 및 정량 개선 구조입니다.
-          </p>
-        </div>
-
-        <div class="impact-grid">
-          <article class="impact-card">
-            <span class="impact-kicker">REQUEST TURNAROUND</span>
-            <strong class="impact-num tabular-nums">100%<span> 추적 가능</span></strong>
-            <div class="impact-bar" aria-hidden="true"><span class="bar-fill fill-92"></span></div>
-            <p>신청 상신부터 5단계 결재·실무 반영·최종 확인까지 모든 단계 병목 구간과 처리 일시가 실시간 집계됩니다.</p>
-          </article>
-          <article class="impact-card">
-            <span class="impact-kicker">CROSS-ZONE ERRORS</span>
-            <strong class="impact-num tabular-nums">0<span>건 원천 차단</span></strong>
-            <div class="impact-bar" aria-hidden="true"><span class="bar-fill fill-100"></span></div>
-            <p>담당자 숙련도에 의존하던 망분리 검증을 시스템 정책으로 전환하여 타 망 교차 증설·인수인계 사고를 막습니다.</p>
-          </article>
-          <article class="impact-card">
-            <span class="impact-kicker">INFRASTRUCTURE FOOTPRINT</span>
-            <strong class="impact-num tabular-nums">1<span>대 경량 서버</span></strong>
-            <div class="impact-bar" aria-hidden="true"><span class="bar-fill fill-84"></span></div>
-            <p>별도 상용 WAS·외부 DB 라이선스 없이 표준 리눅스 서버 + Python 3 + SQLite WAL 조합으로 즉시 운영 가능합니다.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact-section" id="contact">
-      <div class="container">
-        <div class="contact-card">
-          <div class="contact-info">
-            <span class="section-eyebrow">CONTACT &amp; PILOT</span>
-            <h2 class="section-title">우리 조직의 망 정책과 결재선에 맞춰 구축해 드립니다</h2>
-            <p class="section-desc">
-              관계사별 망분리 코드, 3~7단계 커스텀 전자결재선, AD/HR 인사 연동, 온프레미스 파일럿 배포 및 기술 자문까지
-              우측 빌더에서 옵션을 선택하시면 정돈된 문의 메일 본문이 자동 생성됩니다.
+    <section class="section section-contact" id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <span class="eyebrow-gold">CONTACT</span>
+            <h2>직접 작동하는 결과물로 이야기합니다.</h2>
+            <p>
+              <strong>그림자 시선</strong> · IT 운영/인프라 엔지니어 (AI 개발자)<br />
+              현장의 불편을 끝까지 해결하는 운영 자동화와 AI 도구 개발에 대해 편하게 이야기 나누고 싶습니다.
             </p>
-            <ul class="contact-highlights">
-              <li>
-                <span class="ch-dot" aria-hidden="true"></span>
-                <span><strong>빠른 파일럿 검토:</strong> 폐쇄망 반입용 단일 압축 패키지 &amp; 보안성 검토 자료 패키지 구성</span>
-              </li>
-              <li>
-                <span class="ch-dot" aria-hidden="true"></span>
-                <span><strong>맞춤 커스터마이징:</strong> 조직별 로고·KRDS 문구·결재라인·SSO 레지스트리 키 자동 탐색 연동</span>
-              </li>
-              <li>
-                <span class="ch-dot" aria-hidden="true"></span>
-                <span><strong>오프라인 제안서 출력:</strong> 브라우저 인쇄(<code>Ctrl+P</code>) 시 A4 제안서 레이아웃으로 자동 변환</span>
-              </li>
-            </ul>
-            <div class="contact-direct">
-              <div><span class="cd-label">운영 / 구축 문의</span> <strong id="cfg-brand-name">Butech Enterprise Ops</strong></div>
-              <div><span class="cd-label">대표 이메일</span> <a id="cfg-email-link" href="mailto:contact@example.com">contact@example.com</a></div>
-              <div><span class="cd-label">기술 블로그 / GitHub</span> <a id="cfg-github-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">https://github.com/</a></div>
-            </div>
           </div>
-
-          <div class="inquiry-builder" aria-label="스마트 문의 양식 빌더">
-            <h3>스마트 문의 양식 빌더</h3>
-
-            <div class="field-block">
-              <span class="field-label">도입 관심 분야</span>
-              <div class="choice-group" role="radiogroup" aria-label="도입 관심 분야" id="inq-topic-group">
-                <button type="button" class="choice-chip is-selected" role="radio" aria-checked="true" data-topic="VDI 신청포탈">VDI 신청포탈</button>
-                <button type="button" class="choice-chip" role="radio" aria-checked="false" data-topic="통합 운영포털">통합 운영포털</button>
-                <button type="button" class="choice-chip" role="radio" aria-checked="false" data-topic="폐쇄망 맞춤 개발">폐쇄망 맞춤 개발</button>
-              </div>
-            </div>
-
-            <div class="field-block">
-              <label class="field-label" for="inq-scale">예상 사용 규모</label>
-              <select id="inq-scale" class="form-control">
-                <option value="50명 이하 (파일럿 PoC)">50명 이하 (파일럿 PoC)</option>
-                <option value="50 ~ 300명 (부서·중형 조직)" selected>50 ~ 300명 (부서·중형 조직)</option>
-                <option value="300 ~ 1,000명 (엔터프라이즈)">300 ~ 1,000명 (엔터프라이즈)</option>
-                <option value="1,000명 이상 (멀티 관계사)">1,000명 이상 (멀티 관계사)</option>
-              </select>
-            </div>
-
-            <div class="field-block">
-              <label class="field-label" for="inq-org">소속 / 담당자 (선택)</label>
-              <input id="inq-org" type="text" class="form-control" maxlength="80" placeholder="예: 알파금융그룹 IT인프라팀 담당자" />
-            </div>
-
-            <div class="field-block">
-              <label class="field-label" for="inq-memo">간단 메모 (망 구조 · 희망 일정 등)</label>
-              <textarea id="inq-memo" class="form-control" rows="3" maxlength="500" placeholder="예: 스마트워크/인터넷 2개 망 VDI 신청 및 기존 AD 사번 SSO 연동 검토 희망"></textarea>
-            </div>
-
-            <div class="inquiry-preview-wrap">
-              <div class="preview-bar-label">자동 생성된 문의 본문 미리보기</div>
-              <pre id="inq-preview" class="inquiry-preview" aria-live="polite"></pre>
-            </div>
-
-            <div class="inquiry-actions">
-              <button type="button" class="btn btn-secondary" id="inq-copy-btn">
-                <span aria-hidden="true">📋</span> 문의 내용 복사
-              </button>
-              <a class="btn btn-primary" id="inq-mailto-btn" href="mailto:contact@example.com">
-                <span aria-hidden="true">✉️</span> 이메일로 바로 보내기
-              </a>
-            </div>
-            <p class="inquiry-note" id="inq-feedback" aria-live="polite"></p>
+          <div class="contact-actions">
+            <button type="button" class="btn btn-gold btn-lg" data-copy-email="info@bubutech2.com">info@bubutech2.com 복사</button>
+            <a href="mailto:info@bubutech2.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%AC%B8%EC%9D%98%5D%20%EA%B7%B8%EB%A6%BC%EC%9E%90%20%EC%8B%9C%EC%84%A0%EB%8B%98%EA%BB%98%20%EC%97%B0%EB%9D%BD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4" class="btn btn-wine btn-lg">이메일 바로 보내기</a>
+            <button type="button" class="btn btn-outline btn-lg" id="btn-print-footer">A4 PDF 저장</button>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- =====================================================================
-       Footer
-       ===================================================================== -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong id="footer-brand-name">Butech Enterprise Ops</strong>
-        <span>· Ops-Portal &amp; VDI SRM 정적 쇼케이스</span>
-      </div>
-      <div class="footer-note">
-        본 페이지의 모든 인물·조직·자산·IP(<code>192.0.2.x</code>, <code>198.51.100.x</code>, <code>203.0.113.x</code>)는 RFC 5737 문서 표준에 따른 가상 데모 데이터입니다.
-      </div>
-      <div class="footer-actions">
-        <button type="button" class="btn btn-ghost btn-xs" id="btn-print-proposal">인쇄 / PDF 제안서 출력</button>
-        <a href="#top" class="btn btn-ghost btn-xs">맨 위로 ↑</a>
-      </div>
+    <div class="wrap footer-inner">
+      <span><strong>그림자 시선</strong> · IT 운영/인프라 엔지니어 (AI 개발자)</span>
+      <span>모든 화면과 체험 데이터는 실제 기관·내부망과 무관한 100% 가상 테스트 데이터로 구성되었습니다.</span>
+      <a href="#top" class="footer-top-link">맨 위로 ↑</a>
     </div>
   </footer>
 
-  <!-- =====================================================================
-       Accessible Module Detail Modal / Drawer
-       ===================================================================== -->
-  <div class="modal-backdrop hidden" id="module-modal" role="dialog" aria-modal="true" aria-labelledby="module-modal-title">
+  <!-- Detail Modal (Clean Case Study for Interested Reviewers) -->
+  <div class="modal-backdrop hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="dm-title">
     <div class="modal-panel">
-      <div class="modal-header">
+      <div class="modal-head">
         <div>
-          <span class="bento-tag tag-blue" id="module-modal-tag">MODULE</span>
-          <h3 id="module-modal-title">모듈 상세 정보</h3>
+          <span class="eyebrow-gold" id="dm-kicker">MODULE</span>
+          <h3 id="dm-title">상세 보기</h3>
         </div>
-        <button type="button" class="btn-icon" id="module-modal-close" aria-label="모달 닫기">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+        <button type="button" class="btn-icon" id="dm-close" aria-label="창 닫기">✕</button>
       </div>
-      <div class="modal-body" id="module-modal-body"></div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" id="module-modal-demo-btn">라이브 체험으로 이동</button>
-        <button type="button" class="btn btn-primary" id="module-modal-ok-btn">닫기</button>
+      <div class="modal-body" id="dm-body"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-gold btn-sm" id="dm-ok">닫기</button>
       </div>
     </div>
   </div>
 
-  <!-- Global Copy/Feedback Toast -->
-  <div class="global-toast-host" id="global-toast-host" aria-live="polite"></div>
+  <!-- Full-Screen Lightbox -->
+  <div class="lightbox-backdrop hidden" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-caption">
+    <div class="lb-bar">
+      <span id="lb-caption">화면 확대 보기</span>
+      <div class="lb-actions">
+        <button type="button" class="btn btn-outline btn-xs" id="lb-prev">← 이전</button>
+        <span class="lb-count tabular-nums" id="lb-count">1 / 1</span>
+        <button type="button" class="btn btn-outline btn-xs" id="lb-next">다음 →</button>
+        <button type="button" class="btn btn-gold btn-xs" id="lb-close">닫기 ✕</button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <img src="" alt="" id="lb-img" />
+    </div>
+  </div>
+
+  <div class="toast-host" id="toast-host" aria-live="polite"></div>
 
   <script src="assets/js/showcase.js"></script>
 </body>

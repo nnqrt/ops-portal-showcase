@@ -1,2554 +1,1429 @@
 /* ==========================================================================
-   Ops-Portal & VDI SRM — Static Showcase Interactive Engine (Zero CDN)
-   Strict CSP Compliant: zero inline styles, zero inline handlers, pure DOM APIs
+   그림자 시선 — Obsidian Black & Wine-Gold Interactive Showcase Engine
+   Zero External CDN · Strict CSP Compliant (zero inline styles or handlers)
    ========================================================================== */
 (function () {
   "use strict";
 
   /* ------------------------------------------------------------------------
-     [커스텀 브랜드 / 연락처 변수] — 배포 전 아래 값만 수정하면 전체 반영됩니다.
+     1. Core 7 Flagship Editorial Items (Alternating Image-Text / Text-Image)
      ------------------------------------------------------------------------ */
-  const SHOWCASE_CONFIG = Object.freeze({
-    brandName: "Butech Enterprise Ops",
-    contactEmail: "contact@example.com",
-    blogOrGithubUrl: "https://github.com/",
-    productName: "Ops-Portal & VDI SRM",
-    demoOrgName: "가상금융지주",
-    demoOpsOrgName: "알파정보시스템",
-    versionLabel: "v2.8",
-  });
-
-  /* ------------------------------------------------------------------------
-     Constants & Domain Dictionaries (100% Virtual Demo Data / RFC 5737 IPs)
-     ------------------------------------------------------------------------ */
-  const NETWORK_ZONES = [
-    { code: "SMART", label: "스마트워크", short: "스마트워크", cls: "zone-smart" },
-    { code: "INET", label: "인터넷", short: "인터넷", cls: "zone-inet" },
-    { code: "SBC", label: "SBC", short: "SBC", cls: "zone-sbc" },
-    { code: "OPS_DEV", label: "운영/개발", short: "운영/개발", cls: "zone-ops" },
+  const EDITORIAL_ITEMS = [
+    {
+      id: "monitor",
+      num: "01 · 실시간 관제",
+      hrTitle: "회사 서버가 건강한지 한눈에 보는 신호등 지도",
+      hrDesc: "수십 대 서버를 매시간 일일이 접속해 확인하던 번거로움을 없앴습니다. 정상은 초록, 주의는 노랑, 위험은 빨강, 점검 중지는 회색으로 분리해 누구나 1초 만에 이상을 파악합니다.",
+      hrPoint: "점검 중지 장비를 회색으로 따로 분리해 불필요한 오탐 피로도를 줄이고, 정시 보고 문구까지 버튼 한 번에 복사합니다.",
+      techTitle: "실시간 다중 서버 벌집 관제 & 자동 보고 엔진",
+      techDesc: "다중 수집기 폴링과 접속 게이트웨이 응답 지연 감시를 외부 패키지 0개로 구현했습니다. 정상·주의·경고·미수집(회색) 4단계 상태를 육각형 밀집 지도로 시각화합니다.",
+      techPoint: "복합 인덱스 조회 최적화 · 지수 백오프 폴링 · 허용 대역 화이트리스트(SSRF 차단) · 권한 계정 커널 분리",
+      slides: [
+        { src: "assets/img/monitor-honeycomb.webp", label: "16대 서버 실시간 신호등 벌집 지도" },
+      ],
+      problem: "서버와 접속 관문을 매시간 여러 콘솔에서 따로 확인해야 했고, 점검 중인 장비도 경고로 떠서 야간 피로도가 컸습니다.",
+      design: "한눈에 밀집 상태를 읽는 육각형 신호등 지도와 회색 중지 상태 분리, 클릭 한 번의 자동 보고 문구 생성기를 결합했습니다.",
+      result: "이상 징후 파악 시간을 수초로 줄이고, 매일 반복되던 정시 보고 작성 공수를 대폭 단축했습니다.",
+      sandboxApp: "monitor",
+    },
+    {
+      id: "cmdb",
+      num: "02 · 장비 · 주소 지도",
+      hrTitle: "전산실 장비 위치와 인터넷 주소(IP)를 보는 시각 지도",
+      hrDesc: "담당자마다 다르게 저장해 꼬이던 엑셀 대장을 전산실 랙 그림과 주소 지도로 바꿨습니다. 빈 칸 찾기와 보안 인증서 만료 사전 알림까지 자동으로 챙겨줍니다.",
+      hrPoint: "사용률이 85%를 넘은 주소 구역과 만료가 다가온 보안 인증서를 미리 알려주어 서비스 중단 사고를 예방합니다.",
+      techTitle: "42U 전·후면 랙 실장도 · 계층 주소 맵 · 만료 스캐너",
+      techDesc: "전산실 랙 공간(전/후면), 254칸 주소 사용률 히트맵, 인증서·라이선스 만료 자동 스캐너, 대용량 엑셀 지연 파싱 임포터를 하나로 통합했습니다.",
+      techPoint: "단일 시트 지연 파싱(15MB) · 500건 청크 조회 · 동시 수정 충돌 방어(낙관적 락 409) · 스캔 안전 상한",
+      slides: [
+        { src: "assets/img/cmdb-rack.webp", label: "전산실 42칸 장비 랙 위치 지도" },
+        { src: "assets/img/cmdb-ipam.webp", label: "254칸 인터넷 주소(IP) 사용 현황 지도" },
+      ],
+      problem: "복제된 엑셀 파일 때문에 주소가 중복 할당되거나, 전산실에 직접 들어가 빈 칸을 확인해야 하는 비효율이 반복되었습니다.",
+      design: "실제 전산실 랙 구조를 그대로 그린 비교 지도와 254칸 주소 히트맵, 만료 자동 알림을 한 화면에 연결했습니다.",
+      result: "장비 이설·신규 할당 시 충돌과 인증서 만료 누락 위험을 구조적으로 차단했습니다.",
+      sandboxApp: "rack",
+    },
+    {
+      id: "weekly",
+      num: "03 · 보고서 자동화",
+      hrTitle: "매주 하던 주간보고서를 자동으로 모아주는 도구",
+      hrDesc: "매주 팀원들의 엑셀·문서를 복사해 합치던 반복 작업을 없앴습니다. 작업 보드와 장비 현황을 자동으로 끌어오고, 지난주 미완료 업무도 빠짐없이 이어집니다.",
+      hrPoint: "담당자 작성 완료 현황을 실시간으로 확인하고, 버튼 한 번으로 A4 인쇄본과 공식 엑셀 파일로 바로 발행합니다.",
+      techTitle: "교차 서비스 연동 주간보고 자동 취합 & 공식 서식 발행",
+      techDesc: "작업 보드·장비 대장과 읽기 전용으로 연동해 정기 회차를 자동 생성합니다. 외부 라이브러리 없이 표준 모듈만으로 공식 서식 엑셀과 A4 가로 인쇄 조판을 생성합니다.",
+      techPoint: "읽기/쓰기 요청 분리 · 미래 회차 전용 전파(과거 발행본 무결성 보존) · 엑셀 수식 인젝션 방어",
+      slides: [
+        { src: "assets/img/weekly-report.webp", label: "정기 주간보고서 자동 취합 · 발행 화면" },
+      ],
+      problem: "매주 여러 팀원의 보고 내용을 수동으로 복붙하느라 서식이 깨지고 미완료 과제가 누락되는 일이 잦았습니다.",
+      design: "정기 회차 자동 생성, 전주 미완료 자동 승계, 작업 보드 1클릭 반영, 인쇄·엑셀 즉시 출력을 하나로 묶었습니다.",
+      result: "매주 소요되던 보고서 취합 시간을 획기적으로 줄이면서도 과거 보고 이력을 안전하게 보존합니다.",
+      sandboxApp: null,
+    },
+    {
+      id: "kanban",
+      num: "04 · 협업 · 일정 통합",
+      hrTitle: "팀 업무 진행과 일정을 한눈에 보는 작업 보드 · 달력",
+      hrDesc: "외부 클라우드 협업 툴을 쓰기 어려운 보안 환경에서도 드래그 작업 보드, 막대 일정표, 통합 월간 달력으로 팀 전체의 할 일과 휴가·작업 일정을 한눈에 맞춥니다.",
+      hrPoint: "개인 비공개 메모는 안전하게 숨기면서, 팀 작업 마감일·인증서 만료일·점심 모임까지 한 달력에 겹쳐 봅니다.",
+      techTitle: "이중 워크스페이스 칸반 · 3단계 일정표 · 연합 달력 허브",
+      techDesc: "개인/공용 분리 작업 보드, 3단계 계층 일정표(1페이지 PDF 출력), 타 서비스 일정을 읽기 전용으로 중첩하는 통합 달력 엔진을 구축했습니다.",
+      techPoint: "비공개 메모 서버 응답 키 제거 격리 · 트랜잭션 내부 권한 재검증 · 비동기 동기화 큐 · 최근 90일 완료 필터",
+      slides: [
+        { src: "assets/img/kanban-board.webp", label: "팀 업무 진행 상태 보드" },
+        { src: "assets/img/kanban-gantt.webp", label: "3단계 계층 일정 막대 타임라인" },
+        { src: "assets/img/calendar-view.webp", label: "팀 일정 · 작업 · 만료일 통합 달력" },
+      ],
+      problem: "작업 일정은 메모에, 인증서 만료는 대장에, 휴가는 메일에 흩어져 있어 일정이 겹쳐도 미리 알기 어려웠습니다.",
+      design: "보드·일정표·월간 달력을 서로 자동 연동하고, 공용 화면에서는 개인 비공개 메모가 아예 전송되지 않게 격리했습니다.",
+      result: "외부 유료 협업 도구 없이도 팀 전체의 진척률과 일정 충돌 위험을 실시간으로 관리할 수 있게 되었습니다.",
+      sandboxApp: null,
+    },
+    {
+      id: "warroom",
+      num: "05 · 장애 대응 · 지식 백과",
+      hrTitle: "대규모 장애 때 수백 명을 지휘하는 상황실과 대응 백과",
+      hrDesc: "갑작스러운 전산 장애가 터졌을 때 누가 누구에게 연락했는지 카톡방에서 뒤섞이지 않게 실시간 선점 상황실을 만들고, 해결 노하우는 검색 가능한 백과로 쌓았습니다.",
+      hrPoint: "중요 우선 지원 대상자를 먼저 안내하고, 장애 기록에 섞인 비밀번호·인증키는 저장 순간 자동으로 가려줍니다.",
+      techTitle: "대규모 장애 1-Page 실시간 상황실 & 자동 마스킹 지식고",
+      techDesc: "초성 검색·1.5초 증분 동기화·동시 선점 충돌 방어(409)를 갖춘 장애 지휘 상황실과, 선형 시간 개인키 마스킹(ReDoS 차단)이 적용된 장애 조치 지식고입니다.",
+      techPoint: "1.5초 델타 동기화 · 낙관적 락 409 · O(N) 선형 비밀정보 마스킹 · 90일 장애 신호등 히트맵",
+      slides: [
+        { src: "assets/img/warroom-dashboard.webp", label: "대규모 전산 장애 1페이지 실시간 상황실" },
+        { src: "assets/img/incidents-kb.webp", label: "90일 장애 신호등 & 표준 대응 지식 백과" },
+      ],
+      problem: "대규모 장애 시 중복 통화 혼선이 컸고, 조치 기록을 공유할 때 실수로 비밀번호나 인증키가 노출될 위험이 있었습니다.",
+      design: "5단계 복구 현황판·실시간 통화 선점·문자 자동 복사와 더불어, 장애 백과 저장 시 민감정보를 강제 마스킹하게 설계했습니다.",
+      result: "복구 골든타임을 단축하고, 담당자가 바뀌어도 누구나 3초 검색으로 표준 대응 절차를 실행할 수 있습니다.",
+      sandboxApp: "security",
+    },
+    {
+      id: "request",
+      num: "06 · 신청 · 결재 · 상담",
+      hrTitle: "업무 PC 신청·결재부터 직원 상담까지 한 창구에서",
+      hrDesc: "공문과 엑셀을 메일로 주고받던 업무 PC 신청·사양 변경을 5단계 전자결재로 통합했습니다. 상담 창구에서는 사번만 치면 과거 문의와 비슷한 해결책을 추천해 줍니다.",
+      hrPoint: "서로 다른 보안 구역이 섞이는 신청 실수를 버튼 누르기 전에 막아주고, 처리가 끝나면 장비 대장까지 자동 갱신됩니다.",
+      techTitle: "보안 구역 교차 차단 전자결재 포탈 & 스마트 추천 상담 데스크",
+      techDesc: "구역별 교차 신청 서버 차단(400), 5단계 결재선, 수정·삭제 불가 감사원장과 전문 검색 기반 유사 증상 자동 추천 상담 플랫폼을 연동했습니다.",
+      techPoint: "구역 교차 코드 레벨 차단 · 위변조 방지 DB 트리거 · 1,000행 스트리밍 내보내기 · 락 외부 암호 검증",
+      slides: [
+        { src: "assets/img/srm-home.webp", label: "보유 업무 PC 확인 · 구역별 통합 신청 홈" },
+        { src: "assets/img/voc-desk.webp", label: "사번 자동조회 · 과거 해결책 추천 상담 데스크" },
+      ],
+      problem: "양식 오타와 구역 혼선으로 보완 메일이 여러 번 오갔고, 반복되는 직원 문의에 매번 처음부터 조사해야 했습니다.",
+      design: "보유 PC 자동 불러오기, 구역 불일치 사전 차단, 5단계 결재 자동 반영, 과거 유사 증상 추천 기능을 하나로 연결했습니다.",
+      result: "신청부터 승인·반영·상담 이력 관리까지 누락 없는 표준 업무 흐름을 완성했습니다.",
+      sandboxApp: "request",
+    },
+    {
+      id: "portal",
+      num: "07 · 통합 홈 · 사내 문화 · 보안",
+      hrTitle: "매일 켜고 싶은 통합 홈, 사내 맛집, 엿보기 방지 연락망",
+      hrDesc: "13개 업무 도구를 로그인 한 번으로 넘나드는 통합 홈에 계절별 디자인 테마와 사내 맛집·점심 모임 기능을 더해 매일 찾고 싶은 공간으로 만들었습니다.",
+      hrPoint: "비상연락망은 평상시 번호를 흐리게 가려 엿보기를 막고, 권한이 사라지면 모든 서비스에서 즉시 자동 로그아웃됩니다.",
+      techTitle: "단일 인증(SSO) 통합 허브 · 6종 시즌 테마 · 프라이버시 관제 보드",
+      techDesc: "13개 독립 서비스를 단일 슈퍼바이저로 관리하고, 2단계 파생키 인증·전역 즉시 세션 회수·서버사이드 번호 마스킹·순수 CSS/SVG 6계절 테마를 통합 적용했습니다.",
+      techPoint: "2단계 파생키 격리 인증 · 전역 2.5초 내 세션 회수 · 서버 응답 마스킹 + 화면 블러 · 무GPU 호환 테마",
+      slides: [
+        { src: "assets/img/portal-theme.webp", label: "계절 감성을 담은 통합 포털 홈 (크리스마스 테마)" },
+        { src: "assets/img/portal-home.webp", label: "한눈에 보는 기본 통합 포털 홈" },
+        { src: "assets/img/lunch-board.webp", label: "회사 주변 맛집 도감 & 점심 모임 모집" },
+        { src: "assets/img/emergency-contacts.webp", label: "초성 검색 & 화면 엿보기 방지 비상연락망" },
+      ],
+      problem: "업무 사이트마다 주소와 계정이 달라 불편했고, 딱딱한 화면 때문에 직원들이 꼭 필요할 때만 접속했습니다.",
+      design: "단일 로그인 허브와 계절 테마, 점심 모임 알림, 개인정보 보호가 기본 내장된 보안 비상연락망을 자연스럽게 통합했습니다.",
+      result: "보안 수준을 금융 규제 기준까지 끌어올리면서도 구성원 모두가 매일 즐겁게 쓰는 사내 플랫폼이 되었습니다.",
+      sandboxApp: "culture",
+    },
   ];
 
-  const ZONE_MAP = Object.fromEntries(NETWORK_ZONES.map((z) => [z.code, z]));
-
-  const CATEGORIES = [
+  /* ------------------------------------------------------------------------
+     2. 4 Companion Included Tools (Completing the 16 Pure Ops Tools)
+     ------------------------------------------------------------------------ */
+  const COMPANION_TOOLS = [
     {
-      code: "VDI_APPLY",
-      label: "VDI 신청",
-      notice: "결재 완료 및 실무자 반영 후 영업일 기준 1~2일 내 프로비저닝됩니다. 대상 망을 정확히 선택해 주십시오.",
-      defaultDateLabel: "생성 요청일",
+      id: "vault",
+      kicker: "보안 금고",
+      title: "비밀번호 안전 금고",
+      hrDesc: "중요한 서버 관리자 비밀번호를 브라우저 안에서 직접 암호화해 보관하고, 승인된 시간 동안만 열람합니다.",
+      techDesc: "브라우저 WebCrypto AES-256-GCM 종단간 암호화, 추출 불가 키 격리, 시간 제한 열람 승인 및 변경 이력을 구현했습니다.",
+      img: null,
+      problem: "공용 관리자 비밀번호가 문서나 메모로 공유되어 유출 및 변경 추적 불가 위험이 있었습니다.",
+      design: "서버조차 원본을 볼 수 없는 브라우저 내 종단간 암호화와 시간 제한 승인 절차를 적용했습니다.",
+      result: "외부 유료 보안 솔루션 없이 안전한 사내 자격증명 관리 체계를 마련했습니다.",
     },
     {
-      code: "VDI_DELETE",
-      label: "삭제",
-      notice: "삭제된 Cloud PC 데이터는 복구가 불가하므로 사전 백업 확인이 필수입니다. 타 망 자산 삭제 요청은 자동 차단됩니다.",
-      defaultDateLabel: "삭제 요청일",
+      id: "validator",
+      kicker: "사전 검증",
+      title: "서버 업데이트 사전 점검기",
+      hrDesc: "서버를 업데이트하기 전, 운영 중인 PC에 흔적을 남기지 않고 문제가 생길지 미리 자동으로 검사합니다.",
+      techDesc: "FastAPI 기반 무흔적(Zero-Footprint) 호환성 자동 검증 콘솔로 드라이버 이상·네트워크 오류를 PASS/WARN/FAIL로 판정합니다.",
+      img: "assets/img/xen-validator.webp",
+      problem: "대규모 패치 전 수십 대 PC의 호환성을 일일이 수동 점검하기 어렵고 테스트 도구가 운영 환경을 오염시킬 우려가 있었습니다.",
+      design: "인메모리 무흔적 검증 파이프라인과 실서버 없이 시험할 수 있는 모의 시뮬레이션 모드를 구축했습니다.",
+      result: "업데이트 후 발생할 수 있는 호환성 장애를 사전에 100% 걸러낼 수 있게 되었습니다.",
     },
     {
-      code: "VM_CHANGE",
-      label: "자원변경",
-      notice: "CPU·RAM·Disk 변경 시 일시 재부팅이 발생할 수 있습니다. 선택한 Cloud PC 소속 망과 동일한 망에서만 증설 가능합니다.",
-      defaultDateLabel: "변경 요청일",
+      id: "feedback",
+      kicker: "현장 소통",
+      title: "사내 개선 투표 보드",
+      hrDesc: "직원들의 불편 사항을 투표 보드로 모아 우선순위를 정하고, 반영 결과를 버전별 안내로 공유합니다.",
+      techDesc: "공개 로드맵형 투표 보드, AI 개발용 컨텍스트 프롬프트 1클릭 생성, 작업 보드 2단계 선점 연동을 구현했습니다.",
+      img: "assets/img/feedback-board.webp",
+      problem: "구두나 메신저로 들어온 개선 요청이 누락되거나 반영 여부를 요청자가 알기 어려웠습니다.",
+      design: "공감 투표 → 검토 → 작업 보드 전환 → 패치노트 발행까지 한눈에 추적하는 공개 보드를 만들었습니다.",
+      result: "현장 의견이 실제 기능 개선으로 이어지는 선순환 문화를 정착시켰습니다.",
     },
     {
-      code: "TEAM_FOLDER",
-      label: "팀폴더/프로젝트/TF",
-      notice: "공유폴더는 선택한 단일 망 내부에서만 접근 권한이 부여됩니다. 종료 시 반드시 권한제거를 신청해 주십시오.",
-      defaultDateLabel: "생성/종료 요청일",
-    },
-    {
-      code: "HANDOVER",
-      label: "인수인계",
-      notice: "인수인계는 동일한 망 내에서만 가능하며 반영 완료 시 CMDB 소유자가 인수자로 자동 이전됩니다.",
-      defaultDateLabel: "인수인계 요청일",
-    },
-    {
-      code: "ETC",
-      label: "기타",
-      notice: "정형 분류에 해당하지 않는 요청은 대상 망과 상세 사유를 구체적으로 입력해 주십시오.",
-      defaultDateLabel: "실행 요청일",
+      id: "switch",
+      kicker: "모던 웹",
+      title: "네트워크 스위치 대시보드",
+      hrDesc: "네트워크 장비의 48개 포트 연결 상태와 트래픽 추이를 모던 웹 차트로 직관적으로 확인합니다.",
+      techDesc: "React 19 · TypeScript · Tailwind v4 · TanStack · Recharts · PostgreSQL 기반으로 구축한 모던 풀스택 대시보드입니다.",
+      img: null,
+      problem: "명령어 화면으로만 확인하던 스위치 포트 상태와 장애 이력을 시각적으로 빠르게 파악할 도구가 필요했습니다.",
+      design: "48포트 실시간 상태 매트릭스와 시계열 트래픽 차트, 타입 안전한 서버-클라이언트 구조를 설계했습니다.",
+      result: "폐쇄망 경량 스택뿐 아니라 최신 React·TypeScript 모던 풀스택 역량까지 폭넓게 증명했습니다.",
     },
   ];
 
-  const CAT_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.code, c]));
-
-  const ROLE_PERSONAS = {
-    USER: { name: "홍길동 대리", dept: "디지털기획팀 · 가상금융지주", empNo: "E10042" },
-    APPROVER: { name: "이수민 팀장", dept: "디지털기획팀 · 가상금융지주", empNo: "E10008" },
-    OPERATOR: { name: "박준호 선임", dept: "IT통합운영팀 · 알파정보시스템", empNo: "E20015" },
-    ADMIN: { name: "최지영 관리자", dept: "통합시스템관리자 · 알파정보시스템", empNo: "E20001" },
-  };
-
-  const STEP_LABELS = [
-    "부서 승인",
-    "실무자 확인",
-    "팀장 검토",
-    "실무자 반영",
-    "부서, 신청자 확인",
+  /* ------------------------------------------------------------------------
+     3. Before & After Comparison Scenarios
+     ------------------------------------------------------------------------ */
+  const BA_SCENARIOS = [
+    {
+      beforeBadge: "기존 · 수동 점검 엑셀 & 메모장",
+      afterBadge: "구축 후 · 서버 신호등 지도",
+      afterImg: "assets/img/monitor-honeycomb.webp",
+      note: "매시간 여러 화면을 돌며 수동으로 적던 서버 점검이, 색상 신호등과 1클릭 보고 문구로 바뀌었습니다.",
+      rows: [
+        ["서버 #01~04", "직접 접속해 CPU 확인 중...", "15분 소요"],
+        ["서버 #05", "점검 중지인지 경고인지 헷갈림", "오탐 혼동"],
+        ["서버 #07", "느리다는 연락 받고 뒤늦게 발견", "대응 지연"],
+        ["정시 보고", "메모장 복사해서 메신저 수동 입력", "반복 피로"],
+      ],
+    },
+    {
+      beforeBadge: "기존 · 버전 꼬인 엑셀 장비·주소 대장",
+      afterBadge: "구축 후 · 전산실 랙 & 주소 지도",
+      afterImg: "assets/img/cmdb-rack.webp",
+      note: "담당자마다 다르게 저장된 엑셀 대신, 실제 전산실 랙 그림과 주소 지도로 충돌을 없앴습니다.",
+      rows: [
+        ["주소 대장", "파일이 5개 버전으로 제각각", "주소 충돌"],
+        ["전산실 랙", "빈 자리가 몇 칸인지 직접 확인", "현장 이동"],
+        ["보안 인증서", "만료일 누락으로 급하게 교체", "중단 위험"],
+        ["자산 합계", "엑셀 수식 깨짐(#REF!)", "재집계"],
+      ],
+    },
+    {
+      beforeBadge: "기존 · 단톡방·전화 혼선 장애 대응",
+      afterBadge: "구축 후 · 1페이지 실시간 장애 상황실",
+      afterImg: "assets/img/warroom-dashboard.webp",
+      note: "대규모 장애 시 중복 통화와 우선순위 누락을 없애고, 한 화면에서 실시간으로 복구를 지휘합니다.",
+      rows: [
+        ["단체 채팅", "누가 이 분께 전화하셨나요?", "중복 연락"],
+        ["우선 지원", "중요 마감 담당자 연락 누락", "민원 발생"],
+        ["종료 집계", "몇 대가 꺼졌는지 수동 카운트", "복구 지체"],
+        ["사후 보고", "채팅 내역 뒤져 보고서 재작성", "이중 업무"],
+      ],
+    },
+    {
+      beforeBadge: "기존 · 매주 복붙하는 주간보고서",
+      afterBadge: "구축 후 · 자동 취합 주간보고서",
+      afterImg: "assets/img/weekly-report.webp",
+      note: "작업 보드와 장비 현황을 자동으로 끌어와 매주 2시간 걸리던 보고서 취합을 10분으로 줄였습니다.",
+      rows: [
+        ["팀원 취합", "메일 본문 복사·글꼴 깨짐 수정", "서식 재편집"],
+        ["미완료 건", "지난주 숙제 깜빡하고 누락", "추적 단절"],
+        ["장비 수량", "다른 파일 보며 수기 재입력", "오타 위험"],
+        ["파일 발행", "문서·PDF·엑셀 따로따로 저장", "매주 2시간"],
+      ],
+    },
   ];
 
-  const APPROVER_POOL = {
-    0: ["이수민 팀장 (디지털기획팀)", "정하은 부서장 (경영지원팀)", "오승훈 실장 (리스크관리팀)"],
-    1: ["박준호 선임 (IT통합운영팀)", "김도윤 책임 (VDI운영파트)", "서민지 주임 (클라우드운영팀)"],
-    2: ["윤태호 팀장 (IT통합운영팀)", "한지훈 파트장 (인프라운영팀)"],
-    3: ["박준호 선임 (IT통합운영팀)", "김도윤 책임 (VDI운영파트)"],
-    4: ["신청자 · 소속 부서 자동 지정"],
-  };
-
-  const REPORT_SERIES = {
-    daily: [
-      { label: "12-24", smart: 42, inet: 24, sbc: 14, ops: 11, voc: 6 },
-      { label: "12-25", smart: 18, inet: 12, sbc: 9, ops: 6, voc: 2 },
-      { label: "12-26", smart: 48, inet: 29, sbc: 16, ops: 13, voc: 8 },
-      { label: "12-27", smart: 51, inet: 30, sbc: 18, ops: 14, voc: 5 },
-      { label: "12-28", smart: 56, inet: 33, sbc: 19, ops: 15, voc: 9 },
-      { label: "12-29", smart: 60, inet: 36, sbc: 21, ops: 16, voc: 7 },
-      { label: "12-30", smart: 64, inet: 38, sbc: 22, ops: 18, voc: 4 },
-    ],
-    monthly: [
-      { label: "7월", smart: 312, inet: 178, sbc: 102, ops: 84, voc: 48 },
-      { label: "8월", smart: 328, inet: 186, sbc: 110, ops: 90, voc: 44 },
-      { label: "9월", smart: 346, inet: 194, sbc: 116, ops: 92, voc: 52 },
-      { label: "10월", smart: 368, inet: 205, sbc: 124, ops: 98, voc: 39 },
-      { label: "11월", smart: 389, inet: 220, sbc: 131, ops: 106, voc: 34 },
-      { label: "12월", smart: 412, inet: 236, sbc: 138, ops: 114, voc: 28 },
-    ],
-    period: [
-      { label: "1분기", smart: 890, inet: 510, sbc: 295, ops: 240, voc: 156 },
-      { label: "2분기", smart: 965, inet: 548, sbc: 322, ops: 262, voc: 138 },
-      { label: "3분기", smart: 1042, inet: 592, sbc: 350, ops: 284, voc: 121 },
-      { label: "4분기", smart: 1169, inet: 661, sbc: 393, ops: 318, voc: 101 },
-    ],
-  };
-
-  const MODULE_DETAILS = {
-    srm: {
-      tag: "CORE · :8092",
-      tagClass: "tag-blue",
-      title: "VDI 통합 신청포탈 (SRM)",
-      summary: "관계사·부서별 VDI 신청·삭제·자원변경·팀폴더·인수인계·기타 6종 워크플로를 4대 망분리 정책과 5단계 전자결재로 통합합니다.",
-      pains: [
-        "공문·이메일·첨부 엑셀 왕복으로 인한 사번/IP 오기재 및 누락 해소",
-        "타 망 교차 신청·인수인계·삭제를 백엔드 코드 레벨(400)에서 사전 차단",
-        "실무자 반영 시 CMDB 자산 대장·알림 발송·불변 감사원장 원클릭 현행화",
-      ],
-      specs: [
-        "Python 3 표준 라이브러리 + Read/Write 분리 SQLite WAL",
-        "PC 레지스트리 15초 Nonce HMAC-SHA256 v2 자동 로그인 에이전트",
-        "순수 stdlib OpenXML(.xlsx) 내보내기 & 수식 인젝션 방어",
-        "관리자 전용 리포트(일별/월별/기간), 결재선 설정, 공지/FAQ CRUD",
-      ],
-      wire: ["HOME", "APPLY", "APPROVE", "CMDB SYNC", "AUDIT"],
+  /* ------------------------------------------------------------------------
+     4. 4 Concise FAQ Items
+     ------------------------------------------------------------------------ */
+  const FAQ_ITEMS = [
+    {
+      q: "인터넷이 안 되는 환경에서도 정말 설치해서 쓸 수 있나요?",
+      a: "네. 외부 유료 프로그램이나 인터넷 다운로드 없이 서버에 기본으로 들어있는 기능만으로 5분 안에 설치·실행되도록 만들었습니다. 보안이 엄격한 기업 내부망에서도 바로 운영할 수 있습니다.",
     },
-    monitor: {
-      tag: "OBSERVABILITY",
-      tagClass: "tag-teal",
-      title: "실시간 인프라 관제 모니터",
-      summary: "Zabbix 연동 및 런처 에이전트 상태를 허니콤 히트맵과 풀 타일로 시각화해 장애 전조와 중지 상태를 즉시 구분합니다.",
-      pains: [
-        "주의(노랑)와 중지/미수집(회색) 상태를 명확히 분리해 오탐 피로도 절감",
-        "백그라운드 폴링 Double-Checked Locking 및 지수 백오프로 DB 경합 차단",
-        "런처 설정·테스트 ADMIN 전용 + 허용 CIDR 화이트리스트로 SSRF 방어",
-      ],
-      specs: [
-        "복합 인덱스 기반 피크 조회 푸시다운 & Stale 배너 자동 복구",
-        "Tier-1 OS 계정 분리 및 전용 파생키 환경변수 격리 지원",
-        "visibilitychange 감지 폴링 일시중지 및 인라인 편집 보호",
-      ],
-      wire: ["HEX MAP", "POOL TILE", "ALERT", "BACKOFF", "SSRF GUARD"],
+    {
+      q: "이 많은 기능을 정말 혼자서 기획하고 만드신 건가요?",
+      a: "네. 현업에서 매일 부딪히던 불편을 직접 정리하고, AI 개발 도구를 체계적으로 활용해 설계·화면·보안·테스트까지 1인으로 완성했습니다. 단순히 코드만 짜는 것이 아니라 '쓰는 사람이 편한 구조'를 끝까지 다듬는 데 집중했습니다.",
     },
-    cmdb: {
-      tag: "ASSET & IPAM",
-      tagClass: "tag-indigo",
-      title: "인프라 형상 & 만료 트래커 (CMDB)",
-      summary: "서브넷 IPAM 히트맵, 42U 랙 실장도, SSL·라이선스 만료 트래커와 대용량 엑셀 임포터를 통합 제공합니다.",
-      pains: [
-        "분산된 엑셀 자산 대장의 IP 중복 할당 및 랙 위치 불일치 방지",
-        "SSL 인증서·라이선스 만료 누락으로 인한 서비스 중단 사고 예방",
-        "500건 청크 IN 조회와 단일 시트 지연 파싱으로 대량 처리 지연 해소",
-      ],
-      specs: [
-        "OpenXML 지연 파싱 임포터(최대 15MB, 비정상 수치 차단)",
-        "전체 SSL 스캔 안전 상한(LIMIT 200) 및 허용 CIDR 검증",
-        "낙관적 락(expected_updated_at -> 409 Conflict) 동시 수정 보호",
-      ],
-      wire: ["IPAM MAP", "42U RACK", "SSL SCAN", "EXCEL", "API SYNC"],
+    {
+      q: "실제 회사 정보나 내부망 내용이 들어가 있지는 않나요?",
+      a: "단 한 건도 없습니다. 위 체험관과 17장의 실제 구동 화면은 모두 원본과 완전히 분리된 테스트 환경에서 가상의 조직(샘플그룹), 가상의 구역(A~D구역), 문서 표준 테스트 주소(192.0.2.x)로만 구성해 자동 보안 검사를 통과했습니다.",
     },
-    incidents: {
-      tag: "KNOWLEDGE BASE",
-      tagClass: "tag-amber",
-      title: "장애 지식고 & 표준 플레이북",
-      summary: "실전 장애 조치 이력과 표준 플레이북을 자산화해 담당자 교체 시에도 동일한 대응 품질을 유지합니다.",
-      pains: [
-        "메신저·개인 메모에 묻히는 트러블슈팅 노하우를 검색 가능한 지식고로 전환",
-        "로그 붙여넣기 시 개인키(PEM)·시크릿 자동 마스킹(선형 파서, ReDoS 차단)",
-        "구형 SQLite 환경을 위한 FTS5 자동 감지 및 LIKE 토큰 검색 폴백",
-      ],
-      specs: [
-        "CMDB·VoC·칸반 연동 시 읽기 전용(query_only=ON) 원칙 준수",
-        "장애 카드 → 칸반 2단계 atomic 선점 연동(중복/고아 카드 차단)",
-        "SQL COUNT + LIMIT/OFFSET 페이지네이션 및 XLSX 내보내기",
-      ],
-      wire: ["FTS5", "MASKING", "PLAYBOOK", "KANBAN", "EXPORT"],
+    {
+      q: "IT 운영/인프라 엔지니어와 AI 개발자 역할을 함께 지향하시는 이유가 있나요?",
+      a: "인프라와 운영 현장의 실제 문제를 몸으로 알고 있기 때문에, 겉만 화려한 AI가 아니라 '당장 직원과 운영팀의 시간을 아껴주는 실용적인 자동화·AI 도구'를 가장 빠르고 정확하게 만들 수 있기 때문입니다.",
     },
-    kanban: {
-      tag: "COLLABORATION",
-      tagClass: "tag-blue",
-      title: "업무 칸반 & 통합 일정 달력",
-      summary: "개인/공용 이중 워크스페이스, 검토·승인 잠금, 무의존성 WBS 간트 PDF 출력 및 통합 일정 허브를 제공합니다.",
-      pains: [
-        "비공개 메모(private_note)는 공용 조회 시 응답 JSON에서 키 자체를 제거 격리",
-        "외부 라이브러리 없이 브라우저에서 A4/A3 가로 1페이지 WBS 간트 PDF 생성",
-        "주간보고·CMDB 만료·칸반 마감을 병합형 비동기 큐로 일정 달력에 동기화",
-      ],
-      specs: [
-        "최근 90일 완료 기본 필터 + 전체 보기 토글로 장기 운영 성능 보장",
-        "첨부파일 매직 넘버 & ZIP Bomb 이중 검증, 스트리밍 업로드 쿼터",
-        "2초 경량 버전 해시(/api/sync) 동기화 및 낙관적 락(409) 지원",
-      ],
-      wire: ["KANBAN", "WBS PDF", "REVIEW", "CALENDAR", "SYNC"],
-    },
-    weekly: {
-      tag: "REPORTING",
-      tagClass: "tag-teal",
-      title: "주간보고 자동 취합",
-      summary: "정기 주간회의 회차를 자동 생성하고 전주 미완료 Action Item·칸반 작업·CMDB 현황을 손쉽게 취합·발행합니다.",
-      pains: [
-        "매주 반복되는 PPT/엑셀 복사·붙여넣기 및 회차 취합 공수 단축",
-        "미래 회차만 담당자/장비 전파(meeting_date > ?)해 과거 완료 이력 무결성 보존",
-        "GET 순수 읽기 전용화와 POST 회차 생성 분리로 동시성 충돌 제거",
-      ],
-      specs: [
-        "편집 모드 · 보고서 뷰 · A4 가로 인쇄/PDF 조판 내장",
-        "수식 인젝션 방어 OpenXML(.xlsx) 공식 서식 내보내기",
-        "불변 감사 로그 및 엄격 CSP(인라인 스타일 미사용)",
-      ],
-      wire: ["CYCLE", "INHERIT", "CMDB LINK", "A4 PRINT", "XLSX"],
-    },
-    voc: {
-      tag: "SUPPORT & CONTACT",
-      tagClass: "tag-indigo",
-      title: "관계사 VoC & 비상연락망",
-      summary: "사번 기반 실시간 사용자 조회, 스마트 KB 추천, 서버사이드 개인정보 마스킹 및 초성·다중 AND 검색을 결합합니다.",
-      pains: [
-        "반복 기술지원 문의에 유사 해결책을 자동 추천해 1차 응답 시간 단축",
-        "비인가/일반 사용자에게 서버 응답 레벨에서 전화번호 마스킹 + 화면 블러 적용",
-        "1,000행 청크 스트리밍 CSV 내보내기 및 30회 자동 백업 로테이션",
-      ],
-      specs: [
-        "scrypt / PBKDF2 솔트 해싱 + 계정 잠금 + 온라인 backup() API",
-        "일일 VoC 리포트 및 순수 SVG 통계 대시보드 제공",
-        "연락처 정/부 배지, 초슬림 컴팩트 뷰 및 개인화 뷰 저장",
-      ],
-      wire: ["VOC LOG", "SMART KB", "MASKING", "CHOSUNG", "BACKUP"],
-    },
-    community: {
-      tag: "FEEDBACK & CULTURE",
-      tagClass: "tag-slate",
-      title: "현장 개선 보드 & 사내 소통 모듈",
-      summary: "운영 포털 개선 요청과 패치노트를 로드맵 보드로 투명하게 관리하고 사내 식단·소통 모듈까지 통합합니다.",
-      pains: [
-        "현장 운영자의 개선 의견을 접수 → 검토 → 반영 → 패치노트로 투명하게 추적",
-        "개선 카드에서 칸반 업무 카드로 2단계 선점 전환(중복 생성 방지)",
-        "단일 SSO 세션과 공통 상단바로 모든 업무/소통 모듈을 원클릭 전환",
-      ],
-      specs: [
-        "첨부 이미지 base64 검증 및 저장소 용량 쿼터·64KB 스트리밍 처리",
-        "전 서비스 공통 30분 유휴 만료 및 교차 탭 만료 동기화 지원",
-      ],
-      wire: ["ROADMAP", "UPVOTE", "PATCHNOTE", "SSO BAR", "QUOTA"],
-    },
-    vault: {
-      tag: "SECURITY COMPANION",
-      tagClass: "tag-teal",
-      title: "엔터프라이즈 자격증명 볼트",
-      summary: "WebCrypto AES-256-GCM 종단간 암호화(E2EE)와 한시적(TTL) 열람 승인 워크플로를 제공하는 폐쇄망 패스워드 볼트입니다.",
-      pains: [
-        "서버는 암호문과 IV만 수신하며 마스터 키는 extractable: false로 추출 차단",
-        "운영자 열람 시 관리자 승인 기반 TTL(5~240분) 부여 및 만료 시 자동 잠금",
-        "30초 후 클립보드 자동 소거 및 5분 비활성 메모리 즉시 파기",
-      ],
-      specs: [
-        "HttpOnly 쿠키 단일화, Canary Verifier 키 정합성 검증",
-        "Tier-1 OS 계정 커널 격리 + 개별 HKDF 파생키 분리 운영",
-      ],
-      wire: ["E2EE", "TTL REQ", "APPROVE", "AUTO LOCK", "CLIP CLR"],
-    },
-    compat: {
-      tag: "VALIDATION TOOL",
-      tagClass: "tag-slate",
-      title: "가상화 호환성 검증 도구",
-      summary: "하이퍼바이저/게스트 OS 업그레이드 전후의 성능을 격리 환경에서 자동 비교·검증하는 보조 도구입니다.",
-      pains: [
-        "잡별 격리 임시 디렉터리와 동시 실행 409 락으로 시험 환경 오염 방지",
-        "알려진 SSH 호스트 키(RejectPolicy) 및 인증서 검증 강제로 중간자 공격 차단",
-      ],
-      specs: [
-        "비차단 stdout/stderr 동시 폴링(4MB 캡) + CSV 수식 인젝션 방어",
-        "허용 CIDR/포트 화이트리스트 및 관리자 토큰 인증 적용",
-      ],
-      wire: ["PRECHECK", "ISOLATE", "BENCH", "COMPARE", "CSV SAFE"],
-    },
-  };
+  ];
 
   /* ------------------------------------------------------------------------
-     Safe DOM Helper (no innerHTML, no inline attributes)
+     5. Full Interactive Sandbox State (5 Complete Apps!)
      ------------------------------------------------------------------------ */
-  const SVG_NS = "http://www.w3.org/2000/svg";
-
-  function el(tag, attrs, children) {
-    const node = document.createElement(tag);
-    if (attrs) {
-      Object.keys(attrs).forEach((k) => {
-        const v = attrs[k];
-        if (v === undefined || v === null || v === false) return;
-        if (k === "className") {
-          node.className = v;
-        } else if (k === "text") {
-          node.textContent = v;
-        } else if (k === "checked" || k === "disabled" || k === "selected" || k === "open") {
-          node[k] = Boolean(v);
-        } else if (k === "value") {
-          node.value = String(v);
-        } else if (k.startsWith("on") && typeof v === "function") {
-          node.addEventListener(k.slice(2).toLowerCase(), v);
-        } else if (k.startsWith("data-") || k.startsWith("aria-") || k === "role" || k === "id" || k === "for" || k === "type" || k === "name" || k === "placeholder" || k === "maxlength" || k === "rows" || k === "href" || k === "target" || k === "rel" || k === "tabindex" || k === "colspan" || k === "scope") {
-          node.setAttribute(k, String(v));
-        }
-      });
-    }
-    if (children !== undefined && children !== null) {
-      const list = Array.isArray(children) ? children : [children];
-      list.forEach((child) => {
-        if (child === null || child === undefined || child === false) return;
-        node.appendChild(
-          typeof child === "string" || typeof child === "number"
-            ? document.createTextNode(String(child))
-            : child
-        );
-      });
-    }
-    return node;
-  }
-
-  function svgEl(tag, attrs, children) {
-    const node = document.createElementNS(SVG_NS, tag);
-    if (attrs) {
-      Object.keys(attrs).forEach((k) => {
-        const v = attrs[k];
-        if (v === undefined || v === null) return;
-        if (k === "text") {
-          node.textContent = String(v);
-        } else {
-          node.setAttribute(k === "className" ? "class" : k, String(v));
-        }
-      });
-    }
-    if (children) {
-      (Array.isArray(children) ? children : [children]).forEach((c) => {
-        if (c) node.appendChild(c);
-      });
-    }
-    return node;
-  }
-
-  function nowStamp() {
-    const d = new Date();
-    const pad = (n) => String(n).padStart(2, "0");
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-  }
-
-  function todayDateStr() {
-    const d = new Date();
-    const pad = (n) => String(n).padStart(2, "0");
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  }
-
-  function zoneBadge(code) {
-    const z = ZONE_MAP[code] || ZONE_MAP.SMART;
-    return el("span", { className: `zone-badge ${z.cls}`, text: `${z.label}` });
-  }
-
-  function statusBadge(req) {
-    if (req.status === "REJECTED") {
-      return el("span", { className: "status-badge st-rejected", text: "반려" });
-    }
-    if (req.status === "COMPLETED") {
-      return el("span", { className: "status-badge st-done", text: "완료" });
-    }
-    const label = STEP_LABELS[req.stepIndex] || "진행중";
-    const cls = req.stepIndex === 0 ? "st-pending" : "st-progress";
-    return el("span", { className: `status-badge ${cls}`, text: `${label} 대기` });
-  }
-
-  /* ------------------------------------------------------------------------
-     Initial Demo State Factory (100% Virtual / RFC 5737 Documentation IPs)
-     ------------------------------------------------------------------------ */
-  function createInitialState() {
+  function createInitialSandboxState() {
     return {
-      role: "USER",
-      nextReqSeq: 105,
-      nextVmSeq: 19,
-      activeCategory: "VDI_APPLY",
-      activeZone: "SMART",
-      selectedTargetVmId: "VM-SMART-014",
-      approverFilter: "PENDING",
-      selectedReqId: "REQ-2026-101",
-      operatorSubtab: "QUEUE",
-      adminSubtab: "REPORTS",
-      reportMode: "monthly",
-      selectedChartIdx: 5,
-      auditTab: "CHANGE",
-      formulaPreviewOpen: false,
-      policyCrossZoneBlock: true,
-      policyFormulaGuard: true,
-      defaultApprovers: {
-        0: APPROVER_POOL[0][0],
-        1: APPROVER_POOL[1][0],
-        2: APPROVER_POOL[2][0],
-        3: APPROVER_POOL[3][0],
-        4: APPROVER_POOL[4][0],
-      },
-      draftForm: {
-        targetUser: "홍길동 (E10042)",
-        specPreset: "4 Core / 8 GB / 120 GB",
-        folderKind: "팀폴더",
-        folderName: "디지털기획_2027_TF",
-        folderPerm: "읽기/쓰기",
-        handoverTo: "김민서 선임 (E10118)",
-        backupChecked: false,
-        requestDate: todayDateStr(),
-        reason: "",
-      },
-      vms: [
-        {
-          id: "VM-SMART-014",
-          zone: "SMART",
-          ip: "198.51.100.24",
-          owner: "홍길동",
-          empNo: "E10042",
-          dept: "디지털기획팀",
-          cpu: 4,
-          ram: 8,
-          disk: 120,
-          status: "ACTIVE",
-        },
-        {
-          id: "VM-INET-008",
-          zone: "INET",
-          ip: "203.0.113.42",
-          owner: "홍길동",
-          empNo: "E10042",
-          dept: "디지털기획팀",
-          cpu: 4,
-          ram: 8,
-          disk: 100,
-          status: "ACTIVE",
-        },
-        {
-          id: "VM-OPS-003",
-          zone: "OPS_DEV",
-          ip: "192.0.2.88",
-          owner: "홍길동",
-          empNo: "E10042",
-          dept: "디지털기획팀",
-          cpu: 8,
-          ram: 16,
-          disk: 250,
-          status: "ACTIVE",
-        },
-        {
-          id: "VM-SBC-011",
-          zone: "SBC",
-          ip: "192.0.2.54",
-          owner: "정하은",
-          empNo: "E10077",
-          dept: "경영지원팀",
-          cpu: 4,
-          ram: 8,
-          disk: 100,
-          status: "ACTIVE",
-        },
-        {
-          id: "VM-SMART-017",
-          zone: "SMART",
-          ip: "198.51.100.37",
-          owner: "김민서",
-          empNo: "E10118",
-          dept: "디지털기획팀",
-          cpu: 8,
-          ram: 16,
-          disk: 200,
-          status: "ACTIVE",
-        },
-        {
-          id: "VM-INET-012",
-          zone: "INET",
-          ip: "203.0.113.65",
-          owner: "오승훈",
-          empNo: "E10051",
-          dept: "리스크관리팀",
-          cpu: 4,
-          ram: 8,
-          disk: 100,
-          status: "ACTIVE",
-        },
+      activeApp: "request", // request | monitor | rack | security | culture
+      // App 1: Full PC Request & 5-Step Approval
+      reqRole: "USER", // USER | APPROVER | OPERATOR | ADMIN
+      reqForm: { cat: "사양 변경", zone: "A구역(일반업무)", pcId: "PC-A-01", spec: "16코어 / 32GB로 증설", reason: "대용량 데이터 분석 작업" },
+      reqErr: "",
+      reqOk: "",
+      adminChartMode: "monthly", // daily | monthly | quarter
+      tamperMsg: "",
+      pcs: [
+        { id: "PC-A-01", zone: "A구역(일반업무)", ip: "192.0.2.101", cpu: "8코어", ram: "16GB", disk: "200GB" },
+        { id: "PC-B-02", zone: "B구역(외부접속)", ip: "198.51.100.102", cpu: "4코어", ram: "8GB", disk: "120GB" },
+        { id: "PC-C-03", zone: "C구역(전용업무)", ip: "203.0.113.103", cpu: "4코어", ram: "16GB", disk: "150GB" },
+        { id: "PC-D-04", zone: "D구역(개발·테스트)", ip: "192.0.2.104", cpu: "16코어", ram: "32GB", disk: "500GB" },
       ],
       requests: [
-        {
-          id: "REQ-2026-101",
-          category: "VM_CHANGE",
-          zone: "SMART",
-          title: "VM-SMART-014 메모리 증설 요청 (8GB → 16GB)",
-          requester: "홍길동 대리",
-          requesterEmpNo: "E10042",
-          dept: "디지털기획팀",
-          targetVmId: "VM-SMART-014",
-          spec: "8 Core / 16 GB / 120 GB",
-          requestDate: "2026-12-31",
-          reason: "연말 경영리포트 시각화 검증 업무 증가로 메모리 및 코어 증설 필요",
-          status: "IN_PROGRESS",
-          stepIndex: 0,
-          createdAt: "2026-12-30 09:40",
-          history: [
-            { step: "상신", actor: "홍길동 대리", action: "SUBMIT", note: "신규 신청서 상신 완료", at: "2026-12-30 09:40" },
-          ],
-        },
-        {
-          id: "REQ-2026-102",
-          category: "VDI_APPLY",
-          zone: "INET",
-          title: "신규 입사 예정자 인터넷망 VDI 생성",
-          requester: "정하은 주임",
-          requesterEmpNo: "E10077",
-          dept: "경영지원팀",
-          targetVmId: "",
-          spec: "4 Core / 8 GB / 100 GB",
-          requestDate: "2027-01-04",
-          reason: "외부 법령·시장 자료 조사 전용 인터넷 분리 VDI 발급",
-          status: "IN_PROGRESS",
-          stepIndex: 1,
-          createdAt: "2026-12-30 10:12",
-          history: [
-            { step: "상신", actor: "정하은 주임", action: "SUBMIT", note: "입사일 기준 발급 요청", at: "2026-12-30 10:12" },
-            { step: "부서 승인", actor: "정하은 부서장", action: "APPROVE", note: "업무 목적 확인 완료", at: "2026-12-30 11:05" },
-          ],
-        },
-        {
-          id: "REQ-2026-103",
-          category: "TEAM_FOLDER",
-          zone: "SMART",
-          title: "팀폴더 [차세대_통계_TF] 읽기/쓰기 권한 신청",
-          requester: "김민서 선임",
-          requesterEmpNo: "E10118",
-          dept: "디지털기획팀",
-          targetVmId: "",
-          folderKind: "TF",
-          folderName: "차세대_통계_TF",
-          folderPerm: "읽기/쓰기",
-          requestDate: "2026-12-30",
-          reason: "단기 공동 분석 자료 공유 (2027-03-31 종료 예정)",
-          status: "IN_PROGRESS",
-          stepIndex: 3,
-          createdAt: "2026-12-29 15:20",
-          history: [
-            { step: "상신", actor: "김민서 선임", action: "SUBMIT", note: "TF 개설 신청", at: "2026-12-29 15:20" },
-            { step: "부서 승인", actor: "이수민 팀장", action: "APPROVE", note: "승인", at: "2026-12-29 16:02" },
-            { step: "실무자 확인", actor: "박준호 선임", action: "APPROVE", note: "쿼터 및 망 일치 확인", at: "2026-12-29 17:15" },
-            { step: "팀장 검토", actor: "윤태호 팀장", action: "APPROVE", note: "반영 승인", at: "2026-12-30 09:08" },
-          ],
-        },
-        {
-          id: "REQ-2026-104",
-          category: "HANDOVER",
-          zone: "SBC",
-          title: "VM-SBC-011 소유자 인수인계 완료 건",
-          requester: "오승훈 차장",
-          requesterEmpNo: "E10051",
-          dept: "리스크관리팀",
-          targetVmId: "VM-SBC-011",
-          handoverTo: "정하은 (E10077)",
-          requestDate: "2026-12-28",
-          reason: "부서 이동에 따른 동일 SBC 망 내 소유자 변경",
-          status: "COMPLETED",
-          stepIndex: 5,
-          createdAt: "2026-12-27 14:11",
-          history: [
-            { step: "상신", actor: "오승훈 차장", action: "SUBMIT", note: "동일 망 인수인계", at: "2026-12-27 14:11" },
-            { step: "실무자 반영", actor: "박준호 선임", action: "APPLY", note: "CMDB 소유자 자동 이전", at: "2026-12-28 11:20" },
-            { step: "부서, 신청자 확인", actor: "정하은 주임", action: "COMPLETE", note: "접속 이상 없음", at: "2026-12-28 13:45" },
-          ],
-        },
+        { id: "REQ-101", cat: "사양 변경", zone: "A구역(일반업무)", pcId: "PC-A-01", detail: "메모리 16GB → 32GB 증설", requester: "홍길동 대리", step: 1, status: "결재 대기", note: "" },
+        { id: "REQ-102", cat: "신규 발급", zone: "D구역(개발·테스트)", pcId: "신규 배정", detail: "AI 분석 테스트용 PC 발급", requester: "이서연 책임", step: 3, status: "반영 대기", note: "부서·팀장 승인 완료" },
+        { id: "REQ-100", cat: "팀 폴더", zone: "A구역(일반업무)", pcId: "공용폴더", detail: "신규 프로젝트 공용폴더 쓰기 권한", requester: "김민준 선임", step: 5, status: "완료", note: "반영 및 알림 발송 완료" },
       ],
-      notifications: [
-        { id: "NTF-301", reqId: "REQ-2026-101", channel: "메일 · 메신저", recipient: "이수민 팀장", summary: "[결재 요청] VM-SMART-014 메모리 증설", status: "DELIVERED", at: "2026-12-30 09:40" },
-        { id: "NTF-302", reqId: "REQ-2026-102", channel: "메일", recipient: "박준호 선임", summary: "[실무자 확인 요청] 인터넷망 VDI 생성", status: "DELIVERED", at: "2026-12-30 11:05" },
-        { id: "NTF-303", reqId: "REQ-2026-103", channel: "메신저", recipient: "김민서 선임", summary: "[반영 대기] 팀폴더 권한 신청 검토 완료", status: "RETRY_NEEDED", at: "2026-12-30 09:08" },
+      audits: [
+        { ts: "2026-12-30 14:12", actor: "운영 담당자", msg: "REQ-100 반영 완료 · 권한 자동 갱신 (수정 불가 기록)" },
+        { ts: "2026-12-30 13:45", actor: "부서 승인자", msg: "REQ-102 승인 완료 → 운영팀 전달" },
+        { ts: "2026-12-30 11:20", actor: "홍길동 대리", msg: "REQ-101 사양 변경 상신 (구역 일치 검증 통과)" },
       ],
-      changeAudits: [
-        {
-          id: "AUD-9005",
-          action: "REQUEST_SUBMIT",
-          actor: "홍길동 (E10042)",
-          target: "REQ-2026-101",
-          summary: "VM-SMART-014 자원변경 신청서 상신",
-          before: "null",
-          after: '{"zone":"SMART","step":"DEPT_APPROVE","vm":"VM-SMART-014"}',
-          at: "2026-12-30 09:40",
-        },
-        {
-          id: "AUD-9004",
-          action: "STEP_APPROVE",
-          actor: "윤태호 팀장 (E20004)",
-          target: "REQ-2026-103",
-          summary: "팀폴더 신청 팀장 검토 승인 → 실무자 반영 단계",
-          before: '{"step":"LEAD_REVIEW"}',
-          after: '{"step":"STAFF_APPLY","zone":"SMART"}',
-          at: "2026-12-30 09:08",
-        },
-        {
-          id: "AUD-9003",
-          action: "CMDB_SYNC_OWNER",
-          actor: "박준호 선임 (E20015)",
-          target: "VM-SBC-011",
-          summary: "인수인계 반영으로 CMDB 소유자 자동 변경",
-          before: '{"owner":"오승훈","zone":"SBC"}',
-          after: '{"owner":"정하은","zone":"SBC"}',
-          at: "2026-12-28 11:20",
-        },
+
+      // App 2: Live Server Honeycomb Monitor
+      warnTh: 70,
+      errTh: 85,
+      selHostIdx: 6,
+      hosts: [
+        { id: "SRV-A-01", cpu: 34, vms: 28, off: false }, { id: "SRV-A-02", cpu: 42, vms: 31, off: false },
+        { id: "SRV-A-03", cpu: 29, vms: 22, off: false }, { id: "SRV-A-04", cpu: 52, vms: 34, off: false },
+        { id: "SRV-A-05", cpu: 75, vms: 39, off: false }, { id: "SRV-A-06", cpu: 39, vms: 27, off: false },
+        { id: "SRV-A-07", cpu: 91, vms: 42, off: false }, { id: "SRV-A-08", cpu: 45, vms: 30, off: false },
+        { id: "SRV-A-09", cpu: 32, vms: 24, off: false }, { id: "SRV-A-10", cpu: 62, vms: 35, off: false },
+        { id: "SRV-A-11", cpu: 73, vms: 37, off: false }, { id: "SRV-A-12", cpu: 30, vms: 25, off: false },
+        { id: "SRV-A-13", cpu: 48, vms: 29, off: false }, { id: "SRV-A-14", cpu: 36, vms: 26, off: false },
+        { id: "SRV-A-15", cpu: 0, vms: 0, off: true },    { id: "SRV-A-16", cpu: 44, vms: 30, off: false },
       ],
-      loginAudits: [
-        { id: "LOG-412", empNo: "E10042", actor: "홍길동", method: "PC_REGISTRY_SSO_V2", ip: "198.51.100.24", result: "SUCCESS", at: "2026-12-30 09:38" },
-        { id: "LOG-411", empNo: "E10008", actor: "이수민", method: "PORTAL_POST_SSO", ip: "198.51.100.19", result: "SUCCESS", at: "2026-12-30 09:12" },
-        { id: "LOG-410", empNo: "E20015", actor: "박준호", method: "PORTAL_POST_SSO", ip: "192.0.2.21", result: "SUCCESS", at: "2026-12-30 08:55" },
-        { id: "LOG-409", empNo: "UNKNOWN", actor: "미등록 단말", method: "PC_REGISTRY_SSO_V2", ip: "203.0.113.99", result: "BLOCKED_ORIGIN", at: "2026-12-30 08:41" },
+
+      // App 3: Rack & IP Map
+      rackSlots: [
+        { u: "42U", dev: "코어 네트워크 스위치 #1", owner: "박지훈", used: true },
+        { u: "40U", dev: "경계 보안 방화벽 #1", owner: "최유진", used: true },
+        { u: "38U", dev: "경계 보안 방화벽 #2", owner: "최유진", used: true },
+        { u: "36U", dev: "", owner: "", used: false },
+        { u: "34U", dev: "", owner: "", used: false },
+        { u: "32U", dev: "통합 운영 포털 서버 #1", owner: "김민준", used: true },
+        { u: "30U", dev: "업무 신청·결재 서버 #2", owner: "김민준", used: true },
+        { u: "28U", dev: "", owner: "", used: false },
+        { u: "26U", dev: "공용 데이터베이스 주서버", owner: "이서연", used: true },
+        { u: "24U", dev: "공용 올플래시 스토리지", owner: "이서연", used: true },
       ],
-      folders: [
-        { name: "디지털기획_공용문서", kind: "팀폴더", zone: "SMART", perm: "읽기/쓰기", owner: "홍길동" },
-        { name: "보안점검_아카이브", kind: "프로젝트", zone: "OPS_DEV", perm: "읽기전용", owner: "박준호" },
+      selRackIdx: 5,
+      highlightFree: false,
+      ips: Array.from({ length: 32 }, (_, i) => ({
+        ip: `192.0.2.${i + 1}`,
+        used: i < 23,
+        host: i < 23 ? `node-${String(i + 1).padStart(2, "0")}` : "",
+      })),
+
+      // App 4: Chosung Emergency Contacts & Log Masker
+      contactQuery: "",
+      contactAdmin: false,
+      contacts: [
+        { name: "김민준", role: "정", area: "서버 · 가상PC", team: "샘플테크", phone: "010-0000-1002", masked: "010-****-1002" },
+        { name: "이서연", role: "정", area: "스토리지 · DB", team: "샘플테크", phone: "010-0000-1003", masked: "010-****-1003" },
+        { name: "박지훈", role: "정", area: "네트워크 · 스위치", team: "샘플테크", phone: "010-0000-1004", masked: "010-****-1004" },
+        { name: "최유진", role: "정", area: "보안 · 방화벽", team: "샘플테크", phone: "010-0000-1005", masked: "010-****-1005" },
+        { name: "정하은", role: "정", area: "업무PC 지원", team: "샘플A사", phone: "010-0000-2001", masked: "010-****-2001" },
+        { name: "오승훈", role: "부", area: "업무PC 지원", team: "샘플A사", phone: "010-0000-2002", masked: "010-****-2002" },
       ],
-      notices: [
-        {
-          id: "N1",
-          tag: "필독",
-          title: "4대 망분리 교차 신청 차단 정책 상시 적용 안내",
-          body: "스마트워크·인터넷·SBC·운영/개발 망 간 교차 증설·인수인계·삭제 요청은 시스템 정책(400 NETWORK_ISOLATION_VIOLATION)으로 즉시 차단됩니다.",
-        },
-        {
-          id: "N2",
-          tag: "보안",
-          title: "VDI 사번 자동 로그인(PC SSO) 15초 Nonce 검증 전환 완료",
-          body: "로컬 루프백 에이전트를 통한 HMAC-SHA256 v2 어설션으로 별도 계정 입력 없이 안전하게 신청포탈에 접속할 수 있습니다.",
-        },
-        {
-          id: "N3",
-          tag: "점검",
-          title: "연말정산 기간 Cloud PC 자원변경 처리 SLA 안내",
-          body: "부서 승인 후 영업일 기준 4시간 이내 실무자 확인이 진행되며, 대량 증설 요청은 최소 2영업일 전 상신을 권장합니다.",
-        },
-      ],
-      faqs: [
-        {
-          q: "보유 중인 Cloud PC의 IP나 사양을 모르고 자원변경을 신청할 수 있나요?",
-          a: "네. 일반 직원 Home 화면의 보유 Cloud PC 카드에서 [자원변경] 버튼을 누르면 대상 VM과 소속 망이 자동으로 고정되어 실수 없이 상신할 수 있습니다.",
-        },
-        {
-          q: "인수인계 시 다른 망에 있는 VM으로 이전할 수 있나요?",
-          a: "불가합니다. 망분리 보안 규정상 동일한 망 내부에서만 소유자 이전이 가능하며, 타 망을 선택하면 상신 단계에서 자동 차단됩니다.",
-        },
-        {
-          q: "반영 완료 후 CMDB 대장과 감사 로그는 따로 입력해야 하나요?",
-          a: "아니요. IT 운영자가 [실무자 반영 완료]를 클릭하면 CMDB 스펙/소유자, 알림 발송이력, Before/After JSON 감사 원장이 동시에 자동 기록됩니다.",
-        },
+      logInput: [
+        "2026-12-30 ERROR api_token=" + ["sk", "demo992817263544112233"].join("-"),
+        "-----" + "BEGIN PRIVATE KEY" + "-----",
+        "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC",
+        "-----" + "END PRIVATE KEY" + "-----",
+        "Host 192.0.2.14 db_pass=SamplePass!2026",
+      ].join("\n"),
+
+      // App 5: Culture, Lunch & 6-Season Themes
+      season: "christmas",
+      pickedRestId: null,
+      restaurants: [
+        { id: 1, name: "을지로 칼국수 본점", tag: "한식 · 도보 3분", likes: 18, joined: false, members: 3, max: 4, party: "비 오는 날 칼국수 N빵 (12:00)" },
+        { id: 2, name: "도쿄 카츠야", tag: "일식 · 도보 5분", likes: 14, joined: true, members: 4, max: 6, party: "배포 기념 점심 번개 (11:40)" },
+        { id: 3, name: "아로마 로스터리 카페", tag: "커피 · 도보 1분", likes: 22, joined: false, members: 2, max: 6, party: "식후 커피 한 잔 룰렛 (13:10)" },
       ],
     };
   }
 
-  let state = createInitialState();
+  let sb = createInitialSandboxState();
+  const appState = {
+    view: "hr",
+    theme: "dark",
+    baIdx: 0,
+    edSlideIdx: {},
+    lbSlides: [],
+    lbIdx: 0,
+  };
 
   /* ------------------------------------------------------------------------
-     Utility: Toasts, Clipboard, Formula Safe Export
+     Helpers
      ------------------------------------------------------------------------ */
-  function showGlobalToast(msg) {
-    const host = document.getElementById("global-toast-host");
-    if (!host) return;
-    const node = el("div", { className: "global-toast", text: msg });
-    host.appendChild(node);
-    window.setTimeout(() => {
-      if (node.parentNode) node.parentNode.removeChild(node);
-    }, 2600);
+  function el(tag, cls, txt) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt !== undefined && txt !== null) n.textContent = String(txt);
+    return n;
   }
 
-  function showSandboxToast(msg, kind, actionLabel, onAction) {
-    const host = document.getElementById("sb-toast-host");
+  function toast(msg) {
+    const host = document.getElementById("toast-host");
     if (!host) return;
-    host.textContent = "";
-    const cls = kind === "error" ? "sb-toast is-error" : kind === "success" ? "sb-toast is-success" : "sb-toast";
-    const row = el("div", { className: cls }, [
-      el("span", { text: msg }),
-      actionLabel && onAction
-        ? el("button", {
-            type: "button",
-            className: "btn btn-secondary btn-xs",
-            text: actionLabel,
-            onClick: onAction,
-          })
-        : null,
-    ]);
-    host.appendChild(row);
+    const t = el("div", "toast-msg", msg);
+    host.appendChild(t);
+    window.setTimeout(() => t.remove(), 2600);
   }
 
-  function copyText(text, successMsg) {
-    const done = () => showGlobalToast(successMsg || "클립보드에 복사되었습니다.");
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  function copyText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => toast(`${label} 복사 완료`),
+        () => fallbackCopy(text, label)
+      );
     } else {
-      fallbackCopy(text, done);
+      fallbackCopy(text, label);
     }
   }
 
-  function fallbackCopy(text, cb) {
+  function fallbackCopy(text, label) {
     const ta = document.createElement("textarea");
     ta.value = text;
-    ta.setAttribute("readonly", "readonly");
-    ta.className = "hidden";
+    ta.className = "skip-link";
     document.body.appendChild(ta);
-    ta.classList.remove("hidden");
     ta.select();
     try {
       document.execCommand("copy");
-      if (cb) cb();
+      toast(`${label} 복사 완료`);
     } catch (_e) {
-      showGlobalToast("복사 권한이 없어 직접 선택해 복사해 주세요.");
+      toast(`${label}: ${text}`);
     }
-    document.body.removeChild(ta);
+    ta.remove();
   }
 
-  function sanitizeSpreadsheetCell(val) {
-    const s = String(val === null || val === undefined ? "" : val).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "");
-    if (/^[=+\-@\t\r]/.test(s)) {
-      return "'" + s;
+  const CHO = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+  function toChosung(str) {
+    let out = "";
+    for (let i = 0; i < str.length; i++) {
+      const code = str.charCodeAt(i) - 0xac00;
+      if (code >= 0 && code <= 11171) out += CHO[Math.floor(code / 588)];
+      else out += str[i];
     }
-    return s;
+    return out;
   }
 
-  function downloadSafeCsv() {
-    const rows = REPORT_SERIES[state.reportMode];
-    const header = ["구간", "스마트워크", "인터넷", "SBC", "운영/개발", "VoC 건수"];
-    const lines = [header.join(",")];
-    rows.forEach((r) => {
-      const cells = [r.label, r.smart, r.inet, r.sbc, r.ops, r.voc].map((c) => {
-        const safe = state.policyFormulaGuard ? sanitizeSpreadsheetCell(c) : String(c);
-        return `"${safe.replace(/"/g, '""')}"`;
-      });
-      lines.push(cells.join(","));
-    });
-    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.setAttribute("href", url);
-    a.setAttribute("download", `vdi_report_${state.reportMode}_demo.csv`);
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showSandboxToast("수식 인젝션 방어가 적용된 데모 CSV 리포트를 다운로드했습니다.", "success");
+  function maskLogLinear(raw) {
+    const lines = String(raw || "").split("\n");
+    const out = [];
+    let inPem = false;
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i];
+      if (ln.includes("-----BEGIN ") && ln.includes("PRIVATE KEY-----")) {
+        inPem = true;
+        out.push("[***개인키 원문 자동 가림 처리***]");
+        continue;
+      }
+      if (inPem) {
+        if (ln.includes("-----END ") && ln.includes("PRIVATE KEY-----")) inPem = false;
+        continue;
+      }
+      out.push(
+        ln
+          .replace(/(password|passwd|db_pass|secret|token|api_token|api_key)\s*[:=]\s*[^\s,;]+/gi, "$1=[***자동 가림***]")
+          .replace(/\bsk-[A-Za-z0-9]{10,}\b/g, "[***API 키 자동 가림***]")
+      );
+    }
+    return out.join("\n");
   }
 
-  function parseSpec(specStr) {
-    const m = String(specStr || "").match(/(\d+)\s*Core\s*\/\s*(\d+)\s*GB\s*\/\s*(\d+)\s*GB/i);
-    if (!m) return { cpu: 4, ram: 8, disk: 100 };
-    return { cpu: Number(m[1]), ram: Number(m[2]), disk: Number(m[3]) };
+  function svgFrom(markup) {
+    const doc = new DOMParser().parseFromString(markup.trim(), "image/svg+xml");
+    return document.importNode(doc.documentElement, true);
   }
 
   /* ------------------------------------------------------------------------
-     State Mutations (Workflow, CMDB Auto-Sync, Notifications, Audit)
+     View Mode (HR Easy <-> Tech Deep Dive) & Theme
      ------------------------------------------------------------------------ */
-  function appendAudit(action, actor, target, summary, beforeObj, afterObj) {
-    const seq = 9006 + state.changeAudits.length;
-    state.changeAudits.unshift({
-      id: `AUD-${seq}`,
-      action,
-      actor,
-      target,
-      summary,
-      before: beforeObj === null ? "null" : JSON.stringify(beforeObj),
-      after: afterObj === null ? "null" : JSON.stringify(afterObj),
-      at: nowStamp(),
-    });
-  }
+  function applyViewMode(mode) {
+    appState.view = mode === "tech" ? "tech" : "hr";
+    document.documentElement.dataset.view = appState.view;
 
-  function appendNotification(reqId, recipient, summary, status) {
-    const seq = 304 + state.notifications.length;
-    state.notifications.unshift({
-      id: `NTF-${seq}`,
-      reqId,
-      channel: "메일 · 메신저",
-      recipient,
-      summary,
-      status: status || "DELIVERED",
-      at: nowStamp(),
-    });
-  }
+    const bHr = document.getElementById("btn-view-hr");
+    const bTech = document.getElementById("btn-view-tech");
+    bHr.classList.toggle("is-active", appState.view === "hr");
+    bTech.classList.toggle("is-active", appState.view === "tech");
+    bHr.setAttribute("aria-pressed", String(appState.view === "hr"));
+    bTech.setAttribute("aria-pressed", String(appState.view === "tech"));
 
-  function submitRequest() {
-    const cat = state.activeCategory;
-    const zone = state.activeZone;
-    const f = state.draftForm;
-    const needsVm = cat === "VM_CHANGE" || cat === "VDI_DELETE" || cat === "HANDOVER";
-
-    if (needsVm && state.selectedTargetVmId) {
-      const vm = state.vms.find((v) => v.id === state.selectedTargetVmId);
-      if (vm && vm.zone !== zone && state.policyCrossZoneBlock) {
-        appendAudit(
-          "POLICY_BLOCK_CROSS_ZONE",
-          "홍길동 (E10042)",
-          vm.id,
-          `타 망 교차 요청 차단 (${ZONE_MAP[vm.zone].label} VM → ${ZONE_MAP[zone].label} 신청)`,
-          { vmZone: vm.zone },
-          { requestedZone: zone, code: "400 NETWORK_ISOLATION_VIOLATION" }
-        );
-        showSandboxToast(
-          `[400 NETWORK_ISOLATION_VIOLATION] ${vm.id}는 ${ZONE_MAP[vm.zone].label} 망 자산입니다. ${ZONE_MAP[zone].label} 망으로 교차 신청할 수 없습니다.`,
-          "error"
-        );
-        renderChromeCounts();
-        return;
-      }
-    }
-
-    if (cat === "VDI_DELETE" && !f.backupChecked) {
-      showSandboxToast("삭제 신청 전 '데이터 백업 완료 확인' 체크박스에 동의해 주세요.", "error");
-      return;
-    }
-
-    const reqId = `REQ-2026-${state.nextReqSeq++}`;
-    let title = "";
-    if (cat === "VDI_APPLY") title = `${f.targetUser || "신규 사용자"} ${ZONE_MAP[zone].label} VDI 신규 신청`;
-    else if (cat === "VDI_DELETE") title = `${state.selectedTargetVmId || "대상 VM"} 삭제 신청`;
-    else if (cat === "VM_CHANGE") title = `${state.selectedTargetVmId || "대상 VM"} 자원변경 (${f.specPreset})`;
-    else if (cat === "TEAM_FOLDER") title = `${f.folderKind} [${f.folderName || "공유폴더"}] ${f.folderPerm} 신청`;
-    else if (cat === "HANDOVER") title = `${state.selectedTargetVmId || "대상 VM"} 인수인계 → ${f.handoverTo}`;
-    else title = `[기타] ${ZONE_MAP[zone].label} 서비스 요청`;
-
-    const req = {
-      id: reqId,
-      category: cat,
-      zone,
-      title,
-      requester: "홍길동 대리",
-      requesterEmpNo: "E10042",
-      dept: "디지털기획팀",
-      targetVmId: needsVm ? state.selectedTargetVmId : "",
-      spec: f.specPreset,
-      folderKind: f.folderKind,
-      folderName: f.folderName,
-      folderPerm: f.folderPerm,
-      handoverTo: f.handoverTo,
-      requestDate: f.requestDate || todayDateStr(),
-      reason: f.reason.trim() || `${CAT_MAP[cat].label} 데모 신청 (브라우저 라이브 체험)`,
-      status: "IN_PROGRESS",
-      stepIndex: 0,
-      createdAt: nowStamp(),
-      history: [
-        { step: "상신", actor: "홍길동 대리", action: "SUBMIT", note: "신청서 상신 완료", at: nowStamp() },
-      ],
-    };
-
-    state.requests.unshift(req);
-    state.selectedReqId = reqId;
-    appendNotification(reqId, state.defaultApprovers[0], `[결재 요청] ${title}`, "DELIVERED");
-    appendAudit("REQUEST_SUBMIT", "홍길동 (E10042)", reqId, `${title} 상신`, null, {
-      zone,
-      category: cat,
-      step: "DEPT_APPROVE",
-    });
-
-    state.draftForm.reason = "";
-    renderAll();
-    showSandboxToast(
-      `신청서 ${reqId}가 상신되어 부서 승인자 결재함에 실시간 등록되었습니다.`,
-      "success",
-      "부서 승인자 결재함에서 보기 →",
-      () => switchRole("APPROVER")
-    );
-  }
-
-  function advanceRequest(reqId, actorLabel, comment) {
-    const req = state.requests.find((r) => r.id === reqId);
-    if (!req || req.status !== "IN_PROGRESS") return;
-
-    const prevStepIdx = req.stepIndex;
-    const prevLabel = STEP_LABELS[prevStepIdx];
-    const note = (comment || "").trim() || `${prevLabel} 처리 완료`;
-
-    if (prevStepIdx === 3) {
-      applyCmdbSideEffect(req, actorLabel);
-    }
-
-    req.history.push({
-      step: prevLabel,
-      actor: actorLabel,
-      action: prevStepIdx === 3 ? "APPLY" : prevStepIdx === 4 ? "COMPLETE" : "APPROVE",
-      note,
-      at: nowStamp(),
-    });
-
-    if (prevStepIdx >= 4) {
-      req.stepIndex = 5;
-      req.status = "COMPLETED";
-      appendNotification(req.id, req.requester, `[최종 완료] ${req.title}`, "DELIVERED");
-      appendAudit("REQUEST_COMPLETE", actorLabel, req.id, `${req.title} 최종 확인 완료`, { status: "IN_PROGRESS" }, { status: "COMPLETED" });
-      showSandboxToast(`${req.id} 건이 최종 완료 처리되었습니다.`, "success");
+    const hTitle = document.getElementById("hero-title");
+    const hSub = document.getElementById("hero-sub");
+    if (appState.view === "hr") {
+      hTitle.textContent = "";
+      hTitle.append(
+        document.createTextNode("엑셀과 메일로 흩어진 사내 IT 업무를,"),
+        document.createElement("br"),
+        el("span", "gold-text", "누구나 1분 만에 쓰는 하나의 웹 플랫폼"),
+        document.createTextNode("으로 만들었습니다.")
+      );
+      hSub.textContent = "";
+      hSub.append(
+        document.createTextNode("서버 상태 확인부터 장비 위치 지도, 주간보고, 업무 PC 신청·결재, 장애 대응, 사내 맛집 소통까지 — 직접 기획하고 끝까지 완성한 "),
+        el("strong", "", "16개 사내 운영 도구"),
+        document.createTextNode("를 아래에서 바로 눌러보실 수 있습니다.")
+      );
     } else {
-      req.stepIndex = prevStepIdx + 1;
-      const nextLabel = STEP_LABELS[req.stepIndex];
-      const nextActor = state.defaultApprovers[req.stepIndex] || "담당자";
-      appendNotification(req.id, nextActor, `[${nextLabel} 대기] ${req.title}`, "DELIVERED");
-      appendAudit("STEP_APPROVE", actorLabel, req.id, `${prevLabel} 승인 → ${nextLabel} 대기`, { step: prevLabel }, { step: nextLabel });
-
-      if (prevStepIdx === 0 && state.role === "APPROVER") {
-        showSandboxToast(
-          `${req.id} 부서 승인 완료! 다음 단계는 '${nextLabel}'입니다.`,
-          "success",
-          "IT 운영자 화면으로 이동 →",
-          () => switchRole("OPERATOR")
-        );
-      } else {
-        showSandboxToast(`${req.id} '${prevLabel}' 완료 → '${nextLabel}' 단계로 전진했습니다.`, "success");
-      }
+      hTitle.textContent = "";
+      hTitle.append(
+        document.createTextNode("외부 의존성 0개 · Python 표준 라이브러리와 SQLite WAL로 "),
+        document.createElement("br"),
+        el("span", "gold-text", "16개 폐쇄망 운영 도구 생태계"),
+        document.createTextNode("를 설계·구축했습니다.")
+      );
+      hSub.textContent = "";
+      hSub.append(
+        document.createTextNode("단일 인증(SSO) 게이트웨이, 2단계 파생키 격리, Strict CSP, 위변조 차단 감사원장, 동시성 제어, React 19·FastAPI 확장 도구까지 — "),
+        el("strong", "", "22만 줄+ 실전 운영 코드"),
+        document.createTextNode("를 AI 워크플로로 1인 설계·구현했습니다.")
+      );
     }
 
-    renderAll();
+    renderEditorial();
+    renderCompanions();
   }
 
-  function applyCmdbSideEffect(req, actorLabel) {
-    if (req.category === "VDI_APPLY") {
-      const num = String(state.nextVmSeq++).padStart(3, "0");
-      const prefix = req.zone === "OPS_DEV" ? "OPS" : req.zone;
-      const ipBase = req.zone === "SMART" ? "198.51.100." : req.zone === "INET" ? "203.0.113." : "192.0.2.";
-      const spec = parseSpec(req.spec);
-      const newVm = {
-        id: `VM-${prefix}-${num}`,
-        zone: req.zone,
-        ip: `${ipBase}${120 + (state.nextVmSeq % 80)}`,
-        owner: (req.title.split(" ")[0] || "신규사용자").slice(0, 6),
-        empNo: "E109" + num.slice(-2),
-        dept: req.dept,
-        cpu: spec.cpu,
-        ram: spec.ram,
-        disk: spec.disk,
-        status: "ACTIVE",
-      };
-      state.vms.unshift(newVm);
-      req.targetVmId = newVm.id;
-      appendAudit("CMDB_PROVISION", actorLabel, newVm.id, "신규 Cloud PC CMDB 자동 등록", null, newVm);
-    } else if (req.category === "VM_CHANGE" && req.targetVmId) {
-      const vm = state.vms.find((v) => v.id === req.targetVmId);
-      if (vm) {
-        const before = { cpu: vm.cpu, ram: vm.ram, disk: vm.disk };
-        const spec = parseSpec(req.spec);
-        vm.cpu = spec.cpu;
-        vm.ram = spec.ram;
-        vm.disk = spec.disk;
-        appendAudit("CMDB_SPEC_UPDATE", actorLabel, vm.id, "자원변경 반영으로 CMDB 스펙 자동 현행화", before, spec);
-      }
-    } else if (req.category === "VDI_DELETE" && req.targetVmId) {
-      const vm = state.vms.find((v) => v.id === req.targetVmId);
-      if (vm) {
-        const before = { status: vm.status };
-        vm.status = "DELETED";
-        appendAudit("CMDB_VM_DELETE", actorLabel, vm.id, "삭제 반영으로 CMDB 비활성화", before, { status: "DELETED" });
-      }
-    } else if (req.category === "HANDOVER" && req.targetVmId) {
-      const vm = state.vms.find((v) => v.id === req.targetVmId);
-      if (vm) {
-        const before = { owner: vm.owner };
-        const newOwner = String(req.handoverTo || "인수자").split(" ")[0];
-        vm.owner = newOwner;
-        appendAudit("CMDB_SYNC_OWNER", actorLabel, vm.id, "인수인계 반영으로 소유자 자동 이전", before, { owner: newOwner });
-      }
-    } else if (req.category === "TEAM_FOLDER") {
-      state.folders.unshift({
-        name: req.folderName || "공유폴더",
-        kind: req.folderKind || "TF",
-        zone: req.zone,
-        perm: req.folderPerm || "읽기/쓰기",
-        owner: req.requester.split(" ")[0],
-      });
-      appendAudit("FOLDER_ACL_APPLY", actorLabel, req.folderName || "공유폴더", "공유폴더 권한 자동 등록", null, {
-        zone: req.zone,
-        perm: req.folderPerm,
-      });
-    }
-  }
-
-  function rejectRequest(reqId, actorLabel, comment) {
-    const req = state.requests.find((r) => r.id === reqId);
-    if (!req || req.status !== "IN_PROGRESS") return;
-    const reason = (comment || "").trim() || "보완 요청 (사유 재기재 후 재상신 필요)";
-    const prevLabel = STEP_LABELS[req.stepIndex];
-    req.status = "REJECTED";
-    req.history.push({ step: prevLabel, actor: actorLabel, action: "REJECT", note: reason, at: nowStamp() });
-    appendNotification(req.id, req.requester, `[반려 알림] ${req.title} — ${reason}`, "DELIVERED");
-    appendAudit("STEP_REJECT", actorLabel, req.id, `${prevLabel} 단계 반려`, { step: prevLabel }, { status: "REJECTED", reason });
-    renderAll();
-    showSandboxToast(`${req.id} 건이 반려 처리되었으며 신청자 알림과 감사 원장에 기록되었습니다.`, "error");
-  }
-
-  function switchRole(role) {
-    if (!ROLE_PERSONAS[role]) return;
-    state.role = role;
-    document.querySelectorAll(".role-tab").forEach((btn) => {
-      const active = btn.getAttribute("data-role") === role;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", active ? "true" : "false");
-    });
-    const persona = ROLE_PERSONAS[role];
-    const pill = document.getElementById("sb-active-user-pill");
-    if (pill) pill.textContent = `${persona.name} · ${persona.dept}`;
-    const toastHost = document.getElementById("sb-toast-host");
-    if (toastHost) toastHost.textContent = "";
-    renderWorkspace();
+  function applyTheme(theme) {
+    appState.theme = theme === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = appState.theme;
+    const lbl = document.getElementById("theme-label");
+    if (lbl) lbl.textContent = appState.theme === "dark" ? "밝게" : "어둡게";
+    const btn = document.getElementById("theme-toggle");
+    if (btn) btn.setAttribute("aria-pressed", String(appState.theme === "dark"));
+    try {
+      localStorage.setItem("shadow_luxury_theme", appState.theme);
+    } catch (_e) {}
   }
 
   /* ------------------------------------------------------------------------
-     Chrome Counts & Hero Live Sync
+     FULL 5-APP LIVE INTERACTIVE SANDBOX
      ------------------------------------------------------------------------ */
-  function renderChromeCounts() {
-    const myActive = state.requests.filter((r) => r.requesterEmpNo === "E10042" && r.status === "IN_PROGRESS").length;
-    const deptWait = state.requests.filter((r) => r.status === "IN_PROGRESS" && r.stepIndex === 0).length;
-    const opsWait = state.requests.filter((r) => r.status === "IN_PROGRESS" && r.stepIndex >= 1 && r.stepIndex <= 4).length;
-    const totalPending = state.requests.filter((r) => r.status === "IN_PROGRESS").length;
-    const activeVms = state.vms.filter((v) => v.status === "ACTIVE").length;
-
-    const setTxt = (id, val) => {
-      const node = document.getElementById(id);
-      if (node) node.textContent = String(val);
-    };
-    setTxt("badge-role-USER", myActive);
-    setTxt("badge-role-APPROVER", deptWait);
-    setTxt("badge-role-OPERATOR", opsWait);
-    setTxt("hero-kpi-pending", totalPending);
-    setTxt("hero-kpi-vms", activeVms);
-    setTxt("hero-kpi-audits", state.changeAudits.length + state.loginAudits.length);
-  }
-
-  /* ------------------------------------------------------------------------
-     Role 1: USER (Home · Cloud PCs · 6×4 Form · Notices/FAQ)
-     ------------------------------------------------------------------------ */
-  function buildUserView() {
-    const myVms = state.vms.filter((v) => v.status === "ACTIVE" && v.empNo === "E10042");
-    const myReqs = state.requests.filter((r) => r.requesterEmpNo === "E10042");
-    const pendingAll = state.requests.filter((r) => r.status === "IN_PROGRESS" && r.stepIndex === 0).length;
-    const doneCnt = myReqs.filter((r) => r.status === "COMPLETED").length;
-
-    const kpiRow = el("div", { className: "sb-kpi-row" }, [
-      kpiCard("내 진행중 신청", myReqs.filter((r) => r.status === "IN_PROGRESS").length, "5단계 추적중"),
-      kpiCard("내 보유 Cloud PC", myVms.length, "활성 자산"),
-      kpiCard("결재 대기(전체)", pendingAll, "부서 승인 단계"),
-      kpiCard("내 완료 건수", doneCnt, "감사 원장 기록"),
-    ]);
-
-    // Left column: Cloud PCs + Notices/FAQ
-    const pcCards = myVms.map((vm) =>
-      el("div", { className: "pc-card" }, [
-        el("div", { className: "pc-card-top" }, [
-          el("span", { className: "pc-name", text: vm.id }),
-          zoneBadge(vm.zone),
-        ]),
-        el("div", { className: "pc-specs tabular-nums" }, [
-          el("span", { text: `CPU ${vm.cpu} Core` }),
-          el("span", { text: `RAM ${vm.ram} GB` }),
-          el("span", { text: `Disk ${vm.disk} GB` }),
-        ]),
-        el("div", { className: "pc-actions" }, [
-          el("span", { className: "pc-ip tabular-nums", text: vm.ip }),
-          el("button", {
-            type: "button",
-            className: "btn btn-secondary btn-xs",
-            text: "IP 복사",
-            onClick: () => copyText(vm.ip, `${vm.id} 문서 표준 IP(${vm.ip})가 복사되었습니다.`),
-          }),
-          el("button", {
-            type: "button",
-            className: "btn btn-primary btn-xs",
-            text: "자원변경",
-            onClick: () => {
-              state.activeCategory = "VM_CHANGE";
-              state.activeZone = vm.zone;
-              state.selectedTargetVmId = vm.id;
-              state.draftForm.specPreset = vm.ram < 16 ? "8 Core / 16 GB / 200 GB" : "16 Core / 32 GB / 500 GB";
-              renderWorkspace();
-              showSandboxToast(`${vm.id} (${ZONE_MAP[vm.zone].label}) 정보가 자원변경 신청 폼에 자동 연동되었습니다.`, "success");
-            },
-          }),
-        ]),
-      ])
-    );
-
-    const pcPanel = el("div", { className: "sb-panel" }, [
-      el("div", { className: "sb-panel-head" }, [
-        el("h3", { text: "내 보유 Cloud PC 정보" }),
-        el("span", { className: "sb-muted", text: "RFC 5737 문서 표준 IP" }),
-      ]),
-      el("div", { className: "pc-grid" }, pcCards),
-    ]);
-
-    const faqPanel = el("div", { className: "sb-panel" }, [
-      el("div", { className: "sb-panel-head" }, [
-        el("h3", { text: "공지사항 · FAQ" }),
-        el("span", { className: "sb-muted", text: "클릭해 펼치기" }),
-      ]),
-      ...state.notices.map((n, idx) =>
-        el("details", { className: "accordion-item", open: idx === 0 }, [
-          el("summary", null, [
-            el("span", null, [
-              el("span", { className: "status-badge st-progress", text: n.tag }),
-              " ",
-              n.title,
-            ]),
-          ]),
-          el("div", { className: "accordion-body", text: n.body }),
-        ])
-      ),
-      ...state.faqs.map((f) =>
-        el("details", { className: "accordion-item" }, [
-          el("summary", { text: `Q. ${f.q}` }),
-          el("div", { className: "accordion-body", text: f.a }),
-        ])
-      ),
-    ]);
-
-    // Right column: 6x4 Submission Form + My Requests
-    const formPanel = buildRequestFormPanel();
-
-    const myReqPanel = el("div", { className: "sb-panel" }, [
-      el("div", { className: "sb-panel-head" }, [
-        el("h3", { text: "내 신청 내역" }),
-        el("span", { className: "sb-muted tabular-nums", text: `총 ${myReqs.length}건` }),
-      ]),
-      el("div", { className: "table-wrap" }, [
-        el("table", { className: "data-table" }, [
-          el("thead", null, [
-            el("tr", null, [
-              el("th", { text: "신청번호" }),
-              el("th", { text: "망" }),
-              el("th", { text: "제목" }),
-              el("th", { text: "상태" }),
-            ]),
-          ]),
-          el(
-            "tbody",
-            null,
-            myReqs.slice(0, 6).map((r) =>
-              el("tr", null, [
-                el("td", { className: "mono-cell tabular-nums", text: r.id }),
-                el("td", null, [zoneBadge(r.zone)]),
-                el("td", { text: r.title }),
-                el("td", null, [statusBadge(r)]),
-              ])
-            )
-          ),
-        ]),
-      ]),
-    ]);
-
-    return el("div", null, [
-      kpiRow,
-      el("div", { className: "sb-two-col" }, [
-        el("div", null, [pcPanel, faqPanel]),
-        el("div", null, [formPanel, myReqPanel]),
-      ]),
-    ]);
-  }
-
-  function buildRequestFormPanel() {
-    const cat = CAT_MAP[state.activeCategory];
-    const needsVm = state.activeCategory === "VM_CHANGE" || state.activeCategory === "VDI_DELETE" || state.activeCategory === "HANDOVER";
-    const activeVms = state.vms.filter((v) => v.status === "ACTIVE");
-    const selVm = activeVms.find((v) => v.id === state.selectedTargetVmId);
-    const crossMismatch = needsVm && selVm && selVm.zone !== state.activeZone;
-
-    const catTabs = el(
-      "div",
-      { className: "cat-tabs", role: "tablist", "aria-label": "신청 분류 6종" },
-      CATEGORIES.map((c) =>
-        el("button", {
-          type: "button",
-          role: "tab",
-          "aria-selected": c.code === state.activeCategory ? "true" : "false",
-          className: `cat-tab${c.code === state.activeCategory ? " is-active" : ""}`,
-          text: c.label,
-          onClick: () => {
-            state.activeCategory = c.code;
-            if ((c.code === "VM_CHANGE" || c.code === "VDI_DELETE" || c.code === "HANDOVER") && selVm) {
-              state.activeZone = selVm.zone;
-            }
-            renderWorkspace();
-          },
-        })
-      )
-    );
-
-    const zoneButtons = el(
-      "div",
-      { className: "zone-radio-group", role: "radiogroup", "aria-label": "대상 망 선택" },
-      NETWORK_ZONES.map((z) =>
-        el("button", {
-          type: "button",
-          role: "radio",
-          "aria-checked": z.code === state.activeZone ? "true" : "false",
-          className: `zone-chip${z.code === state.activeZone ? " is-selected" : ""}`,
-          text: `${z.label} (${z.code})`,
-          onClick: () => {
-            state.activeZone = z.code;
-            renderWorkspace();
-          },
-        })
-      )
-    );
-
-    const fields = [];
-    if (needsVm) {
-      const vmSelect = el(
-        "select",
-        {
-          id: "sb-vm-select",
-          className: "form-control",
-          onChange: (e) => {
-            state.selectedTargetVmId = e.target.value;
-            renderWorkspace();
-          },
-        },
-        activeVms.map((v) =>
-          el("option", {
-            value: v.id,
-            selected: v.id === state.selectedTargetVmId,
-            text: `${v.id} · ${ZONE_MAP[v.zone].label} · ${v.ip} (${v.owner})`,
-          })
-        )
-      );
-      fields.push(el("div", { className: "field-block field-full" }, [
-        el("label", { className: "field-label", for: "sb-vm-select", text: "대상 Cloud PC 선택 (다른 망 선택 시 차단 테스트 가능)" }),
-        vmSelect,
-      ]));
-    }
-
-    if (state.activeCategory === "VDI_APPLY") {
-      fields.push(
-        el("div", { className: "field-block" }, [
-          el("label", { className: "field-label", for: "sb-target-user", text: "사용 대상자 (성명/사번)" }),
-          el("input", {
-            id: "sb-target-user",
-            type: "text",
-            className: "form-control",
-            value: state.draftForm.targetUser,
-            onInput: (e) => { state.draftForm.targetUser = e.target.value; },
-          }),
-        ]),
-        el("div", { className: "field-block" }, [
-          el("label", { className: "field-label", for: "sb-spec-select", text: "요청 사양" }),
-          el("select", {
-            id: "sb-spec-select",
-            className: "form-control",
-            onChange: (e) => { state.draftForm.specPreset = e.target.value; },
-          }, [
-            "4 Core / 8 GB / 100 GB",
-            "4 Core / 8 GB / 120 GB",
-            "8 Core / 16 GB / 200 GB",
-            "16 Core / 32 GB / 500 GB",
-          ].map((opt) => el("option", { value: opt, selected: opt === state.draftForm.specPreset, text: opt })))
-        ])
-      );
-    } else if (state.activeCategory === "VM_CHANGE") {
-      fields.push(
-        el("div", { className: "field-block field-full" }, [
-          el("label", { className: "field-label", for: "sb-spec-change", text: "변경 희망 사양" }),
-          el("select", {
-            id: "sb-spec-change",
-            className: "form-control",
-            onChange: (e) => { state.draftForm.specPreset = e.target.value; },
-          }, [
-            "4 Core / 8 GB / 120 GB",
-            "8 Core / 16 GB / 200 GB",
-            "12 Core / 24 GB / 300 GB",
-            "16 Core / 32 GB / 500 GB",
-          ].map((opt) => el("option", { value: opt, selected: opt === state.draftForm.specPreset, text: opt })))
-        ])
-      );
-    } else if (state.activeCategory === "VDI_DELETE") {
-      fields.push(
-        el("div", { className: "field-block field-full" }, [
-          el("label", { className: "checkbox-row" }, [
-            el("input", {
-              type: "checkbox",
-              checked: state.draftForm.backupChecked,
-              onChange: (e) => { state.draftForm.backupChecked = e.target.checked; },
-            }),
-            "삭제 대상 Cloud PC의 내부 자료 백업 완료를 확인했습니다.",
-          ]),
-        ])
-      );
-    } else if (state.activeCategory === "TEAM_FOLDER") {
-      fields.push(
-        el("div", { className: "field-block" }, [
-          el("label", { className: "field-label", for: "sb-folder-kind", text: "폴더 구분" }),
-          el("select", {
-            id: "sb-folder-kind",
-            className: "form-control",
-            onChange: (e) => { state.draftForm.folderKind = e.target.value; },
-          }, ["팀폴더", "프로젝트", "TF"].map((opt) =>
-            el("option", { value: opt, selected: opt === state.draftForm.folderKind, text: opt })
-          )),
-        ]),
-        el("div", { className: "field-block" }, [
-          el("label", { className: "field-label", for: "sb-folder-perm", text: "요청 권한" }),
-          el("select", {
-            id: "sb-folder-perm",
-            className: "form-control",
-            onChange: (e) => { state.draftForm.folderPerm = e.target.value; },
-          }, ["읽기/쓰기", "읽기전용", "권한제거"].map((opt) =>
-            el("option", { value: opt, selected: opt === state.draftForm.folderPerm, text: opt })
-          )),
-        ]),
-        el("div", { className: "field-block field-full" }, [
-          el("label", { className: "field-label", for: "sb-folder-name", text: "폴더명" }),
-          el("input", {
-            id: "sb-folder-name",
-            type: "text",
-            className: "form-control",
-            value: state.draftForm.folderName,
-            onInput: (e) => { state.draftForm.folderName = e.target.value; },
-          }),
-        ])
-      );
-    } else if (state.activeCategory === "HANDOVER") {
-      fields.push(
-        el("div", { className: "field-block field-full" }, [
-          el("label", { className: "field-label", for: "sb-handover-to", text: "인수자 (성명/사번)" }),
-          el("input", {
-            id: "sb-handover-to",
-            type: "text",
-            className: "form-control",
-            value: state.draftForm.handoverTo,
-            onInput: (e) => { state.draftForm.handoverTo = e.target.value; },
-          }),
-        ])
-      );
-    }
-
-    fields.push(
-      el("div", { className: "field-block" }, [
-        el("label", { className: "field-label", for: "sb-req-date", text: cat.defaultDateLabel }),
-        el("input", {
-          id: "sb-req-date",
-          type: "date",
-          className: "form-control",
-          value: state.draftForm.requestDate,
-          onChange: (e) => { state.draftForm.requestDate = e.target.value; },
-        }),
-      ]),
-      el("div", { className: "field-block" }, [
-        el("label", { className: "field-label", text: "1차 부서 결재자" }),
-        el("input", {
-          type: "text",
-          className: "form-control",
-          value: state.defaultApprovers[0],
-          disabled: true,
-        }),
-      ]),
-      el("div", { className: "field-block field-full" }, [
-        el("label", { className: "field-label", for: "sb-reason", text: "상세 신청 사유" }),
-        el("textarea", {
-          id: "sb-reason",
-          rows: 2,
-          className: "form-control",
-          placeholder: "업무 목적 및 필요 기간을 입력해 주세요.",
-          value: state.draftForm.reason,
-          onInput: (e) => { state.draftForm.reason = e.target.value; },
-        }),
-      ])
-    );
-
-    const mismatchBanner = crossMismatch
-      ? el("div", { className: "policy-alert" }, [
-          `⚠ 망분리 교차 경고: 선택한 자산(${selVm.id})은 '${ZONE_MAP[selVm.zone].label}' 망입니다. 현재 선택된 '${ZONE_MAP[state.activeZone].label}' 망으로 상신하면 `,
-          state.policyCrossZoneBlock
-            ? "400 NETWORK_ISOLATION_VIOLATION으로 자동 차단됩니다."
-            : "관리자 정책 해제로 경고만 표시됩니다.",
-        ])
-      : null;
-
-    return el("div", { className: "sb-panel" }, [
-      el("div", { className: "sb-panel-head" }, [
-        el("h3", { text: "6종 × 4대 망 모의 신청서 작성" }),
-        el("span", { className: "sb-muted", text: "5단계 전자결재 자동 배정" }),
-      ]),
-      catTabs,
-      el("div", { className: "field-block" }, [
-        el("span", { className: "field-label", text: "대상 망 선택 (망분리 정책)" }),
-        zoneButtons,
-      ]),
-      el("div", { className: "notice-box" }, [
-        el("strong", { text: "주의사항 · " }),
-        cat.notice,
-      ]),
-      mismatchBanner,
-      el("div", { className: "form-grid" }, fields),
-      el("div", { className: "inline-note" }, [
-        el("strong", { text: "자동 결재라인: " }),
-        `부서 승인(${state.defaultApprovers[0].split(" ")[0]}) → 실무자 확인 → 팀장 검토 → 실무자 반영 → 부서, 신청자 확인`,
-      ]),
-      el("div", { className: "action-bar" }, [
-        el("button", {
-          type: "button",
-          className: "btn btn-primary",
-          text: `${cat.label} 신청서 상신하기`,
-          onClick: submitRequest,
-        }),
-        needsVm && selVm && selVm.zone === state.activeZone
-          ? el("button", {
-              type: "button",
-              className: "btn btn-outline btn-sm",
-              text: "타 망 교차 차단 테스트",
-              onClick: () => {
-                state.activeZone = selVm.zone === "SMART" ? "INET" : "SMART";
-                renderWorkspace();
-              },
-            })
-          : null,
-      ]),
-    ]);
-  }
-
-  /* ------------------------------------------------------------------------
-     Role 2: APPROVER (Dept Approval Queue & 5-Step Detail Action)
-     ------------------------------------------------------------------------ */
-  function buildApproverView() {
-    const filtered = state.requests.filter((r) => {
-      if (state.approverFilter === "PENDING") return r.status === "IN_PROGRESS" && r.stepIndex === 0;
-      if (state.approverFilter === "ACTIVE") return r.status === "IN_PROGRESS";
-      return r.status === "COMPLETED" || r.status === "REJECTED";
+  function renderSandbox() {
+    document.querySelectorAll(".sb-app-tab").forEach((t) => {
+      const act = t.dataset.app === sb.activeApp;
+      t.classList.toggle("is-active", act);
+      t.setAttribute("aria-selected", String(act));
     });
 
-    if (filtered.length > 0 && !filtered.some((r) => r.id === state.selectedReqId)) {
-      state.selectedReqId = filtered[0].id;
-    }
-    const activeReq = state.requests.find((r) => r.id === state.selectedReqId) || filtered[0] || null;
-
-    const filterBar = el("div", { className: "subtab-bar" }, [
-      subTab("PENDING", `내 결재 대기 (${state.requests.filter((r) => r.status === "IN_PROGRESS" && r.stepIndex === 0).length})`, state.approverFilter, (v) => {
-        state.approverFilter = v;
-        renderWorkspace();
-      }),
-      subTab("ACTIVE", `전체 진행중 (${state.requests.filter((r) => r.status === "IN_PROGRESS").length})`, state.approverFilter, (v) => {
-        state.approverFilter = v;
-        renderWorkspace();
-      }),
-      subTab("CLOSED", `반려 · 완료 (${state.requests.filter((r) => r.status !== "IN_PROGRESS").length})`, state.approverFilter, (v) => {
-        state.approverFilter = v;
-        renderWorkspace();
-      }),
-    ]);
-
-    const listPanel = el("div", { className: "sb-panel" }, [
-      el("div", { className: "sb-panel-head" }, [
-        el("h3", { text: "결재함 목록" }),
-        el("span", { className: "sb-muted", text: "행 클릭 시 상세 결재선 표시" }),
-      ]),
-      filterBar,
-      filtered.length === 0
-        ? el("div", { className: "inline-note", text: "해당 조건의 결재 건이 없습니다. 일반 직원 탭에서 새 신청서를 상신하거나 필터를 전환해 보세요." })
-        : el("div", { className: "table-wrap" }, [
-            el("table", { className: "data-table" }, [
-              el("thead", null, [
-                el("tr", null, [
-                  el("th", { text: "신청번호" }),
-                  el("th", { text: "분류/망" }),
-                  el("th", { text: "제목" }),
-                  el("th", { text: "상태" }),
-                ]),
-              ]),
-              el(
-                "tbody",
-                null,
-                filtered.map((r) =>
-                  el(
-                    "tr",
-                    {
-                      className: activeReq && activeReq.id === r.id ? "is-selected-row" : "",
-                      onClick: () => {
-                        state.selectedReqId = r.id;
-                        renderWorkspace();
-                      },
-                    },
-                    [
-                      el("td", { className: "mono-cell tabular-nums", text: r.id }),
-                      el("td", null, [zoneBadge(r.zone)]),
-                      el("td", { text: r.title }),
-                      el("td", null, [statusBadge(r)]),
-                    ]
-                  )
-                )
-              ),
-            ]),
-          ]),
-    ]);
-
-    const detailPanel = activeReq
-      ? buildRequestDetailPanel(activeReq, "APPROVER")
-      : el("div", { className: "sb-panel" }, [
-          el("div", { className: "inline-note", text: "좌측 목록에서 결재 건을 선택해 주세요." }),
-        ]);
-
-    return el("div", { className: "sb-two-col" }, [listPanel, detailPanel]);
-  }
-
-  function buildRequestDetailPanel(req, mode) {
-    const commentInput = el("input", {
-      type: "text",
-      className: "form-control",
-      placeholder: "승인 의견 또는 반려 사유 입력 (선택)",
-    });
-
-    const stepper = el(
-      "div",
-      { className: "stepper", "aria-label": "5단계 전자결재 진행 상태" },
-      STEP_LABELS.map((label, idx) => {
-        let cls = "step-node";
-        if (req.status === "COMPLETED" || idx < req.stepIndex) cls += " is-done";
-        else if (req.status === "REJECTED" && idx === req.stepIndex) cls += " is-rejected";
-        else if (req.status === "IN_PROGRESS" && idx === req.stepIndex) cls += " is-current";
-        const actor = (state.defaultApprovers[idx] || "").split(" ")[0] || "담당자";
-        return el("div", { className: cls }, [
-          el("span", { className: "step-num tabular-nums", text: `STEP 0${idx + 1}` }),
-          el("span", { className: "step-title", text: label }),
-          el("span", { className: "step-actor", text: actor }),
-        ]);
-      })
-    );
-
-    const canApproveAsApprover = mode === "APPROVER" && req.status === "IN_PROGRESS";
-    const canActAsOperator = mode === "OPERATOR" && req.status === "IN_PROGRESS";
-    const actorName = mode === "APPROVER" ? ROLE_PERSONAS.APPROVER.name : ROLE_PERSONAS.OPERATOR.name;
-
-    let actionControls = null;
-    if (canApproveAsApprover) {
-      actionControls = el("div", null, [
-        commentInput,
-        el("div", { className: "action-bar" }, [
-          el("button", {
-            type: "button",
-            className: "btn btn-success",
-            text: `✓ ${STEP_LABELS[req.stepIndex]} 승인`,
-            onClick: () => advanceRequest(req.id, actorName, commentInput.value),
-          }),
-          el("button", {
-            type: "button",
-            className: "btn btn-danger",
-            text: "✕ 반려",
-            onClick: () => rejectRequest(req.id, actorName, commentInput.value),
-          }),
-        ]),
-      ]);
-    } else if (canActAsOperator) {
-      const btnText = req.stepIndex === 3
-        ? "⚡ 실무자 반영 완료 (CMDB · 알림 · 감사 자동 연동)"
-        : `✓ ${STEP_LABELS[req.stepIndex]} 완료 처리`;
-      actionControls = el("div", null, [
-        commentInput,
-        el("div", { className: "action-bar" }, [
-          el("button", {
-            type: "button",
-            className: "btn btn-primary",
-            text: btnText,
-            onClick: () => advanceRequest(req.id, actorName, commentInput.value),
-          }),
-          el("button", {
-            type: "button",
-            className: "btn btn-danger btn-sm",
-            text: "반려",
-            onClick: () => rejectRequest(req.id, actorName, commentInput.value),
-          }),
-        ]),
-      ]);
-    } else {
-      actionControls = el("div", {
-        className: "inline-note",
-        text: req.status === "COMPLETED"
-          ? "모든 결재와 반영, 최종 확인이 완료되어 감사 원장에 보존되었습니다."
-          : "반려된 신청 건입니다. 사유는 아래 처리 이력 및 감사 원장에 기록되어 있습니다.",
-      });
-    }
-
-    return el("div", { className: "sb-panel" }, [
-      el("div", { className: "sb-panel-head" }, [
-        el("div", null, [
-          el("div", { className: "sb-muted mono-cell", text: req.id }),
-          el("h3", { text: req.title }),
-        ]),
-        statusBadge(req),
-      ]),
-      el("div", { className: "detail-meta-grid" }, [
-        el("div", null, [el("strong", { text: "신청자 / 부서" }), `${req.requester} · ${req.dept}`]),
-        el("div", null, [el("strong", { text: "대상 망 / 분류" }), `${ZONE_MAP[req.zone].label} · ${CAT_MAP[req.category].label}`]),
-        el("div", null, [el("strong", { text: "대상 자산 / 요청값" }), req.targetVmId || req.folderName || req.spec || "-"]),
-        el("div", null, [el("strong", { text: "요청일" }), req.requestDate]),
-        el("div", { className: "field-full" }, [el("strong", { text: "상세 사유" }), req.reason]),
-      ]),
-      stepper,
-      actionControls,
-      el("div", { className: "inline-note" }, [
-        el("strong", { text: "처리 이력" }),
-        el(
-          "ul",
-          { className: "modal-list" },
-          req.history.map((h) => el("li", { text: `[${h.at}] ${h.step} · ${h.actor} — ${h.note}` }))
-        ),
-      ]),
-    ]);
-  }
-
-  /* ------------------------------------------------------------------------
-     Role 3: OPERATOR (Apply Queue · Live CMDB Ledger · Notifications)
-     ------------------------------------------------------------------------ */
-  function buildOperatorView() {
-    const queue = state.requests.filter((r) => r.status === "IN_PROGRESS");
-    const activeVms = state.vms.filter((v) => v.status === "ACTIVE");
-
-    const subtabs = el("div", { className: "subtab-bar" }, [
-      subTab("QUEUE", `실무 반영 · 처리 대기 (${queue.length})`, state.operatorSubtab, (v) => {
-        state.operatorSubtab = v;
-        renderWorkspace();
-      }),
-      subTab("CMDB", `CMDB 자산 대장 (${activeVms.length} VM · ${state.folders.length} 폴더)`, state.operatorSubtab, (v) => {
-        state.operatorSubtab = v;
-        renderWorkspace();
-      }),
-      subTab("NOTIFY", `알림 발송이력 (${state.notifications.length})`, state.operatorSubtab, (v) => {
-        state.operatorSubtab = v;
-        renderWorkspace();
-      }),
-    ]);
-
-    if (state.operatorSubtab === "CMDB") {
-      return el("div", null, [
-        subtabs,
-        el("div", { className: "sb-panel" }, [
-          el("div", { className: "sb-panel-head" }, [
-            el("h3", { text: "실시간 연동 CMDB Cloud PC 자산 대장" }),
-            el("span", { className: "sb-muted", text: "실무자 반영 시 자동 추가/수정/삭제/이전" }),
-          ]),
-          el("div", { className: "table-wrap" }, [
-            el("table", { className: "data-table" }, [
-              el("thead", null, [
-                el("tr", null, [
-                  el("th", { text: "VM ID" }),
-                  el("th", { text: "망 구분" }),
-                  el("th", { text: "문서 표준 IP" }),
-                  el("th", { text: "소유자" }),
-                  el("th", { text: "사양 (C / RAM / Disk)" }),
-                  el("th", { text: "상태" }),
-                ]),
-              ]),
-              el(
-                "tbody",
-                null,
-                state.vms.map((v) =>
-                  el("tr", null, [
-                    el("td", { className: "mono-cell", text: v.id }),
-                    el("td", null, [zoneBadge(v.zone)]),
-                    el("td", { className: "mono-cell tabular-nums", text: v.ip }),
-                    el("td", { text: `${v.owner} (${v.dept})` }),
-                    el("td", { className: "mono-cell tabular-nums", text: `${v.cpu}C / ${v.ram}GB / ${v.disk}GB` }),
-                    el("td", null, [
-                      el("span", {
-                        className: `status-badge ${v.status === "ACTIVE" ? "st-done" : "st-neutral"}`,
-                        text: v.status === "ACTIVE" ? "운용중" : "삭제됨",
-                      }),
-                    ]),
-                  ])
-                )
-              ),
-            ]),
-          ]),
-        ]),
-        el("div", { className: "sb-panel" }, [
-          el("div", { className: "sb-panel-head" }, [el("h3", { text: "공유폴더 · TF 권한 현황" })]),
-          el("div", { className: "table-wrap" }, [
-            el("table", { className: "data-table" }, [
-              el("thead", null, [
-                el("tr", null, [
-                  el("th", { text: "폴더명" }),
-                  el("th", { text: "구분" }),
-                  el("th", { text: "망" }),
-                  el("th", { text: "권한" }),
-                  el("th", { text: "신청자" }),
-                ]),
-              ]),
-              el(
-                "tbody",
-                null,
-                state.folders.map((fd) =>
-                  el("tr", null, [
-                    el("td", { className: "mono-cell", text: fd.name }),
-                    el("td", { text: fd.kind }),
-                    el("td", null, [zoneBadge(fd.zone)]),
-                    el("td", { text: fd.perm }),
-                    el("td", { text: fd.owner }),
-                  ])
-                )
-              ),
-            ]),
-          ]),
-        ]),
-      ]);
-    }
-
-    if (state.operatorSubtab === "NOTIFY") {
-      return el("div", null, [
-        subtabs,
-        el("div", { className: "sb-panel" }, [
-          el("div", { className: "sb-panel-head" }, [
-            el("h3", { text: "알림 발송이력 (메일 · 메신저 모의 연동)" }),
-            el("span", { className: "sb-muted", text: "실패 건 원클릭 재발송 가능" }),
-          ]),
-          el("div", { className: "table-wrap" }, [
-            el("table", { className: "data-table" }, [
-              el("thead", null, [
-                el("tr", null, [
-                  el("th", { text: "ID" }),
-                  el("th", { text: "수신자" }),
-                  el("th", { text: "내용" }),
-                  el("th", { text: "상태" }),
-                  el("th", { text: "일시" }),
-                  el("th", { text: "작업" }),
-                ]),
-              ]),
-              el(
-                "tbody",
-                null,
-                state.notifications.map((n) =>
-                  el("tr", null, [
-                    el("td", { className: "mono-cell tabular-nums", text: n.id }),
-                    el("td", { text: n.recipient }),
-                    el("td", { text: n.summary }),
-                    el("td", null, [
-                      el("span", {
-                        className: `status-badge ${n.status === "DELIVERED" ? "st-done" : "st-pending"}`,
-                        text: n.status === "DELIVERED" ? "발송완료" : "재시도필요",
-                      }),
-                    ]),
-                    el("td", { className: "mono-cell tabular-nums", text: n.at }),
-                    el("td", null, [
-                      el("button", {
-                        type: "button",
-                        className: "btn btn-secondary btn-xs",
-                        text: "재발송",
-                        onClick: () => {
-                          n.status = "DELIVERED";
-                          n.at = nowStamp();
-                          appendAudit("NOTIF_RESEND", ROLE_PERSONAS.OPERATOR.name, n.id, `알림(${n.recipient}) 수동 재발송 완료`, { status: "PREV" }, { status: "DELIVERED" });
-                          renderWorkspace();
-                          showSandboxToast(`${n.id} 알림을 '${n.recipient}'에게 재발송했습니다.`, "success");
-                        },
-                      }),
-                    ]),
-                  ])
-                )
-              ),
-            ]),
-          ]),
-        ]),
-      ]);
-    }
-
-    if (queue.length > 0 && !queue.some((r) => r.id === state.selectedReqId)) {
-      state.selectedReqId = queue[0].id;
-    }
-    const activeReq = queue.find((r) => r.id === state.selectedReqId) || null;
-
-    return el("div", null, [
-      subtabs,
-      el("div", { className: "sb-two-col" }, [
-        el("div", { className: "sb-panel" }, [
-          el("div", { className: "sb-panel-head" }, [
-            el("h3", { text: "운영자 실무 처리 큐" }),
-            el("span", { className: "sb-muted", text: "단계별 원클릭 반영" }),
-          ]),
-          queue.length === 0
-            ? el("div", { className: "inline-note", text: "현재 대기 중인 작업이 없습니다." })
-            : el("div", { className: "table-wrap" }, [
-                el("table", { className: "data-table" }, [
-                  el("thead", null, [
-                    el("tr", null, [
-                      el("th", { text: "신청번호" }),
-                      el("th", { text: "망" }),
-                      el("th", { text: "요청명" }),
-                      el("th", { text: "단계" }),
-                    ]),
-                  ]),
-                  el(
-                    "tbody",
-                    null,
-                    queue.map((r) =>
-                      el(
-                        "tr",
-                        {
-                          className: activeReq && activeReq.id === r.id ? "is-selected-row" : "",
-                          onClick: () => {
-                            state.selectedReqId = r.id;
-                            renderWorkspace();
-                          },
-                        },
-                        [
-                          el("td", { className: "mono-cell tabular-nums", text: r.id }),
-                          el("td", null, [zoneBadge(r.zone)]),
-                          el("td", { text: r.title }),
-                          el("td", null, [statusBadge(r)]),
-                        ]
-                      )
-                    )
-                  ),
-                ]),
-              ]),
-        ]),
-        activeReq
-          ? buildRequestDetailPanel(activeReq, "OPERATOR")
-          : el("div", { className: "sb-panel" }, [
-              el("div", { className: "inline-note", text: "좌측 큐에서 처리할 항목을 선택하세요." }),
-            ]),
-      ]),
-    ]);
-  }
-
-  /* ------------------------------------------------------------------------
-     Role 4: ADMIN (SVG Reports · Immutable Audit Ledger · Approver Settings)
-     ------------------------------------------------------------------------ */
-  function buildAdminView() {
-    const subtabs = el("div", { className: "subtab-bar" }, [
-      subTab("REPORTS", "리포트 (VM 사용량 · VoC SVG)", state.adminSubtab, (v) => {
-        state.adminSubtab = v;
-        renderWorkspace();
-      }),
-      subTab("AUDIT", `불변 감사원장 (${state.changeAudits.length + state.loginAudits.length})`, state.adminSubtab, (v) => {
-        state.adminSubtab = v;
-        renderWorkspace();
-      }),
-      subTab("SETTINGS", "결재자 순서 · 보안 정책 설정", state.adminSubtab, (v) => {
-        state.adminSubtab = v;
-        renderWorkspace();
-      }),
-    ]);
-
-    if (state.adminSubtab === "AUDIT") {
-      return el("div", null, [subtabs, buildAuditView()]);
-    }
-    if (state.adminSubtab === "SETTINGS") {
-      return el("div", null, [subtabs, buildSettingsView()]);
-    }
-    return el("div", null, [subtabs, buildReportView()]);
-  }
-
-  function buildReportView() {
-    const rawSeries = REPORT_SERIES[state.reportMode];
-    // Reflect live sandbox VM changes subtly on latest bucket
-    const activeVms = state.vms.filter((v) => v.status === "ACTIVE");
-    const extraSmart = activeVms.filter((v) => v.zone === "SMART").length - 2;
-    const extraInet = activeVms.filter((v) => v.zone === "INET").length - 2;
-    const extraSbc = activeVms.filter((v) => v.zone === "SBC").length - 1;
-    const extraOps = activeVms.filter((v) => v.zone === "OPS_DEV").length - 1;
-
-    const series = rawSeries.map((pt, i) => {
-      if (i !== rawSeries.length - 1) return pt;
-      return {
-        label: pt.label,
-        smart: Math.max(0, pt.smart + extraSmart),
-        inet: Math.max(0, pt.inet + extraInet),
-        sbc: Math.max(0, pt.sbc + extraSbc),
-        ops: Math.max(0, pt.ops + extraOps),
-        voc: pt.voc,
-      };
-    });
-
-    const totals = series.reduce(
-      (acc, r) => ({
-        smart: acc.smart + r.smart,
-        inet: acc.inet + r.inet,
-        sbc: acc.sbc + r.sbc,
-        ops: acc.ops + r.ops,
-        voc: acc.voc + r.voc,
-      }),
-      { smart: 0, inet: 0, sbc: 0, ops: 0, voc: 0 }
-    );
-    const grandVm = totals.smart + totals.inet + totals.sbc + totals.ops;
-
-    const safeIdx = Math.min(state.selectedChartIdx, series.length - 1);
-    const focusPt = series[safeIdx];
-
-    const readout = el("div", { className: "chart-readout tabular-nums", id: "chart-readout" }, [
-      el("strong", { text: `[${focusPt.label}]` }),
-      el("span", { text: `스마트워크 ${focusPt.smart}` }),
-      el("span", { text: `인터넷 ${focusPt.inet}` }),
-      el("span", { text: `SBC ${focusPt.sbc}` }),
-      el("span", { text: `운영/개발 ${focusPt.ops}` }),
-      el("span", { text: `VoC ${focusPt.voc}건` }),
-    ]);
-
-    const svgChart = buildComboSvgChart(series, (idx) => {
-      state.selectedChartIdx = idx;
-      const pt = series[idx];
-      readout.textContent = "";
-      [
-        el("strong", { text: `[${pt.label}]` }),
-        el("span", { text: `스마트워크 ${pt.smart}` }),
-        el("span", { text: `인터넷 ${pt.inet}` }),
-        el("span", { text: `SBC ${pt.sbc}` }),
-        el("span", { text: `운영/개발 ${pt.ops}` }),
-        el("span", { text: `VoC ${pt.voc}건` }),
-      ].forEach((n) => readout.appendChild(n));
-    });
-
-    const formulaBox = state.formulaPreviewOpen
-      ? el("div", { className: "inline-note" }, [
-          el("strong", { text: "OpenXML / CSV 수식 인젝션 방어 미리보기: " }),
-          "외부 입력값이 ",
-          el("code", { text: "=CMD|' /C calc'!A0" }),
-          " 또는 ",
-          el("code", { text: "+SUM(A1:A2)" }),
-          " 로 시작할 때 → ",
-          el("code", { text: sanitizeSpreadsheetCell("=CMD|' /C calc'!A0") }),
-          " / ",
-          el("code", { text: sanitizeSpreadsheetCell("+SUM(A1:A2)") }),
-          " 로 자동 이스케이프됩니다.",
-        ])
-      : null;
-
-    return el("div", null, [
-      el("div", { className: "sb-kpi-row" }, [
-        kpiCard("누적 VM 사용 지표", grandVm.toLocaleString("ko-KR"), "4대 망 합산"),
-        kpiCard("스마트워크 비중", `${Math.round((totals.smart / grandVm) * 100)}%`, `${totals.smart.toLocaleString("ko-KR")} 단위`),
-        kpiCard("VoC 접수 합계", totals.voc.toLocaleString("ko-KR"), "추세 꺾은선"),
-        kpiCard("활성 Cloud PC", activeVms.length, "실시간 반영"),
-      ]),
-      el("div", { className: "sb-panel" }, [
-        el("div", { className: "chart-toolbar" }, [
-          el("div", { className: "segmented", role: "group", "aria-label": "리포트 기간 전환" }, [
-            segBtn("daily", "일별", state.reportMode),
-            segBtn("monthly", "월별", state.reportMode),
-            segBtn("period", "기간", state.reportMode),
-          ]),
-          el("div", { className: "action-bar" }, [
-            el("button", {
-              type: "button",
-              className: "btn btn-outline btn-xs",
-              text: "수식 방어 검증 보기",
-              onClick: () => {
-                state.formulaPreviewOpen = !state.formulaPreviewOpen;
-                renderWorkspace();
-              },
-            }),
-            el("button", {
-              type: "button",
-              className: "btn btn-secondary btn-xs",
-              text: "안전 CSV 다운로드",
-              onClick: downloadSafeCsv,
-            }),
-          ]),
-        ]),
-        el("div", { className: "chart-legend" }, [
-          legendItem("sw-smart", "스마트워크"),
-          legendItem("sw-inet", "인터넷"),
-          legendItem("sw-sbc", "SBC"),
-          legendItem("sw-ops", "운영/개발"),
-          legendItem("sw-voc", "VoC 추이(우축)"),
-        ]),
-        el("div", { className: "chart-svg-wrap" }, [svgChart]),
-        readout,
-        formulaBox,
-      ]),
-    ]);
-  }
-
-  function segBtn(mode, label, current) {
-    return el("button", {
-      type: "button",
-      className: `seg-btn${mode === current ? " is-active" : ""}`,
-      "aria-pressed": mode === current ? "true" : "false",
-      text: label,
-      onClick: () => {
-        state.reportMode = mode;
-        state.selectedChartIdx = REPORT_SERIES[mode].length - 1;
-        renderWorkspace();
-      },
-    });
-  }
-
-  function legendItem(swatchClass, label) {
-    return el("span", { className: "legend-item" }, [
-      el("span", { className: `legend-swatch ${swatchClass}`, "aria-hidden": "true" }),
-      label,
-    ]);
-  }
-
-  function buildComboSvgChart(series, onSelect) {
-    const W = 720;
-    const H = 260;
-    const pad = { top: 24, right: 48, bottom: 34, left: 48 };
-    const plotW = W - pad.left - pad.right;
-    const plotH = H - pad.top - pad.bottom;
-
-    const maxStack = Math.max(10, ...series.map((d) => d.smart + d.inet + d.sbc + d.ops));
-    const maxVoc = Math.max(5, ...series.map((d) => d.voc));
-
-    const svg = svgEl("svg", {
-      viewBox: `0 0 ${W} ${H}`,
-      className: "report-svg",
-      role: "img",
-      "aria-label": "4대 망별 VM 사용량 누적 막대 및 VoC 추이 꺾은선 복합 차트",
-    });
-
-    // Horizontal Gridlines
-    for (let i = 0; i <= 4; i++) {
-      const y = pad.top + (plotH * i) / 4;
-      const val = Math.round(maxStack * (1 - i / 4));
-      const vocVal = Math.round(maxVoc * (1 - i / 4));
-      svg.appendChild(svgEl("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y, className: "chart-grid-line" }));
-      svg.appendChild(svgEl("text", { x: pad.left - 8, y: y + 4, "text-anchor": "end", className: "chart-axis-text", text: val }));
-      svg.appendChild(svgEl("text", { x: W - pad.right + 8, y: y + 4, "text-anchor": "start", className: "chart-axis-text", text: `${vocVal}` }));
-    }
-
-    const slotW = plotW / series.length;
-    const barW = Math.min(48, slotW * 0.56);
-    const vocPoints = [];
-
-    series.forEach((d, i) => {
-      const cx = pad.left + slotW * i + slotW / 2;
-      const bx = cx - barW / 2;
-      let yCursor = pad.top + plotH;
-
-      const segments = [
-        { val: d.smart, cls: "chart-bar-smart" },
-        { val: d.inet, cls: "chart-bar-inet" },
-        { val: d.sbc, cls: "chart-bar-sbc" },
-        { val: d.ops, cls: "chart-bar-ops" },
-      ];
-
-      const group = svgEl("g", { tabindex: "0", role: "button", "aria-label": `${d.label} 상세 수치 보기` });
-      segments.forEach((seg) => {
-        const h = Math.max(0, (seg.val / maxStack) * plotH);
-        yCursor -= h;
-        group.appendChild(svgEl("rect", { x: bx, y: yCursor, width: barW, height: h, className: seg.cls, rx: 1.5 }));
-      });
-      group.appendChild(svgEl("text", { x: cx, y: H - 10, "text-anchor": "middle", className: "chart-axis-text", text: d.label }));
-      group.addEventListener("mouseenter", () => onSelect(i));
-      group.addEventListener("click", () => onSelect(i));
-      group.addEventListener("focus", () => onSelect(i));
-      svg.appendChild(group);
-
-      const vy = pad.top + plotH - (d.voc / maxVoc) * plotH;
-      vocPoints.push({ x: cx, y: vy, idx: i });
-    });
-
-    const dPath = vocPoints.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
-    svg.appendChild(svgEl("path", { d: dPath, className: "chart-line-voc" }));
-    vocPoints.forEach((p) => {
-      const dot = svgEl("circle", { cx: p.x, cy: p.y, r: 4.5, className: "chart-dot-voc" });
-      dot.addEventListener("mouseenter", () => onSelect(p.idx));
-      dot.addEventListener("click", () => onSelect(p.idx));
-      svg.appendChild(dot);
-    });
-
-    return svg;
-  }
-
-  function buildAuditView() {
-    const toggleBar = el("div", { className: "chart-toolbar" }, [
-      el("div", { className: "segmented" }, [
-        el("button", {
-          type: "button",
-          className: `seg-btn${state.auditTab === "CHANGE" ? " is-active" : ""}`,
-          text: `변경 감사이력 (${state.changeAudits.length})`,
-          onClick: () => { state.auditTab = "CHANGE"; renderWorkspace(); },
-        }),
-        el("button", {
-          type: "button",
-          className: `seg-btn${state.auditTab === "LOGIN" ? " is-active" : ""}`,
-          text: `로그인 감사이력 (${state.loginAudits.length})`,
-          onClick: () => { state.auditTab = "LOGIN"; renderWorkspace(); },
-        }),
-      ]),
-      el("button", {
-        type: "button",
-        className: "btn btn-danger btn-xs",
-        text: "위변조 시도 테스트 (WORM 트리거)",
-        onClick: () => {
-          showSandboxToast(
-            "[DB TRIGGER ABORT] SQLite BEFORE UPDATE/DELETE 불변 트리거가 감사 원장 변경 시도를 원천 차단했습니다. (IMMUTABLE_AUDIT_LEDGER)",
-            "error"
-          );
-        },
-      }),
-    ]);
-
-    if (state.auditTab === "LOGIN") {
-      return el("div", { className: "sb-panel" }, [
-        toggleBar,
-        el("div", { className: "table-wrap" }, [
-          el("table", { className: "data-table" }, [
-            el("thead", null, [
-              el("tr", null, [
-                el("th", { text: "ID" }),
-                el("th", { text: "사용자(사번)" }),
-                el("th", { text: "인증 채널" }),
-                el("th", { text: "문서 표준 IP" }),
-                el("th", { text: "결과" }),
-                el("th", { text: "시각" }),
-              ]),
-            ]),
-            el(
-              "tbody",
-              null,
-              state.loginAudits.map((l) =>
-                el("tr", null, [
-                  el("td", { className: "mono-cell tabular-nums", text: l.id }),
-                  el("td", { text: `${l.actor} (${l.empNo})` }),
-                  el("td", { className: "mono-cell", text: l.method }),
-                  el("td", { className: "mono-cell tabular-nums", text: l.ip }),
-                  el("td", null, [
-                    el("span", {
-                      className: `status-badge ${l.result === "SUCCESS" ? "st-done" : "st-rejected"}`,
-                      text: l.result,
-                    }),
-                  ]),
-                  el("td", { className: "mono-cell tabular-nums", text: l.at }),
-                ])
-              )
-            ),
-          ]),
-        ]),
-      ]);
-    }
-
-    return el("div", { className: "sb-panel" }, [
-      toggleBar,
-      el("div", { className: "table-wrap" }, [
-        el("table", { className: "data-table" }, [
-          el("thead", null, [
-            el("tr", null, [
-              el("th", { text: "ID / 시각" }),
-              el("th", { text: "행위 / 수행자" }),
-              el("th", { text: "대상" }),
-              el("th", { text: "Before / After JSON 스냅샷" }),
-            ]),
-          ]),
-          el(
-            "tbody",
-            null,
-            state.changeAudits.map((a) =>
-              el("tr", null, [
-                el("td", { className: "mono-cell tabular-nums" }, [
-                  el("div", { text: a.id }),
-                  el("div", { className: "sb-muted", text: a.at }),
-                ]),
-                el("td", null, [
-                  el("div", null, [el("span", { className: "status-badge st-progress", text: a.action })]),
-                  el("div", { className: "sb-muted", text: a.actor }),
-                ]),
-                el("td", { className: "mono-cell", text: a.target }),
-                el("td", null, [
-                  el("div", { className: "sb-muted", text: a.summary }),
-                  el("div", { className: "audit-diff", text: `BEFORE: ${a.before}\nAFTER:  ${a.after}` }),
-                ]),
-              ])
-            )
-          ),
-        ]),
-      ]),
-    ]);
-  }
-
-  function buildSettingsView() {
-    const rows = [0, 1, 2, 3].map((idx) =>
-      el("div", { className: "field-block" }, [
-        el("label", { className: "field-label", for: `cfg-step-${idx}`, text: `STEP 0${idx + 1} · ${STEP_LABELS[idx]} 기본 담당자` }),
-        el(
-          "select",
-          {
-            id: `cfg-step-${idx}`,
-            className: "form-control",
-            onChange: (e) => {
-              const prev = state.defaultApprovers[idx];
-              state.defaultApprovers[idx] = e.target.value;
-              appendAudit(
-                "APPROVER_LINE_UPDATE",
-                ROLE_PERSONAS.ADMIN.name,
-                STEP_LABELS[idx],
-                `기본 결재자 변경`,
-                { approver: prev },
-                { approver: e.target.value }
-              );
-              renderChromeCounts();
-              showSandboxToast(`'${STEP_LABELS[idx]}' 기본 결재자가 '${e.target.value}'(으)로 즉시 반영되었습니다.`, "success");
-            },
-          },
-          APPROVER_POOL[idx].map((name) =>
-            el("option", { value: name, selected: state.defaultApprovers[idx] === name, text: name })
-          )
-        ),
-      ])
-    );
-
-    return el("div", { className: "sb-two-col" }, [
-      el("div", { className: "sb-panel" }, [
-        el("div", { className: "sb-panel-head" }, [
-          el("h3", { text: "5단계 기본 결재선 담당자 설정" }),
-          el("span", { className: "sb-muted", text: "변경 시 신청 폼 즉시 연동" }),
-        ]),
-        ...rows,
-      ]),
-      el("div", { className: "sb-panel" }, [
-        el("div", { className: "sb-panel-head" }, [
-          el("h3", { text: "전역 보안 · 망분리 정책" }),
-        ]),
-        el("div", { className: "field-block" }, [
-          el("label", { className: "checkbox-row" }, [
-            el("input", {
-              type: "checkbox",
-              checked: state.policyCrossZoneBlock,
-              onChange: (e) => {
-                state.policyCrossZoneBlock = e.target.checked;
-                showSandboxToast(
-                  e.target.checked ? "4대 망 교차 신청 자동 차단이 활성화되었습니다." : "데모 테스트용으로 교차 차단 강제를 임시 해제했습니다.",
-                  "success"
-                );
-              },
-            }),
-            "4대 망분리 교차 요청 차단 강제 (400 반환)",
-          ]),
-        ]),
-        el("div", { className: "field-block" }, [
-          el("label", { className: "checkbox-row" }, [
-            el("input", {
-              type: "checkbox",
-              checked: state.policyFormulaGuard,
-              onChange: (e) => {
-                state.policyFormulaGuard = e.target.checked;
-              },
-            }),
-            "CSV/XLSX 내보내기 수식 인젝션 방어 활성화",
-          ]),
-        ]),
-        el("div", { className: "inline-note" }, [
-          el("strong", { text: "안내: " }),
-          "실제 운영 환경에서는 관계사별 AD/HR 디렉터리와 2단계 HKDF-SHA256 파생키가 자동 연동되며, 모든 정책 변경 이력은 감사 원장에 영구 보존됩니다.",
-        ]),
-      ]),
-    ]);
-  }
-
-  function kpiCard(label, val, sub) {
-    return el("div", { className: "sb-kpi" }, [
-      el("span", { className: "sb-kpi-label", text: label }),
-      el("strong", { className: "sb-kpi-val tabular-nums", text: val }),
-      el("span", { className: "sb-kpi-sub", text: sub }),
-    ]);
-  }
-
-  function subTab(value, label, current, onClick) {
-    return el("button", {
-      type: "button",
-      className: `subtab-btn${value === current ? " is-active" : ""}`,
-      text: label,
-      onClick: () => onClick(value),
-    });
-  }
-
-  function renderWorkspace() {
     const host = document.getElementById("sb-workspace");
     if (!host) return;
     host.textContent = "";
-    let view;
-    if (state.role === "USER") view = buildUserView();
-    else if (state.role === "APPROVER") view = buildApproverView();
-    else if (state.role === "OPERATOR") view = buildOperatorView();
-    else view = buildAdminView();
-    host.appendChild(view);
-    renderChromeCounts();
+
+    if (sb.activeApp === "request") renderAppRequest(host);
+    else if (sb.activeApp === "monitor") renderAppMonitor(host);
+    else if (sb.activeApp === "rack") renderAppRack(host);
+    else if (sb.activeApp === "security") renderAppSecurity(host);
+    else renderAppCulture(host);
   }
 
-  function renderAll() {
-    renderChromeCounts();
-    renderWorkspace();
+  /* --- APP 1: Full 4-Role PC Request & 5-Step Approval --- */
+  function renderAppRequest(host) {
+    const pendingApprove = sb.requests.filter((r) => r.step === 1 && r.status !== "반려").length;
+    const pendingApply = sb.requests.filter((r) => r.step === 3 && r.status !== "반려").length;
+
+    const rolesBar = el("div", "sb-subtabs");
+    [
+      { id: "USER", label: "신청 직원 (내 PC · 신청)", badge: sb.pcs.length },
+      { id: "APPROVER", label: "부서 승인자 (결재함)", badge: pendingApprove },
+      { id: "OPERATOR", label: "운영 담당자 (실무 반영)", badge: pendingApply },
+      { id: "ADMIN", label: "관리자 (통계 차트 · 변경 기록)", badge: sb.audits.length },
+    ].forEach((r) => {
+      const b = el("button", "sb-pill-btn" + (sb.reqRole === r.id ? " is-active" : ""));
+      b.type = "button";
+      b.appendChild(el("span", "", r.label));
+      b.appendChild(el("span", "sb-badge tabular-nums", r.badge));
+      b.addEventListener("click", () => {
+        sb.reqRole = r.id;
+        sb.reqErr = "";
+        sb.reqOk = "";
+        renderSandbox();
+      });
+      rolesBar.appendChild(b);
+    });
+    host.appendChild(rolesBar);
+
+    const STEP_NAMES = ["1. 부서 승인", "2. 실무 확인", "3. 팀장 검토", "4. 운영 반영", "5. 최종 완료"];
+
+    if (sb.reqRole === "USER") {
+      const grid = el("div", "sb-grid-2");
+
+      // Left: My PCs
+      const p1 = el("div", "sb-panel");
+      p1.appendChild(el("h4", "", "내가 사용 중인 업무용 PC (4개 보안 구역 분리)"));
+      p1.appendChild(el("p", "sb-help", "아래 [사양 변경]을 누르면 오른쪽 신청서에 내 PC 정보가 자동으로 채워집니다."));
+      const cards = el("div", "pc-cards");
+      sb.pcs.forEach((pc) => {
+        const c = el("div", "pc-card");
+        const top = el("div", "pc-card-top");
+        top.appendChild(el("strong", "", pc.id));
+        top.appendChild(el("span", "zone-tag", pc.zone));
+        c.appendChild(top);
+        c.appendChild(el("div", "pc-spec tabular-nums", `주소: ${pc.ip} · ${pc.cpu} / ${pc.ram} / ${pc.disk}`));
+        const acts = el("div", "pc-actions");
+        const cp = el("button", "btn btn-outline btn-xs", "주소 복사");
+        cp.type = "button";
+        cp.addEventListener("click", () => copyText(pc.ip, `${pc.id} 주소`));
+        const chg = el("button", "btn btn-gold btn-xs", "사양 변경 신청");
+        chg.type = "button";
+        chg.addEventListener("click", () => {
+          sb.reqForm.cat = "사양 변경";
+          sb.reqForm.pcId = pc.id;
+          sb.reqForm.zone = pc.zone;
+          sb.reqErr = "";
+          sb.reqOk = `${pc.id} 정보가 오른쪽 신청서에 자동 입력되었습니다. (다른 구역으로 바꿔서 차단 테스트도 해보세요!)`;
+          renderSandbox();
+        });
+        acts.append(cp, chg);
+        c.appendChild(acts);
+        cards.appendChild(c);
+      });
+      p1.appendChild(cards);
+      grid.appendChild(p1);
+
+      // Right: Request Form + Live List
+      const p2 = el("div", "sb-panel");
+      p2.appendChild(el("h4", "", "간편 신청서 작성 (구역 혼선 자동 차단)"));
+      const fGrid = el("div", "form-grid");
+
+      const f1 = el("div", "form-field");
+      f1.appendChild(el("label", "", "신청 종류"));
+      const sCat = el("select", "form-ctrl");
+      ["사양 변경", "신규 발급", "팀 폴더", "인수인계"].forEach((opt) => {
+        const o = el("option", "", opt);
+        o.value = opt;
+        if (opt === sb.reqForm.cat) o.selected = true;
+        sCat.appendChild(o);
+      });
+      sCat.addEventListener("change", () => { sb.reqForm.cat = sCat.value; });
+      f1.appendChild(sCat);
+
+      const f2 = el("div", "form-field");
+      f2.appendChild(el("label", "", "대상 업무 PC"));
+      const sPc = el("select", "form-ctrl");
+      sb.pcs.forEach((pc) => {
+        const o = el("option", "", `${pc.id} (${pc.zone})`);
+        o.value = pc.id;
+        if (pc.id === sb.reqForm.pcId) o.selected = true;
+        sPc.appendChild(o);
+      });
+      sPc.addEventListener("change", () => { sb.reqForm.pcId = sPc.value; });
+      f2.appendChild(sPc);
+
+      const f3 = el("div", "form-field is-full");
+      f3.appendChild(el("label", "", "신청 보안 구역 (PC 소속과 다른 구역을 선택하면 자동 차단됩니다)"));
+      const sZone = el("select", "form-ctrl");
+      ["A구역(일반업무)", "B구역(외부접속)", "C구역(전용업무)", "D구역(개발·테스트)"].forEach((z) => {
+        const o = el("option", "", z);
+        o.value = z;
+        if (z === sb.reqForm.zone) o.selected = true;
+        sZone.appendChild(o);
+      });
+      sZone.addEventListener("change", () => { sb.reqForm.zone = sZone.value; });
+      f3.appendChild(sZone);
+
+      const f4 = el("div", "form-field is-full");
+      f4.appendChild(el("label", "", "요청 내용"));
+      const inp = el("input", "form-ctrl");
+      inp.type = "text";
+      inp.value = sb.reqForm.spec;
+      inp.addEventListener("input", () => { sb.reqForm.spec = inp.value; });
+      f4.appendChild(inp);
+
+      fGrid.append(f1, f2, f3, f4);
+      p2.appendChild(fGrid);
+
+      const subBtn = el("button", "btn btn-gold btn-sm", "신청서 상신하기 → 부서 승인자로 전달");
+      subBtn.type = "button";
+      subBtn.addEventListener("click", () => {
+        const pc = sb.pcs.find((x) => x.id === sb.reqForm.pcId);
+        if (sb.reqForm.cat === "사양 변경" && pc && pc.zone !== sb.reqForm.zone) {
+          sb.reqErr = `자동 차단: ${pc.id}는 [${pc.zone}] 소속입니다. [${sb.reqForm.zone}]으로는 교차 변경할 수 없습니다.`;
+          sb.reqOk = "";
+        } else {
+          const nextId = `REQ-${103 + sb.requests.length}`;
+          sb.requests.unshift({
+            id: nextId,
+            cat: sb.reqForm.cat,
+            zone: sb.reqForm.zone,
+            pcId: sb.reqForm.pcId,
+            detail: sb.reqForm.spec || "표준 요청",
+            requester: "그림자 시선 (체험)",
+            step: 1,
+            status: "결재 대기",
+            note: "",
+          });
+          sb.audits.unshift({ ts: "방금 전", actor: "신청 직원", msg: `${nextId} 상신 완료 (${sb.reqForm.zone} 검증 통과)` });
+          sb.reqErr = "";
+          sb.reqOk = `${nextId} 상신 완료! 위 [부서 승인자 (결재함)] 탭에서 바로 승인해 보세요.`;
+          toast(`${nextId} 신청서가 상신되었습니다.`);
+        }
+        renderSandbox();
+      });
+      p2.appendChild(subBtn);
+
+      if (sb.reqErr) p2.appendChild(el("div", "notice-bar notice-err", sb.reqErr));
+      if (sb.reqOk) p2.appendChild(el("div", "notice-bar notice-ok", sb.reqOk));
+      grid.appendChild(p2);
+      host.appendChild(grid);
+      return;
+    }
+
+    if (sb.reqRole === "APPROVER" || sb.reqRole === "OPERATOR") {
+      const isApp = sb.reqRole === "APPROVER";
+      const panel = el("div", "sb-panel");
+      panel.appendChild(
+        el("h4", "", isApp ? "부서 승인자 결재함 (승인 / 반려 체험)" : "운영 담당자 실무 반영함 (1클릭 반영 → 자산·이력 자동 갱신)")
+      );
+      const list = el("div", "req-list");
+      sb.requests.forEach((req) => {
+        const row = el("div", "req-row");
+        const top = el("div", "req-row-top");
+        top.appendChild(el("strong", "", `${req.id} · [${req.cat}] ${req.pcId} — ${req.detail}`));
+        top.appendChild(el("span", "zone-tag", `${req.zone} · ${req.status}`));
+        row.appendChild(top);
+
+        const steps = el("div", "req-steps");
+        STEP_NAMES.forEach((sn, idx) => {
+          let cls = "r-step";
+          if (req.status === "반려" && idx === req.step - 1) cls += " is-rej";
+          else if (idx < req.step) cls += " is-done";
+          else if (idx === req.step && req.status !== "반려") cls += " is-now";
+          steps.appendChild(el("span", cls, sn));
+        });
+        row.appendChild(steps);
+
+        const acts = el("div", "pc-actions");
+        if (isApp && req.step === 1 && req.status !== "반려") {
+          const ok = el("button", "btn btn-gold btn-xs", "✓ 승인 (운영팀 전달)");
+          ok.type = "button";
+          ok.addEventListener("click", () => {
+            req.step = 3;
+            req.status = "반영 대기";
+            sb.audits.unshift({ ts: "방금 전", actor: "부서 승인자", msg: `${req.id} 승인 완료 → 운영팀 반영 대기` });
+            toast(`${req.id} 승인 완료! 이제 [운영 담당자] 탭에서 반영해 보세요.`);
+            renderSandbox();
+          });
+          const no = el("button", "btn btn-wine btn-xs", "✕ 반려");
+          no.type = "button";
+          no.addEventListener("click", () => {
+            req.status = "반려";
+            sb.audits.unshift({ ts: "방금 전", actor: "부서 승인자", msg: `${req.id} 반려 처리` });
+            toast(`${req.id} 반려 처리되었습니다.`);
+            renderSandbox();
+          });
+          acts.append(ok, no);
+        } else if (!isApp && req.step === 3 && req.status !== "반려") {
+          const run = el("button", "btn btn-gold btn-xs", "⚡ 원클릭 반영 완료 (PC 사양·기록 자동 갱신)");
+          run.type = "button";
+          run.addEventListener("click", () => {
+            req.step = 5;
+            req.status = "완료";
+            const pc = sb.pcs.find((x) => x.id === req.pcId);
+            if (pc && req.cat === "사양 변경") {
+              pc.cpu = "16코어";
+              pc.ram = "32GB";
+            }
+            sb.audits.unshift({ ts: "방금 전", actor: "운영 담당자", msg: `${req.id} 실무 반영 완료 · PC 자산 및 알림 자동 기록` });
+            toast(`${req.id} 반영 완료! [신청 직원] PC 사양과 [관리자] 변경 기록이 갱신되었습니다.`);
+            renderSandbox();
+          });
+          acts.appendChild(run);
+        } else {
+          acts.appendChild(el("span", "sb-help", req.note || `현재 상태: ${req.status}`));
+        }
+        row.appendChild(acts);
+        list.appendChild(row);
+      });
+      panel.appendChild(list);
+      host.appendChild(panel);
+      return;
+    }
+
+    // ADMIN view: Live SVG Chart + Immutable Audit Log
+    const grid = el("div", "sb-grid-2");
+    const pChart = el("div", "sb-panel");
+    const cHead = el("div", "sb-panel-head");
+    cHead.appendChild(el("h4", "", "구역별 업무 PC 처리 통계 차트"));
+    const cTabs = el("div", "pc-actions");
+    [["daily", "일별"], ["monthly", "월별"], ["quarter", "분기별"]].forEach(([m, l]) => {
+      const b = el("button", "btn " + (sb.adminChartMode === m ? "btn-gold" : "btn-outline") + " btn-xs", l);
+      b.type = "button";
+      b.addEventListener("click", () => { sb.adminChartMode = m; renderSandbox(); });
+      cTabs.appendChild(b);
+    });
+    cHead.appendChild(cTabs);
+    pChart.appendChild(cHead);
+
+    const seriesMap = {
+      daily: [["월", 42], ["화", 58], ["수", 64], ["목", 51], ["금", 73]],
+      monthly: [["8월", 180], ["9월", 215], ["10월", 242], ["11월", 278], ["12월", 312]],
+      quarter: [["1분기", 540], ["2분기", 620], ["3분기", 710], ["4분기", 845]],
+    };
+    const pts = seriesMap[sb.adminChartMode];
+    const maxV = Math.max(...pts.map((x) => x[1]));
+    const bars = pts
+      .map(([lbl, val], idx) => {
+        const h = Math.round((val / maxV) * 125);
+        const x = 34 + idx * 82;
+        const y = 155 - h;
+        return `<rect x="${x}" y="${y}" width="44" height="${h}" rx="7" fill="${idx === pts.length - 1 ? "#d4af37" : "#8c2338"}"/><text x="${x + 22}" y="${y - 7}" text-anchor="middle" fill="#f6f0e6" font-size="12" font-weight="700">${val}</text><text x="${x + 22}" y="176" text-anchor="middle" fill="#bfb4a7" font-size="12">${lbl}</text>`;
+      })
+      .join("");
+    pChart.appendChild(svgFrom(`<svg class="chart-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 192"><line x1="20" y1="155" x2="440" y2="155" stroke="rgba(212,175,55,0.3)"/>${bars}</svg>`));
+    grid.appendChild(pChart);
+
+    const pAud = el("div", "sb-panel");
+    const aHead = el("div", "sb-panel-head");
+    aHead.appendChild(el("h4", "", "수정·삭제 불가 변경 이력 (위변조 차단)"));
+    const tryEdit = el("button", "btn btn-wine btn-xs", "기록 위변조 시도 테스트");
+    tryEdit.type = "button";
+    tryEdit.addEventListener("click", () => {
+      sb.tamperMsg = "차단됨: 데이터베이스 보호 규칙이 작동하여 과거 변경 이력의 수정·삭제를 원천 거부했습니다.";
+      renderSandbox();
+    });
+    aHead.appendChild(tryEdit);
+    pAud.appendChild(aHead);
+    if (sb.tamperMsg) pAud.appendChild(el("div", "notice-bar notice-err", sb.tamperMsg));
+    const aList = el("div", "audit-list");
+    sb.audits.forEach((a) => {
+      const r = el("div", "audit-row");
+      r.appendChild(el("span", "", `[${a.actor}] ${a.msg}`));
+      r.appendChild(el("span", "sb-help tabular-nums", a.ts));
+      aList.appendChild(r);
+    });
+    pAud.appendChild(aList);
+    grid.appendChild(pAud);
+    host.appendChild(grid);
+  }
+
+  /* --- APP 2: Live Server Honeycomb Monitor --- */
+  function renderAppMonitor(host) {
+    const bar = el("div", "slider-row");
+
+    const c1 = el("label", "slider-ctrl");
+    c1.appendChild(el("span", "", `주의 기준: ${sb.warnTh}%`));
+    const r1 = el("input");
+    r1.type = "range"; r1.min = "50"; r1.max = "80"; r1.value = String(sb.warnTh);
+    r1.addEventListener("input", () => { sb.warnTh = Number(r1.value); renderSandbox(); });
+    c1.appendChild(r1);
+
+    const c2 = el("label", "slider-ctrl");
+    c2.appendChild(el("span", "", `위험 기준: ${sb.errTh}%`));
+    const r2 = el("input");
+    r2.type = "range"; r2.min = "75"; r2.max = "95"; r2.value = String(sb.errTh);
+    r2.addEventListener("input", () => { sb.errTh = Number(r2.value); renderSandbox(); });
+    c2.appendChild(r2);
+
+    const bSpike = el("button", "btn btn-wine btn-xs", "가상 과부하 발생");
+    bSpike.type = "button";
+    bSpike.addEventListener("click", () => {
+      sb.hosts[3].cpu = 94; sb.hosts[3].off = false;
+      sb.hosts[7].cpu = 88; sb.hosts[7].off = false;
+      sb.selHostIdx = 3;
+      toast("가상 과부하 발생! 빨간 경고 타일과 보고 문구가 즉시 갱신됩니다.");
+      renderSandbox();
+    });
+
+    const bHeal = el("button", "btn btn-gold btn-xs", "자동 부하 분산 (복구)");
+    bHeal.type = "button";
+    bHeal.addEventListener("click", () => {
+      sb.hosts.forEach((h) => { if (!h.off && h.cpu > 65) h.cpu = 46; });
+      toast("부하 분산 완료! 모든 가동 서버가 정상(초록) 상태로 복구되었습니다.");
+      renderSandbox();
+    });
+
+    bar.append(c1, c2, bSpike, bHeal);
+    host.appendChild(bar);
+
+    const grid = el("div", "sb-grid-wide");
+    const left = el("div", "sb-panel");
+    left.appendChild(el("h4", "", "16대 서버 실시간 신호등 (타일을 눌러 상세 확인)"));
+    const hGrid = el("div", "hex-grid");
+    let okN = 0, warnN = 0, errN = 0, offN = 0;
+
+    sb.hosts.forEach((h, i) => {
+      let st = "ok", lbl = "정상";
+      if (h.off) { st = "off"; lbl = "점검 중지"; offN++; }
+      else if (h.cpu >= sb.errTh) { st = "err"; lbl = "위험 경고"; errN++; }
+      else if (h.cpu >= sb.warnTh) { st = "warn"; lbl = "주의 관찰"; warnN++; }
+      else { okN++; }
+
+      const tile = el("button", `hex-tile st-${st}` + (i === sb.selHostIdx ? " is-sel" : ""));
+      tile.type = "button";
+      tile.appendChild(el("span", "hex-id", h.id));
+      tile.appendChild(el("span", "hex-cpu tabular-nums", h.off ? "중지" : `${h.cpu}%`));
+      tile.appendChild(el("span", "hex-lbl", lbl));
+      tile.addEventListener("click", () => { sb.selHostIdx = i; renderSandbox(); });
+      hGrid.appendChild(tile);
+    });
+    left.appendChild(hGrid);
+    grid.appendChild(left);
+
+    const sel = sb.hosts[sb.selHostIdx] || sb.hosts[0];
+    const right = el("div", "sb-panel");
+    right.appendChild(el("h4", "", `선택 서버 점검 · ${sel.id}`));
+    const toggleOff = el("button", "btn btn-outline btn-xs", sel.off ? "점검 해제 (가동 전환)" : "점검 중지(회색 분리) 테스트");
+    toggleOff.type = "button";
+    toggleOff.addEventListener("click", () => {
+      sel.off = !sel.off;
+      if (!sel.off && sel.cpu === 0) sel.cpu = 38;
+      renderSandbox();
+    });
+    right.appendChild(toggleOff);
+
+    const rpt =
+      `[정시 서버 상태 보고]\n` +
+      `• 전체 16대: 정상 ${okN}대 / 주의 ${warnN}대 / 위험 ${errN}대 / 점검 중지(회색) ${offN}대\n` +
+      `• 적용 기준: 주의 ${sb.warnTh}% 이상 · 위험 ${sb.errTh}% 이상\n` +
+      `• 선택 서버: ${sel.id} — ${sel.off ? "점검 중지 상태(경고 오탐 제외)" : `현재 사용률 ${sel.cpu}% (접속 사용자 ${sel.vms}명)`}`;
+    right.appendChild(el("pre", "mono-box", rpt));
+    const cp = el("button", "btn btn-gold btn-sm", "정시 보고 문구 1클릭 복사");
+    cp.type = "button";
+    cp.addEventListener("click", () => copyText(rpt, "서버 보고 문구"));
+    right.appendChild(cp);
+
+    grid.appendChild(right);
+    host.appendChild(grid);
+  }
+
+  /* --- APP 3: Interactive Rack & IP Map --- */
+  function renderAppRack(host) {
+    const grid = el("div", "sb-grid-2");
+
+    const left = el("div", "sb-panel");
+    const lh = el("div", "sb-panel-head");
+    lh.appendChild(el("h4", "", "전산실 메인 랙 (칸을 클릭해 장비 확인)"));
+    const findBtn = el("button", "btn btn-gold btn-xs", "빈 자리 자동 찾기");
+    findBtn.type = "button";
+    findBtn.addEventListener("click", () => {
+      sb.highlightFree = !sb.highlightFree;
+      if (sb.highlightFree) toast("연속 빈 자리(36U~34U, 28U)를 초록색으로 표시했습니다!");
+      renderSandbox();
+    });
+    lh.appendChild(findBtn);
+    left.appendChild(lh);
+
+    const col = el("div", "rack-col");
+    sb.rackSlots.forEach((sl, i) => {
+      let cls = "rack-slot " + (sl.used ? "is-used" : (sb.highlightFree ? "is-found" : "is-free"));
+      const btn = el("button", cls);
+      btn.type = "button";
+      btn.appendChild(el("strong", "tabular-nums", sl.u));
+      btn.appendChild(el("span", "", sl.used ? sl.dev : (sb.highlightFree ? "✓ 신규 장비 장착 가능 공간" : "비어 있음")));
+      btn.appendChild(el("small", "", sl.used ? `담당: ${sl.owner}` : ""));
+      btn.addEventListener("click", () => { sb.selRackIdx = i; renderSandbox(); });
+      col.appendChild(btn);
+    });
+    left.appendChild(col);
+    const picked = sb.rackSlots[sb.selRackIdx];
+    left.appendChild(el("p", "sb-help", picked.used ? `선택 칸 [${picked.u}]: ${picked.dev} (담당자: ${picked.owner})` : `선택 칸 [${picked.u}]: 현재 비어 있는 여유 공간입니다.`));
+    grid.appendChild(left);
+
+    const right = el("div", "sb-panel");
+    const usedCnt = sb.ips.filter((x) => x.used).length;
+    const pct = Math.round((usedCnt / sb.ips.length) * 100);
+    const rh = el("div", "sb-panel-head");
+    rh.appendChild(el("h4", "", `인터넷 주소(IP) 지도 · 사용률 ${pct}% (${usedCnt}/32)`));
+    right.appendChild(rh);
+    right.appendChild(el("p", "sb-help", "칸을 클릭해 주소를 직접 할당하거나 회수해 보세요. 85%를 넘으면 고갈 주의 경보가 켜집니다."));
+    if (pct >= 85) {
+      right.appendChild(el("div", "notice-bar notice-err", `고갈 임박 경보 (${pct}%): 여유 주소가 얼마 남지 않았습니다! 대역 증설을 검토하세요.`));
+    } else {
+      right.appendChild(el("div", "notice-bar notice-ok", `여유 주소 ${32 - usedCnt}개 남음 · 정상 운영 중`));
+    }
+
+    const ipGrid = el("div", "ip-grid");
+    sb.ips.forEach((cell) => {
+      const b = el("button", "ip-cell " + (cell.used ? "is-used" : "is-free"), "." + cell.ip.split(".")[3]);
+      b.type = "button";
+      b.title = cell.used ? `${cell.ip} 사용 중 (${cell.host}) — 클릭 시 회수` : `${cell.ip} 비어 있음 — 클릭 시 할당`;
+      b.addEventListener("click", () => {
+        cell.used = !cell.used;
+        cell.host = cell.used ? "new-server" : "";
+        renderSandbox();
+      });
+      ipGrid.appendChild(b);
+    });
+    right.appendChild(ipGrid);
+    grid.appendChild(right);
+    host.appendChild(grid);
+  }
+
+  /* --- APP 4: Emergency Chosung Search & Secret Masker --- */
+  function renderAppSecurity(host) {
+    const grid = el("div", "sb-grid-2");
+
+    const left = el("div", "sb-panel");
+    const lh = el("div", "sb-panel-head");
+    lh.appendChild(el("h4", "", "비상연락망 초성 검색 & 엿보기 방지"));
+    const roleBtn = el("button", "btn btn-gold btn-xs", sb.contactAdmin ? "현재: 관리자 (원본 보기)" : "현재: 일반 직원 (흐림·가림)");
+    roleBtn.type = "button";
+    roleBtn.addEventListener("click", () => { sb.contactAdmin = !sb.contactAdmin; renderSandbox(); });
+    lh.appendChild(roleBtn);
+    left.appendChild(lh);
+
+    const search = el("input", "form-ctrl");
+    search.type = "text";
+    search.placeholder = "초성(ㄱㅁㅈ, ㅇㅅㅇ) 또는 분야(서버, 보안)를 입력해 보세요";
+    search.value = sb.contactQuery;
+    search.addEventListener("input", () => {
+      sb.contactQuery = search.value;
+      renderContactsOnly(cWrap);
+    });
+    left.appendChild(search);
+
+    const cWrap = el("div", "contact-cards");
+    function renderContactsOnly(target) {
+      target.textContent = "";
+      const q = sb.contactQuery.trim().toLowerCase();
+      const filtered = sb.contacts.filter((c) => {
+        if (!q) return true;
+        const hay = `${c.name} ${c.area} ${c.team}`.toLowerCase();
+        const cho = toChosung(c.name) + " " + toChosung(c.area);
+        return hay.includes(q) || cho.includes(q);
+      });
+      if (!filtered.length) {
+        target.appendChild(el("p", "sb-help", "일치하는 담당자가 없습니다."));
+        return;
+      }
+      filtered.forEach((c) => {
+        const card = el("div", "c-card");
+        card.appendChild(el("strong", "", `${c.name} [${c.role}] · ${c.team}`));
+        card.appendChild(el("span", "sb-help", `담당: ${c.area}`));
+        const ph = el("span", "blur-txt" + (sb.contactAdmin ? "" : " is-blur"), sb.contactAdmin ? c.phone : c.masked);
+        ph.title = sb.contactAdmin ? "관리자 원본 열람 중" : "마우스를 올리면 잠시 보입니다";
+        card.appendChild(ph);
+        target.appendChild(card);
+      });
+    }
+    renderContactsOnly(cWrap);
+    left.appendChild(cWrap);
+    grid.appendChild(left);
+
+    const right = el("div", "sb-panel");
+    right.appendChild(el("h4", "", "장애 기록 비밀번호·인증키 자동 가림 체험"));
+    right.appendChild(el("p", "sb-help", "아래 상자에 비밀번호나 인증키를 직접 입력해 보세요. 저장 전 자동으로 가려집니다."));
+    const ta = el("textarea", "form-ctrl");
+    ta.rows = 5;
+    ta.value = sb.logInput;
+    const out = el("pre", "mono-box", maskLogLinear(sb.logInput));
+    ta.addEventListener("input", () => {
+      sb.logInput = ta.value;
+      out.textContent = maskLogLinear(ta.value);
+    });
+    right.append(ta, out);
+    grid.appendChild(right);
+    host.appendChild(grid);
+  }
+
+  /* --- APP 5: Culture, Lunch & 6-Season Themes --- */
+  function renderAppCulture(host) {
+    const seasons = [
+      ["default", "기본 와인·골드"], ["spring", "봄 벚꽃"], ["summer", "여름 바다"],
+      ["autumn", "가을 단풍"], ["winter", "겨울 설원"], ["christmas", "크리스마스"],
+    ];
+    const bar = el("div", "sb-subtabs");
+    seasons.forEach(([id, lbl]) => {
+      const b = el("button", "sb-pill-btn" + (sb.season === id ? " is-active" : ""), lbl);
+      b.type = "button";
+      b.addEventListener("click", () => { sb.season = id; renderSandbox(); });
+      bar.appendChild(b);
+    });
+    const rand = el("button", "btn btn-gold btn-xs", "오늘 뭐 먹지? 랜덤 추첨");
+    rand.type = "button";
+    rand.addEventListener("click", () => {
+      const pick = sb.restaurants[Math.floor(Math.random() * sb.restaurants.length)];
+      sb.pickedRestId = pick.id;
+      toast(`오늘의 추천 맛집: ${pick.name}!`);
+      renderSandbox();
+    });
+    bar.appendChild(rand);
+    host.appendChild(bar);
+
+    const stage = el("div", "season-stage");
+    stage.dataset.season = sb.season;
+    const sBar = el("div", "season-bar");
+    const curLbl = seasons.find((x) => x[0] === sb.season)[1];
+    sBar.appendChild(el("strong", "", `통합 포털 테마 적용 중 · [${curLbl}]`));
+    sBar.appendChild(el("span", "", "13개 전 서비스 동시 반영"));
+    stage.appendChild(sBar);
+
+    const lGrid = el("div", "lunch-grid");
+    sb.restaurants.forEach((r) => {
+      const card = el("div", "lunch-card" + (sb.pickedRestId === r.id ? " is-picked" : ""));
+      card.appendChild(el("strong", "", r.name));
+      card.appendChild(el("small", "", r.tag));
+      card.appendChild(el("span", "", `${r.party} (${r.members}/${r.max}명)`));
+      const acts = el("div", "pc-actions");
+      const like = el("button", "btn btn-outline btn-xs", `추천 ${r.likes}`);
+      like.type = "button";
+      like.addEventListener("click", () => { r.likes += 1; renderSandbox(); });
+      const join = el("button", "btn " + (r.joined ? "btn-wine" : "btn-gold") + " btn-xs", r.joined ? "참여 취소" : "바로 참여");
+      join.type = "button";
+      join.addEventListener("click", () => {
+        r.joined = !r.joined;
+        r.members += r.joined ? 1 : -1;
+        toast(r.joined ? `${r.name} 점심 모임에 참여했습니다!` : "모임 참여를 취소했습니다.");
+        renderSandbox();
+      });
+      acts.append(like, join);
+      card.appendChild(acts);
+      lGrid.appendChild(card);
+    });
+    stage.appendChild(lGrid);
+    host.appendChild(stage);
   }
 
   /* ------------------------------------------------------------------------
-     Module Ecosystem Modal
+     Alternating Editorial Showcase (Image-Text / Text-Image)
      ------------------------------------------------------------------------ */
-  function openModuleModal(moduleId) {
-    const data = MODULE_DETAILS[moduleId];
-    if (!data) return;
-    const modal = document.getElementById("module-modal");
-    const tag = document.getElementById("module-modal-tag");
-    const title = document.getElementById("module-modal-title");
-    const body = document.getElementById("module-modal-body");
-    if (!modal || !tag || !title || !body) return;
+  function renderEditorial() {
+    const list = document.getElementById("editorial-list");
+    if (!list) return;
+    list.textContent = "";
 
-    tag.className = `bento-tag ${data.tagClass}`;
-    tag.textContent = data.tag;
-    title.textContent = data.title;
+    EDITORIAL_ITEMS.forEach((item, idx) => {
+      const row = el("article", "editorial-row" + (idx % 2 === 1 ? " is-reverse" : ""));
+      const sIdx = appState.edSlideIdx[item.id] || 0;
+      const curSlide = item.slides[sIdx] || item.slides[0];
+
+      // Media Half (Huge Real Screenshot)
+      const media = el("div", "ed-media");
+      const frame = el("div", "ed-frame");
+      const img = document.createElement("img");
+      img.src = curSlide.src;
+      img.alt = curSlide.label;
+      img.loading = idx === 0 ? "eager" : "lazy";
+      frame.appendChild(img);
+      frame.appendChild(el("span", "ed-zoom-chip", "크게 보기 ⤢"));
+      frame.addEventListener("click", () =>
+        openLightbox(
+          item.slides.map((s) => ({ src: s.src, caption: `${item.hrTitle} — ${s.label}` })),
+          sIdx
+        )
+      );
+      media.appendChild(frame);
+
+      if (item.slides.length > 1) {
+        const sBar = el("div", "ed-slide-bar");
+        item.slides.forEach((s, i) => {
+          const b = el("button", "ed-slide-btn" + (i === sIdx ? " is-active" : ""), s.label);
+          b.type = "button";
+          b.addEventListener("click", () => {
+            appState.edSlideIdx[item.id] = i;
+            renderEditorial();
+          });
+          sBar.appendChild(b);
+        });
+        media.appendChild(sBar);
+      }
+
+      // Copy Half (Airy, Minimal Words)
+      const copy = el("div", "ed-copy");
+      copy.appendChild(el("span", "ed-num", item.num));
+      copy.appendChild(el("h3", "ed-title", appState.view === "hr" ? item.hrTitle : item.techTitle));
+      copy.appendChild(el("p", "ed-desc", appState.view === "hr" ? item.hrDesc : item.techDesc));
+      copy.appendChild(el("div", "ed-point", appState.view === "hr" ? item.hrPoint : item.techPoint));
+
+      const acts = el("div", "ed-actions");
+      const detBtn = el("button", "btn btn-outline btn-sm", "제작 배경 · 해결 과정 보기");
+      detBtn.type = "button";
+      detBtn.addEventListener("click", () => openDetailModal(item));
+      acts.appendChild(detBtn);
+
+      if (item.sandboxApp) {
+        const tryBtn = el("button", "btn btn-gold btn-sm", "위 체험관에서 바로 눌러보기 ↑");
+        tryBtn.type = "button";
+        tryBtn.addEventListener("click", () => {
+          sb.activeApp = item.sandboxApp;
+          renderSandbox();
+          document.getElementById("sandbox").scrollIntoView({ behavior: "smooth" });
+        });
+        acts.appendChild(tryBtn);
+      }
+      copy.appendChild(acts);
+
+      row.append(media, copy);
+      list.appendChild(row);
+    });
+  }
+
+  function renderCompanions() {
+    const grid = document.getElementById("companion-grid");
+    if (!grid) return;
+    grid.textContent = "";
+    COMPANION_TOOLS.forEach((c) => {
+      const card = el("button", "comp-card");
+      card.type = "button";
+      card.appendChild(el("small", "eyebrow-gold", c.kicker));
+      card.appendChild(el("strong", "", c.title));
+      card.appendChild(el("p", "", appState.view === "hr" ? c.hrDesc : c.techDesc));
+      card.appendChild(el("span", "", "자세히 보기 →"));
+      card.addEventListener("click", () => openDetailModal(c));
+      grid.appendChild(card);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Before & After Drag Slider
+     ------------------------------------------------------------------------ */
+  function escXml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function buildBeforeSvg(sc) {
+    const rows = sc.rows
+      .map(
+        (r, i) => `
+      <g transform="translate(36, ${110 + i * 78})">
+        <rect width="728" height="60" rx="10" fill="#18121a" stroke="rgba(212,175,55,0.24)"/>
+        <text x="18" y="36" fill="#f6f0e6" font-size="16" font-weight="800" font-family="sans-serif">${escXml(r[0])}</text>
+        <text x="180" y="36" fill="#bfb4a7" font-size="15" font-family="sans-serif">${escXml(r[1])}</text>
+        <rect x="576" y="14" width="134" height="32" rx="8" fill="rgba(140,35,56,0.34)" stroke="#fb7185"/>
+        <text x="643" y="35" text-anchor="middle" fill="#fecdd3" font-size="13" font-weight="800" font-family="sans-serif">${escXml(r[2])}</text>
+      </g>`
+      )
+      .join("");
+    return svgFrom(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice">
+        <rect width="800" height="440" fill="#0d0a0f"/>
+        <rect x="20" y="56" width="760" height="364" rx="14" fill="#120e15" stroke="rgba(158,43,64,0.45)"/>
+        <text x="42" y="90" fill="#e7c978" font-size="15" font-weight="800" font-family="sans-serif">${escXml(sc.beforeBadge)}</text>
+        ${rows}
+      </svg>
+    `);
+  }
+
+  function selectBa(idx) {
+    appState.baIdx = idx;
+    const sc = BA_SCENARIOS[idx];
+    document.getElementById("ba-after-img").src = sc.afterImg;
+    document.getElementById("ba-after-label").textContent = sc.afterBadge;
+    document.getElementById("ba-before-label").textContent = sc.beforeBadge;
+    document.getElementById("ba-note").textContent = sc.note;
+    const scene = document.getElementById("ba-before-scene");
+    scene.textContent = "";
+    scene.appendChild(buildBeforeSvg(sc));
+
+    document.querySelectorAll(".ba-tab").forEach((b, i) => {
+      const act = i === idx;
+      b.classList.toggle("is-active", act);
+      b.setAttribute("aria-selected", String(act));
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Modal, Lightbox & FAQ
+     ------------------------------------------------------------------------ */
+  function openDetailModal(item) {
+    document.getElementById("dm-kicker").textContent = item.num || item.kicker || "DETAIL";
+    document.getElementById("dm-title").textContent = item.hrTitle || item.title;
+    const body = document.getElementById("dm-body");
     body.textContent = "";
 
-    const wfSvg = svgEl("svg", { viewBox: "0 0 600 72", className: "modal-wf-svg", role: "img", "aria-label": `${data.title} 데이터 흐름 요약` });
-    data.wire.forEach((step, i) => {
-      const x = 8 + i * 118;
-      wfSvg.appendChild(svgEl("rect", { x, y: 16, width: 100, height: 40, rx: 9, className: i === 0 ? "svg-svc-box svg-svc-accent" : "svg-svc-box" }));
-      wfSvg.appendChild(svgEl("text", { x: x + 50, y: 40, "text-anchor": "middle", className: "svg-svc-title", text: step }));
-      if (i < data.wire.length - 1) {
-        wfSvg.appendChild(svgEl("path", { d: `M ${x + 101} 36 L ${x + 116} 36`, className: "svg-conn-main" }));
-      }
+    const imgSrc = item.slides ? item.slides[0].src : item.img;
+    if (imgSrc) {
+      const wrap = el("div", "ed-frame");
+      const im = document.createElement("img");
+      im.src = imgSrc;
+      im.alt = item.hrTitle || item.title;
+      wrap.appendChild(im);
+      wrap.addEventListener("click", () =>
+        openLightbox([{ src: imgSrc, caption: item.hrTitle || item.title }], 0)
+      );
+      body.appendChild(wrap);
+    }
+
+    const g = el("div", "dm-grid");
+    [
+      ["01. 기존 불편 (문제)", item.problem],
+      ["02. 해결 방식 (설계)", item.design],
+      ["03. 도입 결과 (변화)", item.result],
+    ].forEach(([t, p]) => {
+      const b = el("div", "dm-box");
+      b.appendChild(el("strong", "", t));
+      b.appendChild(el("p", "", p));
+      g.appendChild(b);
     });
+    body.appendChild(g);
 
-    body.appendChild(el("p", { text: data.summary }));
-    body.appendChild(el("div", { className: "modal-wireframe" }, [wfSvg]));
-    body.appendChild(el("div", null, [
-      el("h4", { className: "modal-section-title", text: "해결하는 현장 과제" }),
-      el("ul", { className: "modal-list" }, data.pains.map((p) => el("li", { text: p }))),
-    ]));
-    body.appendChild(el("div", null, [
-      el("h4", { className: "modal-section-title", text: "핵심 아키텍처 · 보안 스펙" }),
-      el("ul", { className: "modal-list" }, data.specs.map((s) => el("li", { text: s }))),
-    ]));
+    if (item.techPoint || item.techDesc) {
+      body.appendChild(el("div", "ed-point", `기술 설계 요약: ${item.techPoint || item.techDesc}`));
+    }
 
-    modal.classList.remove("hidden");
-    const closeBtn = document.getElementById("module-modal-close");
-    if (closeBtn) closeBtn.focus();
+    document.getElementById("detail-modal").classList.remove("hidden");
   }
 
-  function closeModuleModal() {
-    const modal = document.getElementById("module-modal");
-    if (modal) modal.classList.add("hidden");
+  function closeDetailModal() {
+    document.getElementById("detail-modal").classList.add("hidden");
   }
 
-  /* ------------------------------------------------------------------------
-     Smart Inquiry Mail Builder
-     ------------------------------------------------------------------------ */
-  function initInquiryBuilder() {
-    let selectedTopic = "VDI 신청포탈";
-    const scaleSel = document.getElementById("inq-scale");
-    const orgInput = document.getElementById("inq-org");
-    const memoInput = document.getElementById("inq-memo");
-    const preview = document.getElementById("inq-preview");
-    const mailtoBtn = document.getElementById("inq-mailto-btn");
-    const copyBtn = document.getElementById("inq-copy-btn");
-    const feedback = document.getElementById("inq-feedback");
-
-    const buildText = () => {
-      const scale = scaleSel ? scaleSel.value : "50 ~ 300명";
-      const org = orgInput && orgInput.value.trim() ? orgInput.value.trim() : "(미기재)";
-      const memo = memoInput && memoInput.value.trim() ? memoInput.value.trim() : "파일럿 구성 및 맞춤 결재선 검토 희망";
-      const subject = `[도입 문의] ${SHOWCASE_CONFIG.productName} — ${selectedTopic} (${scale})`;
-      const body = [
-        `안녕하세요, ${SHOWCASE_CONFIG.brandName} 담당자님.`,
-        `${SHOWCASE_CONFIG.productName} (${SHOWCASE_CONFIG.versionLabel}) 도입 검토를 위해 문의드립니다.`,
-        "",
-        `• 도입 관심 분야: ${selectedTopic}`,
-        `• 예상 사용 규모: ${scale}`,
-        `• 소속 / 담당자: ${org}`,
-        `• 상세 메모: ${memo}`,
-        "",
-        "폐쇄망 반입 패키지 구성 및 파일럿 데모 안내를 부탁드립니다.",
-        "감사합니다.",
-      ].join("\n");
-      return { subject, body };
-    };
-
-    const sync = () => {
-      const { subject, body } = buildText();
-      if (preview) preview.textContent = `제목: ${subject}\n\n${body}`;
-      if (mailtoBtn) {
-        mailtoBtn.setAttribute(
-          "href",
-          `mailto:${SHOWCASE_CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-        );
-      }
-    };
-
-    document.querySelectorAll("#inq-topic-group .choice-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        selectedTopic = chip.getAttribute("data-topic") || "VDI 신청포탈";
-        document.querySelectorAll("#inq-topic-group .choice-chip").forEach((c) => {
-          const on = c === chip;
-          c.classList.toggle("is-selected", on);
-          c.setAttribute("aria-checked", on ? "true" : "false");
-        });
-        sync();
-      });
-    });
-
-    [scaleSel, orgInput, memoInput].forEach((node) => {
-      if (node) {
-        node.addEventListener("input", sync);
-        node.addEventListener("change", sync);
-      }
-    });
-
-    if (copyBtn) {
-      copyBtn.addEventListener("click", () => {
-        const { subject, body } = buildText();
-        copyText(`제목: ${subject}\n\n${body}`, "문의 본문이 클립보드에 복사되었습니다.");
-        if (feedback) feedback.textContent = "✓ 복사 완료 — 메일 또는 사내 메신저에 바로 붙여넣으세요.";
-      });
-    }
-
-    sync();
+  function openLightbox(slides, idx) {
+    appState.lbSlides = slides;
+    appState.lbIdx = idx || 0;
+    renderLightbox();
+    document.getElementById("lightbox").classList.remove("hidden");
   }
 
-  /* ------------------------------------------------------------------------
-     Theme, Header, Config Hydration & Bootstrap
-     ------------------------------------------------------------------------ */
-  function applyTheme(theme) {
-    const next = theme === "dark" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", next);
-    const toggle = document.getElementById("theme-toggle");
-    if (toggle) {
-      toggle.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
-      const label = toggle.querySelector(".theme-label");
-      if (label) label.textContent = next === "dark" ? "라이트" : "다크";
-    }
-    try {
-      window.localStorage.setItem("ops_showcase_theme", next);
-    } catch (_e) {
-      /* ignore storage restrictions */
-    }
+  function renderLightbox() {
+    const s = appState.lbSlides[appState.lbIdx];
+    if (!s) return;
+    document.getElementById("lb-img").src = s.src;
+    document.getElementById("lb-img").alt = s.caption;
+    document.getElementById("lb-caption").textContent = s.caption;
+    document.getElementById("lb-count").textContent = `${appState.lbIdx + 1} / ${appState.lbSlides.length}`;
   }
 
-  function hydrateBrandConfig() {
-    const setText = (id, text) => {
-      const n = document.getElementById(id);
-      if (n) n.textContent = text;
-    };
-    setText("cfg-brand-name", SHOWCASE_CONFIG.brandName);
-    setText("footer-brand-name", SHOWCASE_CONFIG.brandName);
-
-    const emailLink = document.getElementById("cfg-email-link");
-    if (emailLink) {
-      emailLink.textContent = SHOWCASE_CONFIG.contactEmail;
-      emailLink.setAttribute("href", `mailto:${SHOWCASE_CONFIG.contactEmail}`);
-    }
-    const ghLink = document.getElementById("cfg-github-link");
-    if (ghLink) {
-      ghLink.textContent = SHOWCASE_CONFIG.blogOrGithubUrl;
-      ghLink.setAttribute("href", SHOWCASE_CONFIG.blogOrGithubUrl);
-    }
+  function closeLightbox() {
+    document.getElementById("lightbox").classList.add("hidden");
   }
 
-  function init() {
-    hydrateBrandConfig();
-
-    // Restore saved theme safely
-    let initialTheme = "light";
-    try {
-      const saved = window.localStorage.getItem("ops_showcase_theme");
-      if (saved === "dark" || saved === "light") initialTheme = saved;
-    } catch (_e) {
-      /* default light */
-    }
-    applyTheme(initialTheme);
-
-    const themeBtn = document.getElementById("theme-toggle");
-    if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        const cur = document.documentElement.getAttribute("data-theme");
-        applyTheme(cur === "dark" ? "light" : "dark");
-      });
-    }
-
-    // Mobile Nav Toggle
-    const menuBtn = document.getElementById("mobile-menu-btn");
-    const nav = document.getElementById("site-nav");
-    if (menuBtn && nav) {
-      menuBtn.addEventListener("click", () => {
-        const open = nav.classList.toggle("is-open");
-        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      });
-      nav.querySelectorAll("a").forEach((a) => {
-        a.addEventListener("click", () => {
-          nav.classList.remove("is-open");
-          menuBtn.setAttribute("aria-expanded", "false");
-        });
-      });
-    }
-
-    // Role Tabs & Hero Quick Jumps
-    document.querySelectorAll(".role-tab").forEach((tab) => {
-      tab.addEventListener("click", () => switchRole(tab.getAttribute("data-role")));
-    });
-    document.querySelectorAll("[data-jump-role]").forEach((btn) => {
+  function renderFaq() {
+    const host = document.getElementById("faq-list");
+    if (!host) return;
+    host.textContent = "";
+    FAQ_ITEMS.forEach((f, idx) => {
+      const box = el("div", "faq-item" + (idx === 0 ? " is-open" : ""));
+      const btn = el("button", "faq-q");
+      btn.type = "button";
+      btn.setAttribute("aria-expanded", String(idx === 0));
+      btn.appendChild(el("span", "", f.q));
+      btn.appendChild(el("span", "", "▾"));
+      const ans = el("div", "faq-a", f.a);
       btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-jump-role");
-        switchRole(target);
-        const sec = document.getElementById("sandbox");
-        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        const open = box.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", String(open));
       });
+      box.append(btn, ans);
+      host.appendChild(box);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Init
+     ------------------------------------------------------------------------ */
+  function init() {
+    try {
+      const saved = localStorage.getItem("shadow_luxury_theme");
+      applyTheme(saved === "light" ? "light" : "dark");
+    } catch (_e) {
+      applyTheme("dark");
+    }
+
+    document.querySelectorAll("[data-view-target]").forEach((b) =>
+      b.addEventListener("click", () => applyViewMode(b.dataset.viewTarget))
+    );
+
+    document.getElementById("theme-toggle").addEventListener("click", () =>
+      applyTheme(appState.theme === "dark" ? "light" : "dark")
+    );
+
+    const nav = document.getElementById("site-nav");
+    const mBtn = document.getElementById("mobile-menu-btn");
+    mBtn.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      mBtn.setAttribute("aria-expanded", String(open));
+    });
+    nav.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => {
+        nav.classList.remove("is-open");
+        mBtn.setAttribute("aria-expanded", "false");
+      })
+    );
+
+    document.querySelectorAll(".sb-app-tab").forEach((t) =>
+      t.addEventListener("click", () => {
+        sb.activeApp = t.dataset.app;
+        renderSandbox();
+      })
+    );
+    document.getElementById("sb-reset-all").addEventListener("click", () => {
+      const curApp = sb.activeApp;
+      sb = createInitialSandboxState();
+      sb.activeApp = curApp;
+      toast("체험 데이터를 초기 상태로 되돌렸습니다.");
+      renderSandbox();
     });
 
-    // Reset Demo Data
-    const resetBtn = document.getElementById("sb-reset-btn");
-    if (resetBtn) {
-      resetBtn.addEventListener("click", () => {
-        state = createInitialState();
-        switchRole("USER");
-        showSandboxToast("모든 데모 데이터가 초기 가상 상태로 복원되었습니다.", "success");
-      });
-    }
-
-    // Module Cards & Companion Chips -> Modal
-    document.querySelectorAll("[data-module-id]").forEach((card) => {
-      card.addEventListener("click", () => openModuleModal(card.getAttribute("data-module-id")));
+    const baRange = document.getElementById("ba-range");
+    const baSlider = document.getElementById("ba-slider");
+    baRange.addEventListener("input", () => {
+      baSlider.dataset.split = String(baRange.value);
     });
-    const modal = document.getElementById("module-modal");
-    const closeBtn = document.getElementById("module-modal-close");
-    const okBtn = document.getElementById("module-modal-ok-btn");
-    const demoBtn = document.getElementById("module-modal-demo-btn");
-    if (closeBtn) closeBtn.addEventListener("click", closeModuleModal);
-    if (okBtn) okBtn.addEventListener("click", closeModuleModal);
-    if (demoBtn) {
-      demoBtn.addEventListener("click", () => {
-        closeModuleModal();
-        const sec = document.getElementById("sandbox");
-        if (sec) sec.scrollIntoView({ behavior: "smooth" });
-      });
-    }
-    if (modal) {
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) closeModuleModal();
-      });
-    }
+    document.querySelectorAll(".ba-tab").forEach((b) =>
+      b.addEventListener("click", () => selectBa(Number(b.dataset.baIdx)))
+    );
+
+    document.querySelectorAll("[data-copy-email]").forEach((b) =>
+      b.addEventListener("click", () => copyText(b.dataset.copyEmail, "이메일(info@bubutech2.com)"))
+    );
+    ["btn-print-hero", "btn-print-footer"].forEach((id) => {
+      const n = document.getElementById(id);
+      if (n) n.addEventListener("click", () => window.print());
+    });
+
+    document.getElementById("dm-close").addEventListener("click", closeDetailModal);
+    document.getElementById("dm-ok").addEventListener("click", closeDetailModal);
+    document.getElementById("detail-modal").addEventListener("click", (e) => {
+      if (e.target.id === "detail-modal") closeDetailModal();
+    });
+
+    document.getElementById("lb-close").addEventListener("click", closeLightbox);
+    document.getElementById("lb-prev").addEventListener("click", () => {
+      if (!appState.lbSlides.length) return;
+      appState.lbIdx = (appState.lbIdx - 1 + appState.lbSlides.length) % appState.lbSlides.length;
+      renderLightbox();
+    });
+    document.getElementById("lb-next").addEventListener("click", () => {
+      if (!appState.lbSlides.length) return;
+      appState.lbIdx = (appState.lbIdx + 1) % appState.lbSlides.length;
+      renderLightbox();
+    });
+    document.getElementById("lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "lightbox") closeLightbox();
+    });
 
     document.addEventListener("keydown", (e) => {
+      const lbOpen = !document.getElementById("lightbox").classList.contains("hidden");
+      const dmOpen = !document.getElementById("detail-modal").classList.contains("hidden");
       if (e.key === "Escape") {
-        closeModuleModal();
-        if (nav && nav.classList.contains("is-open")) {
-          nav.classList.remove("is-open");
-          if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
-        }
-      }
+        if (lbOpen) closeLightbox();
+        else if (dmOpen) closeDetailModal();
+      } else if (lbOpen && e.key === "ArrowLeft") document.getElementById("lb-prev").click();
+      else if (lbOpen && e.key === "ArrowRight") document.getElementById("lb-next").click();
     });
 
-    // Print Proposal Trigger
-    const printBtn = document.getElementById("btn-print-proposal");
-    if (printBtn) {
-      printBtn.addEventListener("click", () => window.print());
-    }
-
-    initInquiryBuilder();
-    renderAll();
+    applyViewMode("hr");
+    renderSandbox();
+    selectBa(0);
+    renderFaq();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();
